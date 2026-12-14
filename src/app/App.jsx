@@ -14,6 +14,7 @@ import { listInteractables } from '../systems/Interaction.js'
 import { villagers } from '../npc/VillagerSystem.js'
 import { getGraph } from '../npc/navgraph.js'
 import { hourOf } from '../core/gameTime.js'
+import { fauna } from '../world/Wildlife/fauna.js'
 import { INTERIORS } from '../world/Interiors/registry.js'
 import LoadingScreen from '../ui/LoadingScreen.jsx'
 import MainMenu from '../ui/MainMenu.jsx'
@@ -54,7 +55,7 @@ export default function App() {
         } else st.setPhase('menu')
       })
       .catch((e) => { console.error(e); setError(e) })
-    if (debug) window.__luminara = { runtime, store: useWorldStore, chunkManager, celestialEvents, CONFIG, travel: Travel, interiors: INTERIORS, listInteractables, villagers, navGraph: getGraph, hourOf }
+    if (debug) window.__luminara = { runtime, store: useWorldStore, chunkManager, celestialEvents, CONFIG, travel: Travel, interiors: INTERIORS, listInteractables, villagers, navGraph: getGraph, hourOf, fauna }
   }, [])
 
   const begin = useCallback((sp) => {
