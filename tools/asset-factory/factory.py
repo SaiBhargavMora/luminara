@@ -143,7 +143,8 @@ def cmd_agents(a):
 
 def cmd_comfy(a):
     from af import comfy
-    comfy.run_workflow(a.workflow, a.prompt, a.seed, a.negative, a.out)
+    comfy.run_workflow(a.workflow, a.prompt, a.seed, a.negative, a.out, batch=a.batch, input_image=a.image,
+                       denoise=a.denoise, template=a.template)
 
 
 def cmd_img2mesh(a):
@@ -177,6 +178,8 @@ def main():
     sp.add_parser("agents").set_defaults(f=cmd_agents)
     s = sp.add_parser("comfy"); s.add_argument("workflow"); s.add_argument("--prompt", required=True)
     s.add_argument("--negative", default=""); s.add_argument("--seed", type=int, default=1); s.add_argument("--out")
+    s.add_argument("--image", help="reference picture for img2img workflows"); s.add_argument("--batch", type=int, default=1)
+    s.add_argument("--denoise", type=float, default=0.55); s.add_argument("--template", help="prompt template from comfyui/prompts.json")
     s.set_defaults(f=cmd_comfy)
     s = sp.add_parser("img2mesh"); s.add_argument("image"); s.add_argument("--name"); s.add_argument("--category", default="references/img2mesh")
     s.set_defaults(f=cmd_img2mesh)

@@ -54,7 +54,9 @@ def run_job(job: dict) -> dict:
     else:
         mb, spec, meta = res
     mats, tiles = M.material_set(lib, spec)
-    alpha_names = {m.name for m in mats.values() if M.preset_meta(lib, m["af_preset"]).get("alpha")}
+    # alpha cards plus single-sheet glass panes and water surfaces are open on purpose
+    alpha_names = {m.name for m in mats.values()
+                   if M.preset_meta(lib, m["af_preset"]).get("alpha") or m["af_preset"] in ("glass", "water")}
     ob = mb.build(mats, name=job["asset_id"], uv_tile=tiles, uv_seed=job["seed"])
     collision = list(mb.collision)
     actions = qa.repair(ob, log, merge_dist=float(job.get("weld", 0.0)), open_ok_materials=alpha_names)
@@ -100,7 +102,9 @@ def run_job(job: dict) -> dict:
     ob.name = f"{job['asset_id']}_lod0"
     lod_info = [{"level": 0, "ratio": 1.0, "tris": qa.tri_count(ob)}]
     if not rig:
+        tris0 = lod_info[0]["tris"]
         for k, r in enumerate(lod_ratios[1:], start=1):
+            r = max(r, min(1.0, 200.0 / max(1, tris0)))  # never below ~200 tris: tiny props keep their shape
             lo = export.make_lod(ob, r, f"{job['asset_id']}_lod{k}", alpha_slots, seed=job["seed"] + k,
                                  mode=job.get("lod_mode", "decimate"),
                                  cull_size=(job.get("lod_cull") or [None, 0.35, 0.9, 1.6])[min(k, 3)])

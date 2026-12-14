@@ -68,15 +68,34 @@ def iou(a, b):
     return float(inter / uni) if uni else 1.0
 
 
-def lod_iou(lod0_path, lodn_path):
+def lod_iou(lod0_path, lodn_path, screen_px=None):
+    """Silhouette IoU of the last LOD vs LOD0. With screen_px, both renders are first reduced to the size the
+    object really has on screen when that LOD switches in, so a far LOD is judged the way a player sees it."""
     _, a0 = _load(lod0_path)
     _, a1 = _load(lodn_path)
+    if screen_px:
+        ys, _ = np.nonzero(a0 > 0.5)
+        obj_px = (ys.max() - ys.min() + 1) if len(ys) else a0.shape[0]
+        f = min(1.0, max(24.0, screen_px) / obj_px)
+        if f < 1.0:
+            size = (max(8, int(a0.shape[1] * f)), max(8, int(a0.shape[0] * f)))
+            a0 = np.asarray(Image.fromarray((a0 * 255).astype(np.uint8)).resize(size, Image.BOX)) / 255.0
+            a1 = np.asarray(Image.fromarray((a1 * 255).astype(np.uint8)).resize(size, Image.BOX)) / 255.0
+            # soft IoU on pixel coverage: thin foliage turns into partial pixels at distance, as on screen
+            return round(float(np.minimum(a0, a1).sum() / max(1e-6, np.maximum(a0, a1).sum())), 4)
     return round(iou(a0 > 0.5, a1 > 0.5), 4)
+
+
+def screen_height_px(size_m: float, distance: float, fov_deg=60.0, screen_h=1080) -> float | None:
+    """Height in pixels of an object of size_m at distance on a 1080p screen with the game's 60 degree FOV."""
+    if not distance or distance <= 0:
+        return None
+    return size_m / (2 * distance * np.tan(np.radians(fov_deg / 2))) * screen_h
 
 
 def assess(report: dict, thresholds: dict | None = None) -> tuple[list, dict]:
     """Image checks for one asset report. Returns (checks, metrics)."""
-    th = {"coverage_min": 0.015, "exposure_min": 0.06, "exposure_max": 0.92, "magenta_max": 0.002,
+    th = {"coverage_min": 0.004, "coverage_best_min": 0.01, "exposure_min": 0.06, "exposure_max": 0.92, "magenta_max": 0.002,
           "contrast_min": 0.02, "lod_iou_min": 0.80}
     th.update(thresholds or {})
     views = report.get("files", {}).get("views", {})
@@ -87,9 +106,14 @@ def assess(report: dict, thresholds: dict | None = None) -> tuple[list, dict]:
     if not metrics:
         return [{"name": "previews_rendered", "status": "fail", "value": 0, "limit": 4, "detail": "no previews"}], {}
     checks.append({"name": "previews_rendered", "status": "pass", "value": len(metrics), "limit": 4, "detail": ""})
+    # thin props (fences, posts) are legitimately small end-on, so: no view may be (nearly) empty,
+    # and the best view must show a real object
     cov = min(m["coverage"] for m in metrics.values())
-    checks.append({"name": "visible_in_all_views", "status": "pass" if cov >= th["coverage_min"] else "fail",
-                   "value": cov, "limit": th["coverage_min"], "detail": "min frame coverage across views"})
+    best = max(m["coverage"] for m in metrics.values())
+    ok = cov >= th["coverage_min"] and best >= th["coverage_best_min"]
+    checks.append({"name": "visible_in_all_views", "status": "pass" if ok else "fail",
+                   "value": round(cov, 4), "limit": th["coverage_min"],
+                   "detail": f"min frame coverage across views (best view {best:.3f})"})
     exp = float(np.mean([m["exposure"] for m in metrics.values()]))
     ok = th["exposure_min"] <= exp <= th["exposure_max"]
     checks.append({"name": "exposure", "status": "pass" if ok else "fail", "value": round(exp, 3),
@@ -102,10 +126,14 @@ def assess(report: dict, thresholds: dict | None = None) -> tuple[list, dict]:
                    "value": round(con, 3), "limit": th["contrast_min"], "detail": "luminance std-dev"})
     lod_path = report.get("files", {}).get("lod_last")
     if lod_path and "front34" in views and Path(lod_path).exists():
-        li = lod_iou(views["front34"], lod_path)
+        lods = report.get("lods") or []
+        size = max((report.get("stats") or {}).get("size_m") or [0])
+        px = screen_height_px(size, lods[-1].get("distance")) if lods and size else None
+        li = lod_iou(views["front34"], lod_path, px)
         metrics["lod_iou"] = li
         checks.append({"name": "lod_silhouette_kept", "status": "pass" if li >= th["lod_iou_min"] else "fail",
-                       "value": li, "limit": th["lod_iou_min"], "detail": "IoU of last LOD vs LOD0 silhouette"})
+                       "value": li, "limit": th["lod_iou_min"],
+                       "detail": "IoU of last LOD vs LOD0 silhouette" + (f" at its on-screen size (~{px:.0f}px tall)" if px else "")})
     return checks, metrics
 
 

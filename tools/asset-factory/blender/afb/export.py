@@ -6,6 +6,7 @@ import random
 from pathlib import Path
 
 import bmesh
+from mathutils import Vector
 import bpy
 
 
@@ -65,6 +66,26 @@ def make_lod(ob, ratio, name, alpha_slots=(), seed=0, mode="decimate", cull_size
             bmesh.ops.delete(bm, geom=doomed, context='FACES')
             loose = [v for v in bm.verts if not v.link_faces]
             bmesh.ops.delete(bm, geom=loose, context='VERTS')
+            # grow the surviving cards so the foliage keeps its coverage (standard billboard-thinning trick)
+            grow = min(1.7, keep_p ** -0.5)
+            seen = set()
+            for f in bm.faces:
+                if f.material_index not in alpha_slots or f in seen:
+                    continue
+                island, stack = [], [f]
+                seen.add(f)
+                while stack:
+                    g = stack.pop()
+                    island.append(g)
+                    for v in g.verts:
+                        for h in v.link_faces:
+                            if h.material_index in alpha_slots and h not in seen:
+                                seen.add(h)
+                                stack.append(h)
+                verts = {v for g in island for v in g.verts}
+                c = sum((v.co for v in verts), Vector()) / len(verts)
+                for v in verts:
+                    v.co = c + (v.co - c) * grow
         bm.to_mesh(me)
         bm.free()
     if ratio < 0.999:

@@ -6,3 +6,4 @@ __pycache__/
 *.blend1
 # the PBR library is rebuilt from code (python factory.py materials); only metadata + contact sheet are kept
 library/materials/*/*.png
+library/references/

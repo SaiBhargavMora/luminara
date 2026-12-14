@@ -351,6 +351,7 @@ def hip_roof(mb, x0, x1, y0, y1, z, pitch_deg, overhang, thick, mats):
     hi = [p + up for p in lo]
     R, S = mats["roof"], mats["soffit"]
     ra, rb = r0 + up * 1.2, r1 + up * 1.2
+    mark = mb.mark()
     if W >= D:
         mb.quad(hi[0], hi[1], rb, ra, R)
         mb.tri(hi[1], hi[2], rb, R)
@@ -372,6 +373,7 @@ def hip_roof(mb, x0, x1, y0, y1, z, pitch_deg, overhang, thick, mats):
     for i in range(4):
         j = (i + 1) % 4
         mb.quad(lo[i], lo[j], hi[j], hi[i], S)
+    mb.weld_since(mark)  # one closed roof shell instead of loose panels
     return ra.z
 
 

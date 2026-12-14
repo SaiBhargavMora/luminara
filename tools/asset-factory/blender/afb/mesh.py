@@ -49,6 +49,34 @@ class MeshBuilder:
         self.face_uv.append(uv)
         self.face_sway.append(self.sway if sway is None else sway)
 
+    def mark(self):
+        return len(self.verts), len(self.faces)
+
+    def weld_since(self, mark, eps=1e-4):
+        """Share coincident vertices among the faces added since mark (so loose quads/tris form one closed part)."""
+        v0, f0 = mark
+        canon = {}
+        remap = {}
+        for i in range(v0, len(self.verts)):
+            p = self.verts[i]
+            key = (round(p.x / eps), round(p.y / eps), round(p.z / eps))
+            remap[i] = canon.setdefault(key, i)
+        drop = []
+        for k in range(f0, len(self.faces)):
+            f = []
+            for i in self.faces[k]:
+                j = remap.get(i, i)
+                if j not in f:
+                    f.append(j)
+            self.faces[k] = tuple(f)
+            if len(f) < 3:
+                drop.append(k)
+            elif self.face_uv[k] is not None and len(self.face_uv[k]) != len(f):
+                self.face_uv[k] = None  # explicit UVs no longer line up: fall back to box projection
+        for k in reversed(drop):  # collapsed faces (e.g. the ridge of a square pyramid roof)
+            for lst in (self.faces, self.face_mat, self.face_col, self.face_smooth, self.face_uv, self.face_sway):
+                del lst[k]
+
     def quad(self, a, b, c, d, mat, uv=None, col=None):
         i = [self.add_vert(p) for p in (a, b, c, d)]
         self.add_face(i, mat, uv, col)
@@ -115,6 +143,10 @@ class MeshBuilder:
         """Revolve [(radius, z), ...] around Z. wobble(theta, z) -> radius multiplier."""
         c = V(center)
         rings = []
+        closed = len(profile) > 2 and abs(profile[0][0] - profile[-1][0]) < 1e-6 and abs(profile[0][1] - profile[-1][1]) < 1e-6
+        if closed:  # a closed cross-section (rims, rings): reuse the first ring instead of duplicating it
+            profile = profile[:-1]
+            cap_bottom = cap_top = False
         for r, z in profile:
             ring = []
             for s in range(segments):
@@ -122,7 +154,8 @@ class MeshBuilder:
                 rr = r * (wobble(t, z) if wobble else 1.0)
                 ring.append(self.add_vert(c + V(math.cos(t) * rr, math.sin(t) * rr, z)))
             rings.append(ring)
-        for a, b in zip(rings, rings[1:]):
+        pairs = list(zip(rings, rings[1:])) + ([(rings[-1], rings[0])] if closed else [])
+        for a, b in pairs:
             for s in range(segments):
                 s2 = (s + 1) % segments
                 self.add_face([a[s], a[s2], b[s2], b[s]], mat, col=col, smooth=smooth)

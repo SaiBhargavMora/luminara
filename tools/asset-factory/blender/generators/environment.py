@@ -89,7 +89,7 @@ def well(rng, mb, p):
     xs = [circ * k / 20 for k in range(21)]
     ys = [0, H * 0.33, H * 0.66, H]
     grid_wall(mb, xs, ys, lambda i, j: True, lambda i, j: "stone", ring_map(V(0, 0, -0.1), R, t, circ), wrap=True)
-    mb.lathe([(R + 0.05, H - 0.1), (R + 0.05, H), (R - t - 0.05, H), (R - t - 0.05, H - 0.1)], 20, "cap", cap_bottom=False, cap_top=False)
+    mb.lathe([(R + 0.05, H - 0.1), (R + 0.05, H), (R - t - 0.05, H), (R - t - 0.05, H - 0.1), (R + 0.05, H - 0.1)], 20, "cap")
     mb.lathe([(R - t, 0.0), (0.0, 0.0)], 20, "water", V(0, 0, H * 0.2), cap_bottom=False, cap_top=False)
     roof = rng.random() < 0.75
     if roof:
@@ -222,7 +222,7 @@ def lamppost(rng, mb, p):
         hang = V(0.55, 0, H - 0.15)
     mb.tube([hang, hang - V(0, 0, 0.15)], [0.006, 0.006], 3, "iron")
     c = hang - V(0, 0, 0.45)
-    mb.lathe([(0.0, 0.3), (0.12, 0.28), (0.02, 0.36)], 6, "iron", c, cap_bottom=False, cap_top=False)
+    mb.lathe([(0.0, 0.3), (0.12, 0.28), (0.02, 0.36)], 6, "iron", c, cap_bottom=False)
     mb.lathe([(0.09, 0.02), (0.1, 0.27)], 6, "glow", c, cap_top=False)
     mb.lathe([(0.11, 0), (0.11, 0.03)], 6, "iron", c)
     return {"post": "metal" if style == "iron" else "timber", "iron": "metal",
@@ -244,8 +244,9 @@ def cart(rng, mb, p):
         spokes = MeshBuilder()
         spokes.lathe([(wr * 0.86, -0.045), (wr * 1.0, -0.045), (wr * 1.0, 0.045), (wr * 0.86, 0.045), (wr * 0.86, -0.045)], 20, "wheel", cap_bottom=False, cap_top=False)
         spokes.cylinder(V(0, 0, -0.07), 0.08, 0.14, 10, "wheel")
-        for k in range(rng.choice([8, 10, 12])):
-            a = k / 10 * math.tau
+        n_spokes = rng.choice([8, 10, 12])
+        for k in range(n_spokes):
+            a = k / n_spokes * math.tau
             spokes.beam(V(0, 0, 0), V(math.cos(a) * wr * 0.88, math.sin(a) * wr * 0.88, 0), 0.035, 0.035, "wheel")
         mb.merge(spokes, Matrix.Translation(c) @ Matrix.Rotation(math.pi / 2, 4, 'X'))
     mb.tube([V(-L * 0.1, -W / 2 - 0.1, wr), V(-L * 0.1, W / 2 + 0.1, wr)], [0.04, 0.04], 6, "iron")

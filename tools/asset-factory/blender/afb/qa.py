@@ -147,10 +147,13 @@ def inspect(ob, budget: dict, expected_size: tuple | None, open_ok_materials=(),
     mat_names = [m.name if m else None for m in me.materials]
     open_slots = {i for i, n in enumerate(mat_names) if n in open_ok_materials}
     nonman = 0
+    zmin = min((v.co.z for v in bm.verts), default=0.0)
     for e in bm.edges:
         if len(e.link_faces) == 1:
             if all(f.material_index in open_slots for f in e.link_faces):
                 continue
+            if e.verts[0].co.z < zmin + 0.01 and e.verts[1].co.z < zmin + 0.01:
+                continue  # open bottom resting on the ground: never seen, standard for game props
             nonman += 1
         elif len(e.link_faces) > 2:
             nonman += 1

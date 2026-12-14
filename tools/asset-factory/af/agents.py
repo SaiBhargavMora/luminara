@@ -150,8 +150,9 @@ def evaluate(rep: dict, recipe: dict, pack: dict, three: dict | None) -> dict:
     if len(lods) > 1:
         dec = all(lods[i + 1]["tris"] <= lods[i]["tris"] for i in range(len(lods) - 1))
         red = lods[-1]["tris"] / max(1, lods[0]["tris"])
-        checks.append({"name": "lods_reduce", "status": "pass" if dec and red < 0.95 else "warn",
-                       "value": round(red, 3), "detail": "last LOD tris / LOD0 tris"})
+        small = lods[0]["tris"] < 600  # a few hundred triangles: LODs cannot and need not save much
+        checks.append({"name": "lods_reduce", "status": "pass" if dec and (red < 0.95 or small) else "warn",
+                       "value": round(red, 3), "detail": "last LOD tris / LOD0 tris" + (" (small asset)" if small else "")})
     if three is not None:
         errs = three.get("errors") or []
         checks.append({"name": "threejs_loads", "status": "pass" if three.get("loaded") and not errs else "fail",
