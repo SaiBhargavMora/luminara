@@ -1,0 +1,67 @@
+.chronicle-hint { position: fixed; right: 28px; bottom: 24px; z-index: 11; font-size: 14px; letter-spacing: 0.12em; color: rgba(244, 239, 230, 0.55); pointer-events: none; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+.chronicle { position: fixed; inset: 4vh 4vw; z-index: 40; display: flex; flex-direction: column; background: rgba(14, 20, 36, 0.86); border: 1px solid rgba(229, 201, 145, 0.28); border-radius: 14px; box-shadow: 0 24px 80px rgba(0,0,0,0.5), inset 0 0 60px rgba(155, 133, 187, 0.12); backdrop-filter: blur(8px); animation: fadeIn 0.25s ease; color: var(--ink); }
+.chronicle header { display: flex; align-items: center; gap: 24px; padding: 18px 26px 12px; border-bottom: 1px solid rgba(229, 201, 145, 0.18); }
+.chronicle header h2 { margin: 0; font-weight: 400; letter-spacing: 0.14em; color: var(--gold); font-size: 26px; }
+.chronicle header nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.chronicle button { font-family: var(--serif); cursor: pointer; }
+.chronicle header nav button { background: none; border: 1px solid transparent; color: var(--ink); font-size: 18px; padding: 4px 14px; border-radius: 999px; opacity: 0.75; }
+.chronicle header nav button.on, .chronicle header nav button:hover { opacity: 1; color: var(--gold); border-color: rgba(229, 201, 145, 0.4); }
+.chronicle .close { background: none; border: none; color: var(--ink); font-size: 20px; opacity: 0.7; }
+.chronicle .body { overflow-y: auto; padding: 16px 26px 30px; }
+.chronicle h3 { font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; font-size: 15px; color: var(--gold); margin: 22px 0 10px; }
+.chronicle h3.big { text-transform: none; letter-spacing: 0.04em; font-size: 30px; color: #fbf4e4; margin: 6px 0; }
+.chronicle h4 { font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px; color: var(--pink); margin: 16px 0 6px; }
+.chronicle .intro, .chronicle .lead { font-size: 19px; line-height: 1.5; font-style: italic; color: rgba(244, 239, 230, 0.86); }
+.chronicle .context { border-left: 2px solid var(--k, var(--gold)); padding-left: 12px; color: rgba(244, 239, 230, 0.78); font-size: 17px; }
+.chronicle .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+.chronicle .tale { text-align: left; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-left: 3px solid var(--k); border-radius: 9px; padding: 11px 13px; color: var(--ink); }
+.chronicle .tale:hover { background: rgba(229, 201, 145, 0.08); }
+.chronicle .kicker { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--k, var(--gold)); }
+.chronicle .kicker em { text-transform: none; letter-spacing: 0; font-style: normal; color: rgba(244,239,230,0.55); }
+.chronicle .tale strong { display: block; font-size: 20px; font-weight: 500; margin: 4px 0; color: #fbf4e4; }
+.chronicle .tale small { display: block; font-size: 15px; line-height: 1.4; color: rgba(244, 239, 230, 0.75); }
+.chronicle .back { background: none; border: none; color: var(--gold); font-size: 16px; padding: 0 0 6px; }
+.chronicle ul, .chronicle ol { margin: 4px 0; padding-left: 20px; font-size: 16px; line-height: 1.5; }
+.chronicle .log { list-style: none; padding: 0; }
+.chronicle .log li { padding: 6px 0 8px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 16px; line-height: 1.45; }
+.chronicle .log li.w2, .chronicle .log li.w3 { color: #fbf4e4; }
+.chronicle .log li.w3 b { color: var(--gold); }
+.chronicle .log time { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(229, 201, 145, 0.7); }
+.chronicle .log .who a { margin-left: 8px; color: var(--teal); cursor: pointer; font-size: 14px; }
+.chronicle .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chronicle .chips button { display: flex; flex-direction: column; align-items: flex-start; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--ink); border-radius: 8px; padding: 6px 10px; font-size: 16px; text-align: left; }
+.chronicle .chips small { font-size: 13px; color: rgba(244,239,230,0.6); }
+.chronicle .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.chronicle .people > button, .chronicle .bld, .chronicle .beast, .chronicle .power { display: flex; flex-direction: column; text-align: left; gap: 2px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: var(--ink); border-radius: 9px; padding: 9px 12px; }
+.chronicle .people strong, .chronicle .beast strong, .chronicle .bld strong, .chronicle .power strong { font-weight: 500; font-size: 18px; }
+.chronicle .people small, .chronicle .beast small, .chronicle .bld small, .chronicle .power small { color: var(--pink); font-size: 14px; }
+.chronicle .people em, .chronicle .beast em, .chronicle .bld em { font-size: 14px; color: rgba(244,239,230,0.7); }
+.chronicle .beast p, .chronicle .power p { margin: 4px 0; font-size: 15px; line-height: 1.4; color: rgba(244,239,230,0.82); }
+.chronicle .power button { align-self: flex-start; margin-top: 6px; background: rgba(229, 201, 145, 0.2); border: 1px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 3px 16px; font-size: 15px; }
+.chronicle .power button:disabled { opacity: 0.35; cursor: default; }
+.chronicle select, .chronicle .search { background: rgba(255,255,255,0.06); color: var(--ink); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 6px 10px; font: 16px var(--serif); }
+.chronicle .search { width: min(360px, 100%); margin-bottom: 10px; }
+.chronicle .cols { display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; }
+.chronicle .meter { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 10px; font-size: 14px; color: rgba(244,239,230,0.8); text-transform: capitalize; margin: 3px 0; }
+.chronicle .meter i { height: 5px; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.chronicle .meter b { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); }
+.chronicle .stats-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.chronicle .stats-row div { display: flex; flex-direction: column; align-items: center; padding: 8px; background: rgba(255,255,255,0.04); border-radius: 9px; font-size: 13px; color: rgba(244,239,230,0.6); text-transform: uppercase; letter-spacing: 0.08em; }
+.chronicle .stats-row b { font-weight: 400; font-size: 24px; color: #fbf4e4; text-transform: none; letter-spacing: 0; }
+.chronicle .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+.chronicle .spark { background: rgba(255,255,255,0.03); border-radius: 9px; padding: 8px 10px; }
+.chronicle .spark-head { display: flex; justify-content: space-between; font-size: 14px; color: rgba(244,239,230,0.7); }
+.chronicle .spark-head b { font-weight: 400; color: #fbf4e4; }
+.chronicle .spark svg { width: 100%; height: 44px; }
+.chronicle table.market { border-collapse: collapse; font-size: 15px; width: min(620px, 100%); }
+.chronicle table.market th { text-align: left; font-weight: 400; color: var(--pink); padding: 3px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.chronicle table.market td { padding: 3px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.chronicle table.market tr.short td { color: #ee9d84; }
+.chronicle .warn { color: #eebf84; font-style: italic; }
+.chronicle .annal { font-size: 16px; margin: 4px 0; }
+.chronicle .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.chronicle .seg button { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--ink); border-radius: 999px; padding: 3px 12px; font-size: 14px; text-transform: capitalize; }
+.chronicle .seg button.on { background: rgba(229, 201, 145, 0.22); border-color: var(--gold); color: var(--gold); }
+.chronicle .away { background: rgba(155, 133, 187, 0.15); border: 1px solid rgba(155, 133, 187, 0.4); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+.chronicle .away button { background: none; border: 1px solid rgba(255,255,255,0.2); color: var(--ink); border-radius: 999px; padding: 2px 12px; }
+.chronicle .muted { color: rgba(244, 239, 230, 0.6); font-size: 15px; }

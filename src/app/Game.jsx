@@ -19,6 +19,7 @@ import WaterFeatures from '../world/Water/WaterFeatures.jsx'
 import Wildlife from '../world/Wildlife/Wildlife.jsx'
 import Fauna from '../world/Wildlife/Fauna.jsx'
 import Landmarks from '../world/Structures/Landmarks.jsx'
+import SimVillage from '../world/Living/SimVillage.jsx'
 import Player from '../player/Player.jsx'
 import CameraController from '../player/CameraController.jsx'
 import MenuCamera from '../player/MenuCamera.jsx'
@@ -32,6 +33,7 @@ import { updateInteraction } from '../systems/Interaction.js'
 import { updateWeather } from '../systems/WeatherSystem.js'
 import Weather, { WeatherUniforms } from '../world/Weather/Weather.jsx'
 import { interiorById } from '../world/Interiors/registry.js'
+import { tickWorld } from '../sim/live.js'
 
 // Everything that only exists outdoors. Hidden (not unmounted) while inside a
 // building, so the GPU skips the valley entirely and coming back out is instant.
@@ -48,6 +50,7 @@ function GameplaySystems() {
     if (st.phase !== 'playing' || !runtime.player.ready) return
     updateInteraction(dt)
     updateWeather(dt)
+    tickWorld(runtime.clockTime) // the living world keeps time with the sky
     if (!runtime.interior) updateDiscovery(dt, runtime.player.position)
     saveTimer.t += dt
     if (saveTimer.t > 10) { saveTimer.t = 0; saveNow() }
@@ -85,6 +88,7 @@ export default function Game({ spawn }) {
           <Outdoors>
             <WorldStreamer />
             <Landmarks />
+            <SimVillage />
           </Outdoors>
           {interior && <Interior key={interior} id={interior} />}
           {inWorld && <Pickups />}

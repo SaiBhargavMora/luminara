@@ -3,6 +3,7 @@
 import { RIVER_CURVE, PATH_CURVES, getHeight } from '../Terrain/heightfield.js'
 import { WINDMILLS, HEART_TREE, OBSERVATORY, RUINS_CIRCLE, CLIFFS } from '../Regions/regions.js'
 import { SQUARE, BUILDINGS, SITES, FIELDS, MARKET } from '../Regions/settlements.js'
+import { PLOTS } from '../../sim/buildings.js'
 
 function segIntersect(a, b, c, d) {
   const r0 = b[0] - a[0], r1 = b[1] - a[1]
@@ -45,6 +46,8 @@ export const EXCLUSIONS = [
   { x: OBSERVATORY.x, z: OBSERVATORY.z, r: 10 },
   { x: RUINS_CIRCLE.x, z: RUINS_CIRCLE.z, r: 15 },
   ...BRIDGES.map((b) => ({ x: b.x, z: b.z, r: b.length * 0.6 })),
+  // building plots the living-world simulation may build on (src/sim/buildings.js)
+  ...PLOTS.map((p) => ({ x: p.x, z: p.z, r: 8 })),
 ]
 
 export function isExcluded(x, z, pad = 0) {
