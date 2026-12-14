@@ -22,7 +22,7 @@ export default function HUD() {
       </div>
       {hint && (
         <div className="controls-hint">
-          <span><b>WASD</b> move</span><span><b>Shift</b> run</span><span><b>Space</b> jump</span><span><b>Mouse</b> look</span><span><b>Wheel</b> zoom</span><span><b>Esc</b> pause</span>
+          <span><b>WASD</b> move</span><span><b>Shift</b> run</span><span><b>Space</b> jump</span><span><b>Mouse</b> look</span><span><b>Wheel</b> zoom</span><span><b>M</b> mute</span><span><b>Esc</b> pause</span>
         </div>
       )}
     </div>

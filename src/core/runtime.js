@@ -11,6 +11,11 @@ export const runtime = {
     grounded: false,
     speed: 0,
     ready: false,
+    // read by the audio system
+    gait: 0, // stride phase from the character animation
+    jumpCount: 0,
+    landCount: 0,
+    landImpact: 0,
   },
   camera: {
     yaw: 0,

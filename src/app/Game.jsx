@@ -24,6 +24,7 @@ import MenuCamera from '../player/MenuCamera.jsx'
 import { updateDiscovery } from '../systems/DiscoverySystem.js'
 import { SaveSystem } from '../systems/SaveSystem.js'
 import StatsProbe from '../ui/StatsProbe.jsx'
+import AudioSystem from '../audio/AudioSystem.jsx'
 
 function GameplaySystems() {
   const saveTimer = useRef({ t: 0 }).current
@@ -74,6 +75,7 @@ export default function Game({ spawn }) {
         <GameplaySystems />
         <PostFX />
         <StatsProbe />
+        <AudioSystem />
       </Suspense>
     </Canvas>
   )

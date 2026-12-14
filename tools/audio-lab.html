@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Luminara audio lab</title>
+  <style>
+    body { font: 15px/1.5 Georgia, serif; background: #263B50; color: #f3ead8; margin: 32px; }
+    h1 { font-weight: 400; letter-spacing: .15em; color: #E5C991; }
+    section { margin: 18px 0; }
+    button { background: #1c2c3d; color: #f3ead8; border: 1px solid #668F91; border-radius: 8px; padding: 6px 12px; margin: 3px; cursor: pointer; }
+    button:hover { border-color: #E5C991; }
+    .muted { opacity: .7; }
+  </style>
+</head>
+<body>
+  <h1>LUMINARA · AUDIO LAB</h1>
+  <p class="muted">Audition the procedural score and sound effects outside the game (run <code>npm run dev</code> and open <code>/tools/audio-lab.html</code>). Music plays for 45 seconds.</p>
+  <section id="music"><h3>Region themes</h3></section>
+  <section id="sfx"><h3>Footsteps and magic</h3></section>
+  <button id="stop">Stop</button>
+  <script type="module">
+    import { THEMES, createThemePlayer } from '/src/audio/composer.js'
+    import { makeNoiseBuffers, makeImpulse, INSTRUMENTS } from '/src/audio/synth.js'
+    import { STEPS, BIRDS, owl, anvil, bell, twinkle, windChime } from '/src/audio/oneshots.js'
+
+    // Render a theme offline (used by tools/render-audio.mjs and the buttons below).
+    window.renderTheme = async (id, night, seconds = 45, sampleRate = 44100) => {
+      const ctx = new OfflineAudioContext(2, sampleRate * seconds, sampleRate)
+      const noise = makeNoiseBuffers(ctx)
+      const verb = ctx.createConvolver(); verb.buffer = makeImpulse(ctx, 3.6, 2.4)
+      const out = ctx.createGain(); out.gain.value = 0.9
+      const glue = ctx.createDynamicsCompressor(); glue.threshold.value = -20; glue.knee.value = 12; glue.ratio.value = 2.5
+      out.connect(glue).connect(ctx.destination)
+      const send = ctx.createGain(); send.connect(verb).connect(out)
+      const p = createThemePlayer(ctx, out, send, THEMES[id], { noise, night: () => night })
+      p.start(0, 2)
+      p.schedule(seconds - 4)
+      return ctx.startRendering()
+    }
+    window.renderSfx = async (seconds = 20, sampleRate = 44100) => {
+      const ctx = new OfflineAudioContext(2, sampleRate * seconds, sampleRate)
+      const noise = makeNoiseBuffers(ctx)
+      const out = ctx.createGain(); out.connect(ctx.destination)
+      let t = 0.2
+      for (const s of Object.keys(STEPS)) { for (let i = 0; i < 6; i++) { STEPS[s](ctx, out, t, noise, i % 2 ? 0.55 : 0.9); t += 0.42 } t += 0.5 }
+      for (const b of Object.keys(BIRDS)) { BIRDS[b](ctx, out, t); t += 2 }
+      owl(ctx, out, t); t += 2.5
+      anvil(ctx, out, t, noise); t += 1
+      windChime(ctx, out, t); t += 2
+      twinkle(ctx, out, t, { count: 5 })
+      return ctx.startRendering()
+    }
+
+    let live = null
+    const play = async (fn) => {
+      live?.stop()
+      const buf = await fn()
+      const ctx = new AudioContext()
+      const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.start()
+      live = { stop: () => { s.stop(); ctx.close() } }
+    }
+    for (const id of Object.keys(THEMES)) for (const night of [0, 1]) {
+      const b = document.createElement('button')
+      b.textContent = `${THEMES[id].name} · ${night ? 'night' : 'day'}`
+      b.onclick = () => play(() => window.renderTheme(id, night))
+      document.getElementById('music').append(b)
+    }
+    const sb = document.createElement('button'); sb.textContent = 'Footsteps, birds, forge, chimes'
+    sb.onclick = () => play(() => window.renderSfx())
+    document.getElementById('sfx').append(sb)
+    document.getElementById('stop').onclick = () => live?.stop()
+    window.__lab = { INSTRUMENTS, makeNoiseBuffers, STEPS }
+    window.labReady = true
+  </script>
+</body>
+</html>

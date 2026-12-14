@@ -15,6 +15,7 @@ import HUD from '../ui/HUD.jsx'
 import PauseMenu from '../ui/PauseMenu.jsx'
 import Settings from '../ui/Settings.jsx'
 import About from '../ui/About.jsx'
+import { useAudioBootstrap } from '../audio/AudioSystem.jsx'
 
 const params = new URLSearchParams(location.search)
 const debug = import.meta.env.DEV || params.has('debug')
@@ -30,6 +31,7 @@ export default function App() {
   const [worldReady, setWorldReady] = useState(false)
   const [spawn, setSpawn] = useState(freshSpawn)
   const [error, setError] = useState(null)
+  useAudioBootstrap()
 
   useEffect(() => {
     const st = useWorldStore.getState()

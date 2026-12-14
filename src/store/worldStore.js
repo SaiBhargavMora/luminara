@@ -3,6 +3,7 @@
 import { create } from 'zustand'
 import { CONFIG } from '../core/GameConfig.js'
 import { SaveSystem } from '../systems/SaveSystem.js'
+import { DEFAULT_VOLUMES } from '../audio/AudioEngine.js'
 
 const saved = SaveSystem.loadSettings()
 
@@ -11,7 +12,7 @@ export const useWorldStore = create((set, get) => ({
   loadProgress: 0,
   loadLabel: 'Gathering starlight',
   quality: saved.quality ?? 'medium',
-  settings: { sensitivity: 1, invertY: false, timeSpeed: 1, showStats: false, ...saved.settings },
+  settings: { sensitivity: 1, invertY: false, timeSpeed: 1, showStats: false, ...saved.settings, audio: { ...DEFAULT_VOLUMES, ...saved.settings?.audio } },
   overlay: null, // 'settings' | 'about' | null
   celestialPhase: 'Golden Twilight',
   currentRegion: null,

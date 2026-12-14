@@ -35,7 +35,16 @@ export default function Settings() {
           <label>Performance overlay (F3)</label>
           <input type="checkbox" checked={settings.showStats} onChange={(e) => setSetting('showStats', e.target.checked)} />
         </div>
-        <p className="muted">Sound settings arrive with the ambient audio system (Phase 3).</p>
+        {[['master', 'Master volume'], ['music', 'Music'], ['ambience', 'World ambience'], ['sfx', 'Effects and footsteps'], ['ui', 'Menu sounds']].map(([k, label]) => (
+          <div className="row" key={k}>
+            <label>{label}</label>
+            <input type="range" min="0" max="1" step="0.01" value={settings.audio?.[k] ?? 0.8} onChange={(e) => setSetting('audio', { ...settings.audio, [k]: parseFloat(e.target.value) })} />
+          </div>
+        ))}
+        <div className="row">
+          <label>Mute all sound (M)</label>
+          <input type="checkbox" checked={!!settings.audio?.muted} onChange={(e) => setSetting('audio', { ...settings.audio, muted: e.target.checked })} />
+        </div>
         <nav><button className="primary" onClick={() => setOverlay(null)}>Done</button></nav>
       </div>
     </div>
