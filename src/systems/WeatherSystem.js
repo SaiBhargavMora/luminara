@@ -19,6 +19,7 @@ export const KINDS = {
 }
 
 export const SEASONS = ['spring', 'summer', 'autumn', 'winter']
+// Keep in step with SEASON in src/sim/time.js (simulation thread, PR 5), which must stay headless.
 export const SEASON_DAYS = 3
 
 // next-kind weights per season: [clear, cloudy, fog, drizzle, rain, storm, snow]
