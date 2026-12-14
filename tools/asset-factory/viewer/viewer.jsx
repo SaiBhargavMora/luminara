@@ -35,8 +35,20 @@ const controls = new OrbitControls(camera, renderer.domElement)
 const clock = new THREE.Clock()
 let current = null
 
+// bind-pose bounds: Box3.setFromObject on a SkinnedMesh before its first skeleton update gives NaN
+function boundsOf(obj) {
+  obj.updateMatrixWorld(true)
+  const box = new THREE.Box3()
+  obj.traverse((o) => {
+    if (!o.isMesh || !o.visible) return
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox()
+    box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))
+  })
+  return box
+}
+
 function frame(obj) {
-  const box = new THREE.Box3().setFromObject(obj)
+  const box = boundsOf(obj)
   const size = box.getSize(new THREE.Vector3())
   const c = box.getCenter(new THREE.Vector3())
   const r = Math.max(size.length() / 2, 0.2)

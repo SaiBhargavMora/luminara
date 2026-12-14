@@ -209,7 +209,7 @@ def storey_ring(mb, rng, x0, x1, y0, y1, z0, h, t, style, mats, storey, n_storey
         def col(i, j):
             cv = (ys[j] + ys[j + 1]) / 2 + z0
             # grime near the ground, lighter towards the eaves
-            g = 0.78 + 0.22 * min(1.0, cv / 2.5)
+            g = 0.86 + 0.14 * min(1.0, cv / 2.5)
             return (g, g, g * 0.98, 1)
 
         grid_wall(mb, xs, ys, keep, mat, f, col=col, top_mat="moss" if ruin is not None else None)

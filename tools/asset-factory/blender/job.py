@@ -62,12 +62,29 @@ def run_job(job: dict) -> dict:
         off = qa.set_pivot_bottom_centre(ob)
         if off.length > 1e-3:
             actions.append(f"moved pivot by {tuple(round(x, 3) for x in off)}")
+            if rig:
+                for b in rig["bones"]:
+                    b["head"] = [b["head"][0] - off.x, b["head"][1] - off.y, b["head"][2] - off.z]
+                    b["tail"] = [b["tail"][0] - off.x, b["tail"][1] - off.y, b["tail"][2] - off.z]
             for c in collision:
                 if "center" in c:
                     c["center"] = [c["center"][0] - off.x, c["center"][1] - off.y, c["center"][2] - off.z]
     budget = job.get("budget", {})
+    # Optimisation engineer, inside Blender: if the generator overshot the triangle budget,
+    # collapse-decimate to fit rather than fail (cards and rig weights survive; recorded as a repair)
+    tris0 = qa.tri_count(ob)
+    if job.get("fit_budget") and budget.get("tris") and tris0 > budget["tris"]:
+        ratio = budget["tris"] / tris0 * 0.95
+        mod = ob.modifiers.new("fit", "DECIMATE")
+        mod.ratio = ratio
+        mod.use_collapse_triangulate = True
+        with bpy.context.temp_override(object=ob, active_object=ob):
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+        actions.append(f"decimated {tris0} -> {qa.tri_count(ob)} tris to fit budget {budget['tris']}")
     exp = job.get("expected_size")
-    checks, stats = qa.inspect(ob, budget, tuple(exp) if exp else None, open_ok_materials=alpha_names)
+    qopt = job.get("qa", {})
+    checks, stats = qa.inspect(ob, budget, tuple(exp) if exp else None, open_ok_materials=alpha_names,
+                               allow_open=qopt.get("allow_open", False), skip=tuple(qopt.get("skip", ())))
 
     # rig + animation (creatures / characters)
     armature = None

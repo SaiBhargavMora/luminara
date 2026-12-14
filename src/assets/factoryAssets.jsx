@@ -143,6 +143,7 @@ export async function loadFactoryAsset(idOrUrl, { manifest = null, materialInfo 
     if (o.geometry.attributes.uv && !o.geometry.attributes.uv1) o.geometry.setAttribute('uv1', o.geometry.attributes.uv)
     o.castShadow = true
     o.receiveShadow = true
+    if (o.isSkinnedMesh) o.frustumCulled = false // bind-pose bounds don't follow the animation
   })
   // LOD nodes are named <id>_lod0, _lod1 ...
   const lodNodes = []

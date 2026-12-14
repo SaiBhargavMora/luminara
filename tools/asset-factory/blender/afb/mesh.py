@@ -302,7 +302,7 @@ class MeshBuilder:
         for i in range(nf):
             c = self.face_col[i]
             for li in me.polygons[i].loop_indices:
-                ca.data[li].color = c
+                ca.data[li].color_srgb = c  # tints are authored as sRGB
         me.color_attributes.active_color = ca
         me.color_attributes.render_color_index = 0
         # wind sway weight as a custom point attribute (exported as _SWAY)

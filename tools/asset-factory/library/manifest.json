@@ -1,0 +1,749 @@
+{
+  "assets": {
+    "bird_70615": {
+      "agent": "creature_designer",
+      "attempts": [
+        {
+          "blender_source": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt01/source.blend",
+          "failed": [
+            "manifold_edges",
+            "real_world_scale"
+          ],
+          "glb": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt01/bird_70615.packed.glb",
+          "glb_kb": 58.3,
+          "iteration": 0,
+          "lods": [
+            {
+              "distance": 0.0,
+              "level": 0,
+              "ratio": 1.0,
+              "tris": 2388
+            }
+          ],
+          "materials": [
+            "feathers",
+            "glass",
+            "feathers",
+            "skin"
+          ],
+          "meta": {
+            "kind": "bird",
+            "palette": [
+              [
+                0.55,
+                0.35,
+                0.2
+              ],
+              [
+                0.9,
+                0.75,
+                0.55
+              ]
+            ],
+            "size": 0.64,
+            "winged": true
+          },
+          "params": {},
+          "polycount": 2388,
+          "previews": {
+            "back34": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt01/view_back34.png",
+            "front34": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt01/view_front34.png",
+            "side": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt01/view_side.png",
+            "top": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt01/view_top.png"
+          },
+          "seed": 70615,
+          "status": "qa_failed",
+          "texture_paths": [
+            "tools/asset-factory/library/materials/feathers",
+            "tools/asset-factory/library/materials/glass",
+            "tools/asset-factory/library/materials/feathers",
+            "tools/asset-factory/library/materials/skin"
+          ],
+          "time": "2026-12-14T05:26:54",
+          "warnings": []
+        },
+        {
+          "blender_source": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt02/source.blend",
+          "failed": [
+            "real_world_scale"
+          ],
+          "glb": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt02/bird_70615.packed.glb",
+          "glb_kb": 50.9,
+          "iteration": 1,
+          "lods": [
+            {
+              "distance": 0.0,
+              "level": 0,
+              "ratio": 1.0,
+              "tris": 2372
+            }
+          ],
+          "materials": [
+            "feathers",
+            "glass",
+            "feathers",
+            "skin"
+          ],
+          "meta": {
+            "kind": "bird",
+            "palette": [
+              [
+                0.1,
+                0.1,
+                0.12
+              ],
+              [
+                0.3,
+                0.3,
+                0.35
+              ]
+            ],
+            "size": 0.54,
+            "winged": true
+          },
+          "params": {},
+          "polycount": 2372,
+          "previews": {
+            "back34": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt02/view_back34.png",
+            "front34": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt02/view_front34.png",
+            "side": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt02/view_side.png",
+            "top": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt02/view_top.png"
+          },
+          "seed": 71624,
+          "status": "qa_failed",
+          "texture_paths": [
+            "tools/asset-factory/library/materials/feathers",
+            "tools/asset-factory/library/materials/glass",
+            "tools/asset-factory/library/materials/feathers",
+            "tools/asset-factory/library/materials/skin"
+          ],
+          "time": "2026-12-14T05:27:06",
+          "warnings": [
+            "manifold_edges"
+          ]
+        },
+        {
+          "blender_source": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt03/source.blend",
+          "failed": [
+            "no_degenerate_faces",
+            "real_world_scale"
+          ],
+          "glb": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt03/bird_70615.packed.glb",
+          "glb_kb": 55.5,
+          "iteration": 2,
+          "lods": [
+            {
+              "distance": 0.0,
+              "level": 0,
+              "ratio": 1.0,
+              "tris": 2374
+            }
+          ],
+          "materials": [
+            "feathers",
+            "glass",
+            "feathers",
+            "skin"
+          ],
+          "meta": {
+            "kind": "bird",
+            "palette": [
+              [
+                0.8,
+                0.8,
+                0.78
+              ],
+              [
+                0.95,
+                0.95,
+                0.9
+              ]
+            ],
+            "size": 0.65,
+            "winged": true
+          },
+          "params": {},
+          "polycount": 2374,
+          "previews": {
+            "back34": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt03/view_back34.png",
+            "front34": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt03/view_front34.png",
+            "side": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt03/view_side.png",
+            "top": "tools/asset-factory/library/generated/creatures/animals/bird_70615/attempt03/view_top.png"
+          },
+          "seed": 72633,
+          "status": "qa_failed",
+          "texture_paths": [
+            "tools/asset-factory/library/materials/feathers",
+            "tools/asset-factory/library/materials/glass",
+            "tools/asset-factory/library/materials/feathers",
+            "tools/asset-factory/library/materials/skin"
+          ],
+          "time": "2026-12-14T05:27:19",
+          "warnings": [
+            "manifold_edges"
+          ]
+        }
+      ],
+      "category": "creatures/animals",
+      "generation_method": "procedural:creatures.creature",
+      "id": "bird_70615",
+      "latest_attempt": 2,
+      "licence": "Original asset generated procedurally by the Luminara Asset Factory from code in this repository; no third-party geometry. Textures: procedural (CC0-equivalent, generated) unless the material entry says otherwise.",
+      "name": "bird 70615",
+      "quality_status": "qa_failed",
+      "recipe": "bird",
+      "seed": 72633,
+      "versions": []
+    },
+    "deer_23101": {
+      "agent": "creature_designer",
+      "attempts": [
+        {
+          "blender_source": "tools/asset-factory/library/generated/creatures/animals/deer_23101/attempt01/source.blend",
+          "failed": [],
+          "glb": "tools/asset-factory/library/generated/creatures/animals/deer_23101/attempt01/deer_23101.packed.glb",
+          "glb_kb": 171.5,
+          "iteration": 0,
+          "lods": [
+            {
+              "distance": 0.0,
+              "level": 0,
+              "ratio": 1.0,
+              "tris": 9194
+            }
+          ],
+          "materials": [
+            "fur",
+            "glass",
+            "skin"
+          ],
+          "meta": {
+            "body": 1.29,
+            "girth": 0.2,
+            "height": 1.14,
+            "kind": "deer",
+            "leg": 0.65,
+            "neck": 0.64,
+            "palette": [
+              [
+                0.55,
+                0.36,
+                0.22
+              ],
+              [
+                0.85,
+                0.75,
+                0.6
+              ]
+            ],
+            "tail": 0.16,
+            "winged": false
+          },
+          "params": {},
+          "polycount": 9194,
+          "previews": {
+            "back34": "tools/asset-factory/library/generated/creatures/animals/deer_23101/attempt01/view_back34.png",
+            "front34": "tools/asset-factory/library/generated/creatures/animals/deer_23101/attempt01/view_front34.png",
+            "side": "tools/asset-factory/library/generated/creatures/animals/deer_23101/attempt01/view_side.png",
+            "top": "tools/asset-factory/library/generated/creatures/animals/deer_23101/attempt01/view_top.png"
+          },
+          "seed": 23101,
+          "status": "qa_passed",
+          "texture_paths": [
+            "tools/asset-factory/library/materials/fur",
+            "tools/asset-factory/library/materials/glass",
+            "tools/asset-factory/library/materials/skin"
+          ],
+          "time": "2026-12-14T05:26:54",
+          "warnings": []
+        }
+      ],
+      "category": "creatures/animals",
+      "generation_method": "procedural:creatures.creature",
+      "id": "deer_23101",
+      "latest_attempt": 0,
+      "licence": "Original asset generated procedurally by the Luminara Asset Factory from code in this repository; no third-party geometry. Textures: procedural (CC0-equivalent, generated) unless the material entry says otherwise.",
+      "name": "deer 23101",
+      "quality_status": "qa_passed",
+      "recipe": "deer",
+      "seed": 23101,
+      "versions": []
+    },
+    "dragon_38939": {
+      "agent": "creature_designer",
+      "attempts": [
+        {
+          "blender_source": "tools/asset-factory/library/generated/creatures/dragons/dragon_38939/attempt01/source.blend",
+          "failed": [],
+          "glb": "tools/asset-factory/library/generated/creatures/dragons/dragon_38939/attempt01/dragon_38939.packed.glb",
+          "glb_kb": 168.6,
+          "iteration": 0,
+          "lods": [
+            {
+              "distance": 0.0,
+              "level": 0,
+              "ratio": 1.0,
+              "tris": 7832
+            }
+          ],
+          "materials": [
+            "scales",
+            "glass",
+            "skin",
+            "skin"
+          ],
+          "meta": {
+            "body": 3.11,
+            "girth": 0.64,
+            "height": 2.1,
+            "kind": "dragon",
+            "leg": 1.18,
+            "neck": 1.44,
+            "palette": [
+              [
+                0.38,
+                0.2,
+                0.45
+              ],
+              [
+                0.84,
+                0.71,
+                0.78
+              ]
+            ],
+            "tail": 3.45,
+            "winged": true
+          },
+          "params": {},
+          "polycount": 7832,
+          "previews": {
+            "back34": "tools/asset-factory/library/generated/creatures/dragons/dragon_38939/attempt01/view_back34.png",
+            "front34": "tools/asset-factory/library/generated/creatures/dragons/dragon_38939/attempt01/view_front34.png",
+            "side": "tools/asset-factory/library/generated/creatures/dragons/dragon_38939/attempt01/view_side.png",
+            "top": "tools/asset-factory/library/generated/creatures/dragons/dragon_38939/attempt01/view_top.png"
+          },
+          "seed": 38939,
+          "status": "needs_review",
+          "texture_paths": [
+            "tools/asset-factory/library/materials/scales",
+            "tools/asset-factory/library/materials/glass",
+            "tools/asset-factory/library/materials/skin",
+            "tools/asset-factory/library/materials/skin"
+          ],
+          "time": "2026-12-14T05:26:54",
+          "warnings": [
+            "manifold_edges"
+          ]
+        }
+      ],
+      "category": "creatures/dragons",
+      "generation_method": "procedural:creatures.creature",
+      "id": "dragon_38939",
+      "latest_attempt": 0,
+      "licence": "Original asset generated procedurally by the Luminara Asset Factory from code in this repository; no third-party geometry. Textures: procedural (CC0-equivalent, generated) unless the material entry says otherwise.",
+      "name": "dragon 38939",
+      "quality_status": "needs_review",
+      "recipe": "dragon",
+      "seed": 38939,
+      "versions": []
+    },
+    "spider_62696": {
+      "agent": "creature_designer",
+      "attempts": [
+        {
+          "blender_source": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt01/source.blend",
+          "failed": [
+            "polygon_budget"
+          ],
+          "glb": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt01/spider_62696.packed.glb",
+          "glb_kb": 261,
+          "iteration": 0,
+          "lods": [
+            {
+              "distance": 0.0,
+              "level": 0,
+              "ratio": 1.0,
+              "tris": 21960
+            }
+          ],
+          "materials": [
+            "skin",
+            "glass"
+          ],
+          "meta": {
+            "kind": "spider",
+            "palette": [
+              [
+                0.15,
+                0.15,
+                0.25
+              ],
+              [
+                0.61,
+                0.52,
+                0.73
+              ]
+            ],
+            "size": 1.26,
+            "winged": false
+          },
+          "params": {},
+          "polycount": 21960,
+          "previews": {
+            "back34": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt01/view_back34.png",
+            "front34": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt01/view_front34.png",
+            "side": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt01/view_side.png",
+            "top": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt01/view_top.png"
+          },
+          "seed": 62696,
+          "status": "qa_failed",
+          "texture_paths": [
+            "tools/asset-factory/library/materials/skin",
+            "tools/asset-factory/library/materials/glass"
+          ],
+          "time": "2026-12-14T05:26:54",
+          "warnings": []
+        },
+        {
+          "blender_source": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt02/source.blend",
+          "failed": [
+            "polygon_budget"
+          ],
+          "glb": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt02/spider_62696.packed.glb",
+          "glb_kb": 261,
+          "iteration": 1,
+          "lods": [
+            {
+              "distance": 0.0,
+              "level": 0,
+              "ratio": 1.0,
+              "tris": 21960
+            }
+          ],
+          "materials": [
+            "skin",
+            "glass"
+          ],
+          "meta": {
+            "kind": "spider",
+            "palette": [
+              [
+                0.15,
+                0.15,
+                0.25
+              ],
+              [
+                0.61,
+                0.52,
+                0.73
+              ]
+            ],
+            "size": 1.26,
+            "winged": false
+          },
+          "params": {
+            "detail": 0.7
+          },
+          "polycount": 21960,
+          "previews": {
+            "back34": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt02/view_back34.png",
+            "front34": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt02/view_front34.png",
+            "side": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt02/view_side.png",
+            "top": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt02/view_top.png"
+          },
+          "seed": 62696,
+          "status": "qa_failed",
+          "texture_paths": [
+            "tools/asset-factory/library/materials/skin",
+            "tools/asset-factory/library/materials/glass"
+          ],
+          "time": "2026-12-14T05:27:06",
+          "warnings": []
+        },
+        {
+          "blender_source": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt03/source.blend",
+          "failed": [
+            "polygon_budget"
+          ],
+          "glb": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt03/spider_62696.packed.glb",
+          "glb_kb": 261,
+          "iteration": 2,
+          "lods": [
+            {
+              "distance": 0.0,
+              "level": 0,
+              "ratio": 1.0,
+              "tris": 21960
+            }
+          ],
+          "materials": [
+            "skin",
+            "glass"
+          ],
+          "meta": {
+            "kind": "spider",
+            "palette": [
+              [
+                0.15,
+                0.15,
+                0.25
+              ],
+              [
+                0.61,
+                0.52,
+                0.73
+              ]
+            ],
+            "size": 1.26,
+            "winged": false
+          },
+          "params": {
+            "detail": 0.49
+          },
+          "polycount": 21960,
+          "previews": {
+            "back34": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt03/view_back34.png",
+            "front34": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt03/view_front34.png",
+            "side": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt03/view_side.png",
+            "top": "tools/asset-factory/library/generated/creatures/monsters/spider_62696/attempt03/view_top.png"
+          },
+          "seed": 62696,
+          "status": "qa_failed",
+          "texture_paths": [
+            "tools/asset-factory/library/materials/skin",
+            "tools/asset-factory/library/materials/glass"
+          ],
+          "time": "2026-12-14T05:27:19",
+          "warnings": []
+        }
+      ],
+      "category": "creatures/monsters",
+      "generation_method": "procedural:creatures.creature",
+      "id": "spider_62696",
+      "latest_attempt": 2,
+      "licence": "Original asset generated procedurally by the Luminara Asset Factory from code in this repository; no third-party geometry. Textures: procedural (CC0-equivalent, generated) unless the material entry says otherwise.",
+      "name": "spider 62696",
+      "quality_status": "qa_failed",
+      "recipe": "spider",
+      "seed": 62696,
+      "versions": []
+    },
+    "troll_46858": {
+      "agent": "creature_designer",
+      "attempts": [
+        {
+          "blender_source": "tools/asset-factory/library/generated/creatures/monsters/troll_46858/attempt01/source.blend",
+          "failed": [],
+          "glb": "tools/asset-factory/library/generated/creatures/monsters/troll_46858/attempt01/troll_46858.packed.glb",
+          "glb_kb": 118.8,
+          "iteration": 0,
+          "lods": [
+            {
+              "distance": 0.0,
+              "level": 0,
+              "ratio": 1.0,
+              "tris": 5624
+            }
+          ],
+          "materials": [
+            "skin",
+            "glass"
+          ],
+          "meta": {
+            "bulk": 1.72,
+            "height": 2.68,
+            "hunch": 0.22,
+            "kind": "troll",
+            "palette": [
+              [
+                0.42,
+                0.5,
+                0.38
+              ],
+              [
+                0.55,
+                0.6,
+                0.48
+              ]
+            ],
+            "winged": false
+          },
+          "params": {},
+          "polycount": 5624,
+          "previews": {
+            "back34": "tools/asset-factory/library/generated/creatures/monsters/troll_46858/attempt01/view_back34.png",
+            "front34": "tools/asset-factory/library/generated/creatures/monsters/troll_46858/attempt01/view_front34.png",
+            "side": "tools/asset-factory/library/generated/creatures/monsters/troll_46858/attempt01/view_side.png",
+            "top": "tools/asset-factory/library/generated/creatures/monsters/troll_46858/attempt01/view_top.png"
+          },
+          "seed": 46858,
+          "status": "qa_passed",
+          "texture_paths": [
+            "tools/asset-factory/library/materials/skin",
+            "tools/asset-factory/library/materials/glass"
+          ],
+          "time": "2026-12-14T05:26:54",
+          "warnings": []
+        }
+      ],
+      "category": "creatures/monsters",
+      "generation_method": "procedural:creatures.creature",
+      "id": "troll_46858",
+      "latest_attempt": 0,
+      "licence": "Original asset generated procedurally by the Luminara Asset Factory from code in this repository; no third-party geometry. Textures: procedural (CC0-equivalent, generated) unless the material entry says otherwise.",
+      "name": "troll 46858",
+      "quality_status": "qa_passed",
+      "recipe": "troll",
+      "seed": 46858,
+      "versions": []
+    },
+    "wolf_31020": {
+      "agent": "creature_designer",
+      "attempts": [
+        {
+          "blender_source": "tools/asset-factory/library/generated/creatures/animals/wolf_31020/attempt01/source.blend",
+          "failed": [],
+          "glb": "tools/asset-factory/library/generated/creatures/animals/wolf_31020/attempt01/wolf_31020.packed.glb",
+          "glb_kb": 147.4,
+          "iteration": 0,
+          "lods": [
+            {
+              "distance": 0.0,
+              "level": 0,
+              "ratio": 1.0,
+              "tris": 6822
+            }
+          ],
+          "materials": [
+            "fur",
+            "glass"
+          ],
+          "meta": {
+            "body": 0.97,
+            "girth": 0.22,
+            "height": 0.72,
+            "kind": "wolf",
+            "leg": 0.46,
+            "neck": 0.39,
+            "palette": [
+              [
+                0.35,
+                0.3,
+                0.27
+              ],
+              [
+                0.75,
+                0.7,
+                0.65
+              ]
+            ],
+            "tail": 0.46,
+            "winged": false
+          },
+          "params": {},
+          "polycount": 6822,
+          "previews": {
+            "back34": "tools/asset-factory/library/generated/creatures/animals/wolf_31020/attempt01/view_back34.png",
+            "front34": "tools/asset-factory/library/generated/creatures/animals/wolf_31020/attempt01/view_front34.png",
+            "side": "tools/asset-factory/library/generated/creatures/animals/wolf_31020/attempt01/view_side.png",
+            "top": "tools/asset-factory/library/generated/creatures/animals/wolf_31020/attempt01/view_top.png"
+          },
+          "seed": 31020,
+          "status": "qa_passed",
+          "texture_paths": [
+            "tools/asset-factory/library/materials/fur",
+            "tools/asset-factory/library/materials/glass"
+          ],
+          "time": "2026-12-14T05:26:54",
+          "warnings": []
+        }
+      ],
+      "category": "creatures/animals",
+      "generation_method": "procedural:creatures.creature",
+      "id": "wolf_31020",
+      "latest_attempt": 0,
+      "licence": "Original asset generated procedurally by the Luminara Asset Factory from code in this repository; no third-party geometry. Textures: procedural (CC0-equivalent, generated) unless the material entry says otherwise.",
+      "name": "wolf 31020",
+      "quality_status": "qa_passed",
+      "recipe": "wolf",
+      "seed": 31020,
+      "versions": []
+    },
+    "wyvern_54777": {
+      "agent": "creature_designer",
+      "attempts": [
+        {
+          "blender_source": "tools/asset-factory/library/generated/creatures/dragons/wyvern_54777/attempt01/source.blend",
+          "failed": [],
+          "glb": "tools/asset-factory/library/generated/creatures/dragons/wyvern_54777/attempt01/wyvern_54777.packed.glb",
+          "glb_kb": 124.5,
+          "iteration": 0,
+          "lods": [
+            {
+              "distance": 0.0,
+              "level": 0,
+              "ratio": 1.0,
+              "tris": 5794
+            }
+          ],
+          "materials": [
+            "scales",
+            "glass",
+            "skin",
+            "skin"
+          ],
+          "meta": {
+            "bulk": 1.6,
+            "height": 1.69,
+            "hunch": 0.5,
+            "kind": "wyvern",
+            "palette": [
+              [
+                0.2,
+                0.25,
+                0.35
+              ],
+              [
+                0.6,
+                0.65,
+                0.7
+              ]
+            ],
+            "winged": true
+          },
+          "params": {},
+          "polycount": 5794,
+          "previews": {
+            "back34": "tools/asset-factory/library/generated/creatures/dragons/wyvern_54777/attempt01/view_back34.png",
+            "front34": "tools/asset-factory/library/generated/creatures/dragons/wyvern_54777/attempt01/view_front34.png",
+            "side": "tools/asset-factory/library/generated/creatures/dragons/wyvern_54777/attempt01/view_side.png",
+            "top": "tools/asset-factory/library/generated/creatures/dragons/wyvern_54777/attempt01/view_top.png"
+          },
+          "seed": 54777,
+          "status": "needs_review",
+          "texture_paths": [
+            "tools/asset-factory/library/materials/scales",
+            "tools/asset-factory/library/materials/glass",
+            "tools/asset-factory/library/materials/skin",
+            "tools/asset-factory/library/materials/skin"
+          ],
+          "time": "2026-12-14T05:26:54",
+          "warnings": [
+            "manifold_edges"
+          ]
+        }
+      ],
+      "category": "creatures/dragons",
+      "generation_method": "procedural:creatures.creature",
+      "id": "wyvern_54777",
+      "latest_attempt": 0,
+      "licence": "Original asset generated procedurally by the Luminara Asset Factory from code in this repository; no third-party geometry. Textures: procedural (CC0-equivalent, generated) unless the material entry says otherwise.",
+      "name": "wyvern 54777",
+      "quality_status": "needs_review",
+      "recipe": "wyvern",
+      "seed": 54777,
+      "versions": []
+    }
+  },
+  "schema": 1
+}

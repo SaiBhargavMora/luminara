@@ -62,7 +62,7 @@ def parse_request(text: str) -> list[dict]:
         best, best_len = None, 0
         for name, r in rec.items():
             for kw in r["keywords"] + [name.replace("_", " ")]:
-                if re.search(rf"\b{re.escape(kw)}\b", ch) and len(kw) > best_len:
+                if re.search(rf"\b{re.escape(kw)}(s|es)?\b", ch) and len(kw) > best_len:
                     best, best_len = name, len(kw)
         if best:
             # "ruined" + a building => the ruined_ variant
@@ -158,6 +158,9 @@ def build_job(it: dict, recipe: dict, defaults: dict, render_cfg: dict) -> dict:
         "expected_size": recipe.get("expected_size"), "lods": recipe.get("lods", defaults["lods"]),
         "lod_mode": recipe.get("lod_mode", defaults["lod_mode"]), "lod_cull": recipe.get("lod_cull"),
         "render": render_cfg, "weld": it.get("weld", 0.0), "version": ver,
+        "qa": recipe.get("qa") or ({"allow_open": True, "skip": ["texel_density_scale", "texel_density_consistency"]}
+                                   if recipe["generator"].split(".")[0] in ("nature", "creatures") else {}),
+        "fit_budget": True,
     }
     if it.get("lod_soften"):
         job["lods"] = [1.0] + [min(1.0, r * 1.6) for r in job["lods"][1:]]

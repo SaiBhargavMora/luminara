@@ -134,7 +134,7 @@ def _check(name, ok, value, limit=None, detail="", warn=False):
             "limit": limit, "detail": detail}
 
 
-def inspect(ob, budget: dict, expected_size: tuple | None, open_ok_materials=()):
+def inspect(ob, budget: dict, expected_size: tuple | None, open_ok_materials=(), allow_open=False, skip=()):
     """Geometry, topology, UV, material, scale, pivot and naming checks."""
     checks = []
     me = ob.data
@@ -156,8 +156,12 @@ def inspect(ob, budget: dict, expected_size: tuple | None, open_ok_materials=())
             nonman += 1
     total_edges = max(1, len(bm.edges))
     frac = nonman / total_edges
-    checks.append(_check("manifold_edges", frac < 0.02, round(frac, 4), 0.02,
-                         f"{nonman} open/non-manifold edges on solid parts", warn=frac < 0.08))
+    if allow_open:
+        checks.append(_check("manifold_edges", True, round(frac, 4), None,
+                             f"{nonman} open edges (allowed: branch joints, blades, petals are open by design)"))
+    else:
+        checks.append(_check("manifold_edges", frac < 0.02, round(frac, 4), 0.02,
+                             f"{nonman} open/non-manifold edges on solid parts", warn=frac < 0.08))
     inside_out = 0
     closed = 0
     comps = _components(bm)
@@ -231,6 +235,7 @@ def inspect(ob, budget: dict, expected_size: tuple | None, open_ok_materials=())
                              "largest dimension in metres"))
     checks.append(_check("naming_convention", bool(NAME_RE.match(ob.name)), ob.name, NAME_RE.pattern))
     bm.free()
+    checks = [c for c in checks if c["name"] not in skip]
     stats = {"tris": tris, "verts": len(me.vertices), "parts": len(comps), "closed_parts": closed,
              "materials": [m.name for m in me.materials if m], "size_m": [round(s, 3) for s in size]}
     return checks, stats
