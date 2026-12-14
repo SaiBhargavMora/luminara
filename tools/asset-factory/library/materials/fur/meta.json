@@ -1,0 +1,17 @@
+{
+  "name": "fur",
+  "description": "Neutral fur (tinted by vertex colour)",
+  "tile_size_m": 0.5,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.0057712144225465795,
+  "mean_albedo": [
+    0.803,
+    0.776,
+    0.731
+  ],
+  "mean_roughness": 0.9
+}

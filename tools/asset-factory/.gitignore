@@ -1,0 +1,10 @@
+node_modules/
+work/
+library/generated/
+__pycache__/
+*.pyc
+*.blend1
+# the PBR library is rebuilt from code (python factory.py materials); only metadata + contact sheet are kept
+library/materials/*/*.png
+library/references/
+library/approved/

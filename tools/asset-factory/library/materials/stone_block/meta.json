@@ -1,0 +1,17 @@
+{
+  "name": "stone_block",
+  "description": "Dressed ashlar blocks",
+  "tile_size_m": 2.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.01161800053591723,
+  "mean_albedo": [
+    0.526,
+    0.498,
+    0.453
+  ],
+  "mean_roughness": 0.873
+}

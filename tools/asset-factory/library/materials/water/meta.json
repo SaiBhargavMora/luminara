@@ -1,0 +1,17 @@
+{
+  "name": "water",
+  "description": "Water surface",
+  "tile_size_m": 4.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.016948291802408134,
+  "mean_albedo": [
+    0.126,
+    0.292,
+    0.322
+  ],
+  "mean_roughness": 0.06
+}

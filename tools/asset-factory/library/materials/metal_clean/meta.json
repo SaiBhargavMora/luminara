@@ -1,0 +1,17 @@
+{
+  "name": "metal_clean",
+  "description": "Forged steel",
+  "tile_size_m": 1.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.0012812166800608954,
+  "mean_albedo": [
+    0.342,
+    0.335,
+    0.328
+  ],
+  "mean_roughness": 0.521
+}

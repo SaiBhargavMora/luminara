@@ -1,0 +1,17 @@
+{
+  "name": "sand",
+  "description": "Rippled sand",
+  "tile_size_m": 2.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.0072469827958114245,
+  "mean_albedo": [
+    0.776,
+    0.694,
+    0.531
+  ],
+  "mean_roughness": 0.9
+}

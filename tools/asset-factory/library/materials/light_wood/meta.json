@@ -1,0 +1,17 @@
+{
+  "name": "light_wood",
+  "description": "Fresh-cut pine for furniture and new builds",
+  "tile_size_m": 1.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.005919613801412549,
+  "mean_albedo": [
+    0.55,
+    0.415,
+    0.266
+  ],
+  "mean_roughness": 0.721
+}

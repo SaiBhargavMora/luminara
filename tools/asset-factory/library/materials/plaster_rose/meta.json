@@ -1,0 +1,17 @@
+{
+  "name": "plaster_rose",
+  "description": "Rose limewash (Luminara palette)",
+  "tile_size_m": 2.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.004623749823774408,
+  "mean_albedo": [
+    0.844,
+    0.723,
+    0.715
+  ],
+  "mean_roughness": 0.93
+}

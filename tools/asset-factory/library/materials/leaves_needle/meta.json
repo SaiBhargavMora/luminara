@@ -1,0 +1,17 @@
+{
+  "name": "leaves_needle",
+  "description": "Conifer needle atlas (alpha)",
+  "tile_size_m": 1.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": true,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.0029961824486456888,
+  "mean_albedo": [
+    0.047,
+    0.081,
+    0.046
+  ],
+  "mean_roughness": 0.65
+}

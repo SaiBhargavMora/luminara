@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Luminara Asset Factory viewer</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #263B50; color: #eee; font: 13px system-ui, sans-serif; overflow: hidden }
+    #ui { position: absolute; left: 10px; top: 10px; background: #0008; padding: 8px 10px; border-radius: 6px; max-width: 46vw }
+    #ui select { max-width: 100% }
+    canvas { display: block }
+  </style>
+</head>
+<body>
+  <div id="ui"><b>Asset Factory viewer</b> · <span id="info">loading…</span><br />
+    <select id="pick"></select> <label><input type="checkbox" id="spin" checked /> turntable</label>
+    <label>LOD <select id="lod"><option value="auto">auto</option><option>0</option><option>1</option><option>2</option></select></label>
+  </div>
+  <script type="module" src="./viewer.jsx"></script>
+</body>
+</html>

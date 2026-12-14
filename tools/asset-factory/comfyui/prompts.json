@@ -1,0 +1,13 @@
+{
+  "_doc": "Reusable prompt blocks. The style block keeps every image in one art direction; subject templates fill %SUBJECT%. Consistency across a set: same style block + same seed family + the variation_from_reference workflow seeded with an approved image.",
+  "style": "stylised realistic medieval fantasy, Luminara, miniature diorama feel, soft dusk light, muted palette of deep blue #263B50, sage teal #668F91, lavender #9B85BB, moss green #A7BD8A, warm gold #E5C991, rose #D5B6C8, hand-crafted detail, high quality",
+  "negative": "text, watermark, signature, logo, blurry, lowres, jpeg artifacts, deformed, extra limbs, cropped, frame, border, photo of a person, nsfw",
+  "templates": {
+    "concept_architecture": "%STYLE%, concept art of a %SUBJECT%, full building visible, three-quarter view, clear silhouette, timber, stone and plaster materials",
+    "concept_creature": "%STYLE%, creature design sheet of a %SUBJECT%, full body side view, neutral pose, clear anatomy",
+    "concept_character": "%STYLE%, character concept of a %SUBJECT%, full body, front view, A-pose, plain background",
+    "environment": "%STYLE%, environment concept of %SUBJECT%, wide shot, atmospheric depth",
+    "texture": "seamless tileable texture of %SUBJECT%, top-down orthographic, flat even lighting, no shadows, no perspective, highly detailed surface, photographic material scan",
+    "object_for_3d": "single %SUBJECT%, centred, isolated on a plain white background, three-quarter view from slightly above, soft even studio lighting, no shadow, whole object in frame"
+  }
+}

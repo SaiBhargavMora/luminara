@@ -1,0 +1,77 @@
+{
+  "_doc": "Local open-weight models the factory may use. Nothing here is downloaded automatically: setup-comfyui.ps1 / setup-triposr.ps1 read this file, check the exact size with an HTTP HEAD request, check free disk, VRAM and RAM, show the licence, and ask before every download. vram_gb = comfortable fit; lowvram_gb = runs with offloading (slower); ram_gb = system RAM needed while loaded. Sizes/licences checked 2026-12-14 (Hugging Face pages and vendor docs); re-checked live by the setup scripts.",
+  "hardware_target": {"gpu": "NVIDIA RTX 3050 Laptop (4 GB or 6 GB VRAM variants exist; hardware-check.ps1 reports which)", "ram_gb": 16, "cpu": "AMD Ryzen 7"},
+  "models": [
+    {
+      "id": "sd15-base", "role": "image: concept art, references, tileable textures", "tier": "4GB default",
+      "engine": "comfyui", "folder": "models/checkpoints",
+      "files": [{"name": "v1-5-pruned-emaonly-fp16.safetensors", "url": "https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive/resolve/main/v1-5-pruned-emaonly-fp16.safetensors", "size_gb": 2.13}],
+      "vram_gb": 2.6, "lowvram_gb": 1.8, "ram_gb": 4, "cpu_ok": true,
+      "licence": "CreativeML OpenRAIL-M", "commercial": "yes, with the licence's use restrictions (no harmful uses; pass the restrictions on)",
+      "notes": "Fits a 4 GB laptop GPU fully. 512x512 native. Seamless textures via the circular-padding trick in comfyui/workflows/texture_sd15.json."
+    },
+    {
+      "id": "sdxl-base", "role": "image: higher quality concept art and references", "tier": "6GB recommended (4GB with --lowvram, slow)",
+      "engine": "comfyui", "folder": "models/checkpoints",
+      "files": [{"name": "sd_xl_base_1.0.safetensors", "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors", "size_gb": 6.94}],
+      "vram_gb": 6.0, "lowvram_gb": 3.8, "ram_gb": 10, "cpu_ok": false,
+      "licence": "CreativeML OpenRAIL++-M", "commercial": "yes, with the licence's use restrictions",
+      "notes": "1024x1024 native. On 4 GB use ComfyUI --lowvram; expect ~1-2 min per image. Do not use SDXL-Turbo: its licence is non-commercial."
+    },
+    {
+      "id": "flux2-klein-4b", "role": "image: best prompt following, multi-reference consistency (same character/building from several refs)", "tier": "optional, 6GB+ GPU and 16GB RAM, slow on this laptop",
+      "engine": "comfyui", "folder": "models/diffusion_models",
+      "files": [
+        {"name": "flux-2-klein-4b-fp8.safetensors", "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/main/flux-2-klein-4b-fp8.safetensors", "size_gb": 4.0, "folder": "models/diffusion_models"},
+        {"name": "qwen_3_4b.safetensors", "url": "https://huggingface.co/Comfy-Org/flux2-klein-4B/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors", "size_gb": 8.0, "folder": "models/text_encoders"},
+        {"name": "flux2-vae.safetensors", "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors", "size_gb": 0.3, "folder": "models/vae"}
+      ],
+      "vram_gb": 8.4, "lowvram_gb": 5.3, "ram_gb": 14, "cpu_ok": false,
+      "licence": "Apache-2.0", "commercial": "yes",
+      "notes": "Comfy's own measurement is ~8.4 GB VRAM for the distilled 4B. With weight offloading it can run on 6 GB but the 8 GB text encoder competes for 16 GB system RAM: run it alone, with nothing else loaded. Sizes approximate until the setup script's HEAD check."
+    },
+    {
+      "id": "triposr", "role": "image-to-3D: rough single-image reconstruction for blockouts", "tier": "6GB at default settings; 4GB with smaller chunk size or CPU",
+      "engine": "triposr", "folder": "models/triposr",
+      "files": [
+        {"name": "model.ckpt", "url": "https://huggingface.co/stabilityai/TripoSR/resolve/main/model.ckpt", "size_gb": 1.68},
+        {"name": "config.yaml", "url": "https://huggingface.co/stabilityai/TripoSR/resolve/main/config.yaml", "size_gb": 0.0}
+      ],
+      "vram_gb": 6.0, "lowvram_gb": 3.5, "ram_gb": 6, "cpu_ok": true,
+      "licence": "MIT (code and weights)", "commercial": "yes",
+      "notes": "Outputs vertex-coloured meshes (--bake-texture for a UV texture). Never production-ready: the factory repairs, remeshes, UVs, re-materials and LODs every result and keeps it in references/ until it passes QA."
+    },
+    {
+      "id": "stable-fast-3d", "role": "image-to-3D with UVs and material values", "tier": "optional, 6GB",
+      "engine": "sf3d", "folder": "models/sf3d",
+      "files": [{"name": "model.safetensors", "url": "https://huggingface.co/stabilityai/stable-fast-3d/resolve/main/model.safetensors", "size_gb": 1.0}],
+      "vram_gb": 6.0, "lowvram_gb": null, "ram_gb": 8, "cpu_ok": false,
+      "licence": "Stability AI Community Licence (gated repo: accept on Hugging Face first)", "commercial": "only while annual revenue < US$1M",
+      "notes": "Better topology and UVs than TripoSR. Gated and revenue-limited, so it is off by default."
+    },
+    {
+      "id": "rembg-u2net", "role": "background removal before image-to-3D", "tier": "CPU",
+      "engine": "python", "folder": "models/rembg",
+      "files": [{"name": "u2net.onnx", "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx", "size_gb": 0.18}],
+      "vram_gb": 0, "lowvram_gb": 0, "ram_gb": 1, "cpu_ok": true,
+      "licence": "MIT (rembg) / Apache-2.0 (U2-Net)", "commercial": "yes",
+      "notes": "TripoSR needs a clean foreground; rembg runs on CPU in seconds."
+    }
+  ],
+  "rejected": [
+    {"id": "hunyuan3d-2.x", "why": "Tencent Hunyuan Community Licence excludes the EU, UK and South Korea and needs 10 GB+ VRAM (29 GB with texture)."},
+    {"id": "trellis / trellis.2", "why": "MIT, excellent quality, but 16-24 GB VRAM."},
+    {"id": "instantmesh", "why": "Apache-2.0 but multi-view diffusion + reconstruction does not fit 4-6 GB."},
+    {"id": "sdxl-turbo, flux.1-dev, flux.2-klein-9b", "why": "Non-commercial licences."},
+    {"id": "any hosted API (Meshy, Tripo cloud, Rodin, OpenAI, Replicate...)", "why": "Paid or cloud inference: forbidden by the factory's cost policy."}
+  ],
+  "other_tools": [
+    {"id": "blender", "role": "procedural modelling, UVs (Smart UV / box projection), remesh (QuadriFlow, voxel), decimate, rigging, animation, rendering, glTF export", "licence": "GPL-2.0+ (outputs are yours)"},
+    {"id": "meshoptimizer / gltfpack", "role": "quantisation, meshopt compression, simplification", "licence": "MIT"},
+    {"id": "Khronos glTF-Validator", "role": "spec validation", "licence": "Apache-2.0"},
+    {"id": "Poly Haven", "role": "CC0 PBR textures/HDRIs (import with af/pbr_import.py)", "licence": "CC0"},
+    {"id": "ambientCG", "role": "CC0 PBR materials (import with af/pbr_import.py)", "licence": "CC0"},
+    {"id": "MPFB2 (MakeHuman for Blender)", "role": "future: production-quality human base meshes", "licence": "GPL code, CC0 assets"},
+    {"id": "Instant Meshes", "role": "future: quad retopology of image-to-3D results", "licence": "BSD-3"}
+  ]
+}

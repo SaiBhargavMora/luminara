@@ -1,0 +1,17 @@
+{
+  "name": "petal",
+  "description": "Neutral petal, tinted per flower",
+  "tile_size_m": 0.1,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.00039999740470840934,
+  "mean_albedo": [
+    0.977,
+    0.973,
+    0.968
+  ],
+  "mean_roughness": 0.55
+}

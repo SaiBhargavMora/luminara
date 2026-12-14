@@ -1,0 +1,17 @@
+{
+  "name": "grass",
+  "description": "Short turf",
+  "tile_size_m": 2.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.010095809614496503,
+  "mean_albedo": [
+    0.357,
+    0.455,
+    0.201
+  ],
+  "mean_roughness": 0.86
+}

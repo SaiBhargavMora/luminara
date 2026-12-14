@@ -1,0 +1,17 @@
+{
+  "name": "snow",
+  "description": "Packed snow",
+  "tile_size_m": 3.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.02066432384363716,
+  "mean_albedo": [
+    0.912,
+    0.931,
+    0.955
+  ],
+  "mean_roughness": 0.648
+}

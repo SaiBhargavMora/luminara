@@ -1,0 +1,17 @@
+{
+  "name": "roof_tiles",
+  "description": "Clay pantiles with moss",
+  "tile_size_m": 2.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.030694153160970343,
+  "mean_albedo": [
+    0.47,
+    0.239,
+    0.142
+  ],
+  "mean_roughness": 0.814
+}

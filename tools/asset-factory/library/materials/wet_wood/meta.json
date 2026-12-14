@@ -1,0 +1,17 @@
+{
+  "name": "wet_wood",
+  "description": "Rain-soaked planks, darker, glossy puddles",
+  "tile_size_m": 1.2,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.0055639259715255344,
+  "mean_albedo": [
+    0.169,
+    0.108,
+    0.056
+  ],
+  "mean_roughness": 0.269
+}

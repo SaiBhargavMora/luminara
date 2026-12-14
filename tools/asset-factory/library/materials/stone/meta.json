@@ -1,0 +1,17 @@
+{
+  "name": "stone",
+  "description": "Rubble stone masonry with lichen",
+  "tile_size_m": 2.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.02357161500991315,
+  "mean_albedo": [
+    0.45,
+    0.425,
+    0.383
+  ],
+  "mean_roughness": 0.878
+}

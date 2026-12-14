@@ -1,0 +1,17 @@
+{
+  "name": "feathers",
+  "description": "Neutral feathers (tinted by vertex colour)",
+  "tile_size_m": 0.3,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.0039164315041411105,
+  "mean_albedo": [
+    0.848,
+    0.824,
+    0.782
+  ],
+  "mean_roughness": 0.8
+}

@@ -1,0 +1,17 @@
+{
+  "name": "leaves_broad",
+  "description": "Broadleaf cluster atlas (alpha)",
+  "tile_size_m": 1.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": true,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.002999625760160746,
+  "mean_albedo": [
+    0.144,
+    0.193,
+    0.079
+  ],
+  "mean_roughness": 0.65
+}

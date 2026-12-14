@@ -1,0 +1,14 @@
+{
+  "name": "luminara-asset-factory",
+  "private": true,
+  "type": "module",
+  "description": "Node side of the asset factory: gltfpack (meshoptimizer) and Khronos glTF-Validator. Three.js validation reuses the game's own three/vite from the repo root.",
+  "scripts": {
+    "pack": "node scripts/pack.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "dependencies": {
+    "gltf-validator": "2.0.0-dev.3.10",
+    "gltfpack": "1.3.0"
+  }
+}

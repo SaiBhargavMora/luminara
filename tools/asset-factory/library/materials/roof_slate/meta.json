@@ -1,0 +1,17 @@
+{
+  "name": "roof_slate",
+  "description": "Grey-blue slate courses",
+  "tile_size_m": 2.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.018409252274449395,
+  "mean_albedo": [
+    0.237,
+    0.26,
+    0.27
+  ],
+  "mean_roughness": 0.562
+}

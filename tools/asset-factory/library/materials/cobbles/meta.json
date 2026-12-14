@@ -1,0 +1,17 @@
+{
+  "name": "cobbles",
+  "description": "Cobbled paving",
+  "tile_size_m": 2.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.02322797561712487,
+  "mean_albedo": [
+    0.338,
+    0.311,
+    0.269
+  ],
+  "mean_roughness": 0.88
+}

@@ -1,0 +1,17 @@
+{
+  "name": "roof_shingle",
+  "description": "Split wooden shingles",
+  "tile_size_m": 2.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.01827634277673229,
+  "mean_albedo": [
+    0.335,
+    0.259,
+    0.182
+  ],
+  "mean_roughness": 0.807
+}
