@@ -1,0 +1,43 @@
+// Stylised terrain palette driven by biome masks, height and slope.
+import * as THREE from 'three'
+import { RIVER } from '../Regions/regions.js'
+import { VILLAGE } from '../Regions/regions.js'
+
+const C = (h) => new THREE.Color(h)
+const grassA = C('#7fa35e'), grassB = C('#A7BD8A'), grassWarm = C('#b5bd78')
+const woodsA = C('#4c6e42'), woodsB = C('#5f7f4c'), woodsViolet = C('#5e6a5e')
+const heartGrass = C('#86c2a2')
+const ruinsA = C('#8b9877'), ruinsStone = C('#a39d90')
+const dirt = C('#b39a74'), pathStone = C('#a99c88')
+const sand = C('#d3c095'), wetSand = C('#a59a7c'), bed = C('#5f7d74')
+const rock = C('#8a8580'), mountainRock = C('#7a7687'), peak = C('#d9d3e8')
+const cobble = C('#b5a893')
+const tmp = new THREE.Color()
+
+// smoothstep(x, edgeA, edgeB) that also supports descending edges
+const sm = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
+
+export function terrainColor(b, ny, out) {
+  const h = b.height
+  // Base meadow with patchy variation.
+  out.copy(grassA).lerp(grassB, 0.35 + 0.35 * b.patch + 0.15 * b.variation)
+  out.lerp(grassWarm, sm(b.patch, 0.2, 0.7) * 0.4 * (1 - b.woods))
+  if (b.hills > 0) out.lerp(tmp.copy(grassB).lerp(grassWarm, 0.4 + 0.3 * b.variation), b.hills * 0.5)
+  if (b.woods > 0) out.lerp(tmp.copy(woodsA).lerp(woodsB, 0.5 + 0.5 * b.variation).lerp(woodsViolet, sm(b.patch, 0.3, 0.8) * 0.4), b.woods * 0.9)
+  if (b.heart > 0) out.lerp(heartGrass, b.heart * 0.6)
+  if (b.ruins > 0) out.lerp(tmp.copy(ruinsA).lerp(ruinsStone, sm(b.variation, 0.1, 0.6) * 0.6), b.ruins * 0.85)
+  // Village square cobbles
+  const dsq = Math.hypot(b.x - VILLAGE.square.x, b.z - VILLAGE.square.z)
+  if (dsq < VILLAGE.square.radius + 1.5) out.lerp(tmp.copy(cobble).multiplyScalar(0.92 + b.variation * 0.08), sm(dsq, VILLAGE.square.radius + 1.5, VILLAGE.square.radius - 0.5))
+  // Paths
+  if (b.path < 3) out.lerp(tmp.copy(dirt).lerp(pathStone, b.ruins + b.village * 0.6), sm(b.path, 2.4, 0.9) * 0.9)
+  // Shores and beds
+  if (h < 1.4) out.lerp(sand, sm(h, 1.4, 0.5) * (b.river < RIVER.width + 10 ? 0.75 : 0.9))
+  if (h < 0.3) out.lerp(wetSand, sm(h, 0.3, -0.3))
+  if (h < -0.4) out.lerp(bed, sm(h, -0.4, -2.5))
+  // Slopes -> rock; high mountains -> violet stone and pale peaks.
+  out.lerp(rock, sm(ny, 0.82, 0.62) * 0.85)
+  if (h > 16) out.lerp(mountainRock, sm(h, 16, 34) * 0.85)
+  if (h > 55) out.lerp(peak, sm(h, 55, 85) * sm(ny, 0.5, 0.8))
+  return out
+}

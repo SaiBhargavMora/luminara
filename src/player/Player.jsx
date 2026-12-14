@@ -1,0 +1,107 @@
+// Third-person player: Rapier kinematic capsule driven by Rapier's character
+// controller (slopes, steps, snapping, collision), fed by the pure Movement model.
+// Visuals live in a separate character component.
+import { useEffect, useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { RigidBody, CapsuleCollider, useRapier } from '@react-three/rapier'
+import * as THREE from 'three'
+import { CONFIG } from '../core/GameConfig.js'
+import { runtime } from '../core/runtime.js'
+import { getHeight } from '../world/Terrain/heightfield.js'
+import { createMoverState, stepMovement, afterCollision } from './Movement.js'
+import PlaceholderWanderer from './PlaceholderWanderer.jsx'
+import { useWorldStore } from '../store/worldStore.js'
+
+const P = CONFIG.player
+const FOOT = P.halfHeight + P.radius
+const LIMIT = CONFIG.world.half - CONFIG.world.playableMargin
+const MAX_WADE = 0.75 // metres of water the wanderer will step into
+
+export default function Player({ spawn }) {
+  const body = useRef(), collider = useRef(), visual = useRef(), anim = useRef()
+  const { world, rapier } = useRapier()
+  const mover = useMemo(() => { const s = createMoverState(); s.facing = spawn.facing ?? 0; return s }, [spawn])
+  const controller = useMemo(() => {
+    const c = world.createCharacterController(0.03)
+    c.setUp({ x: 0, y: 1, z: 0 })
+    c.setMaxSlopeClimbAngle(THREE.MathUtils.degToRad(P.maxSlopeDeg))
+    c.setMinSlopeSlideAngle(THREE.MathUtils.degToRad(P.maxSlopeDeg + 4))
+    c.enableAutostep(0.45, 0.18, true)
+    c.enableSnapToGround(0.45)
+    c.setApplyImpulsesToDynamicBodies(true)
+    c.setSlideEnabled(true)
+    return c
+  }, [world])
+  useEffect(() => () => world.removeCharacterController(controller), [world, controller])
+
+  const start = useMemo(() => [spawn.x, (spawn.y ?? getHeight(spawn.x, spawn.z)) + FOOT + 0.3, spawn.z], [spawn])
+  useEffect(() => {
+    runtime.player.position.set(spawn.x, start[1] - FOOT, spawn.z)
+    runtime.player.ready = true
+    return () => { runtime.player.ready = false; runtime.player.collider = null }
+  }, [spawn, start])
+
+  const tmp = useMemo(() => new THREE.Vector3(), [])
+
+  useFrame((state, delta) => {
+    const b = body.current, c = collider.current
+    if (!b || !c) return
+    runtime.player.collider = c
+    runtime.player.body = b
+    const playing = useWorldStore.getState().phase === 'playing'
+    const dt = Math.min(delta, 1 / 20)
+    const cur = b.translation()
+    if (playing) {
+      const desired = stepMovement(mover, runtime.input, runtime.camera.yaw, dt, performance.now())
+      controller.computeColliderMovement(c, desired, rapier.QueryFilterFlags.EXCLUDE_SENSORS)
+      const corr = controller.computedMovement()
+      const grounded = controller.computedGrounded()
+      afterCollision(mover, desired, corr, grounded, dt)
+      let nx = cur.x + corr.x, ny = cur.y + corr.y, nz = cur.z + corr.z
+      // world boundary
+      nx = THREE.MathUtils.clamp(nx, -LIMIT, LIMIT); nz = THREE.MathUtils.clamp(nz, -LIMIT, LIMIT)
+      // Deep water (lake, river channel) cannot be waded into: cross on bridges.
+      const curGround = getHeight(cur.x, cur.z), nextGround = getHeight(nx, nz)
+      const WL = CONFIG.world.waterLevel
+      if (nextGround < WL - MAX_WADE && nextGround < curGround && ny - FOOT < WL + 0.2) { nx = cur.x; nz = cur.z; mover.vx *= 0.5; mover.vz *= 0.5 }
+      // safety net: never fall through the world
+      const gh = getHeight(nx, nz)
+      if (ny - FOOT < gh - 2.5) { ny = gh + FOOT + 0.2; mover.vy = 0 }
+      b.setNextKinematicTranslation({ x: nx, y: ny, z: nz })
+      runtime.player.velocity.set(corr.x / dt, corr.y / dt, corr.z / dt)
+      runtime.player.position.set(nx, ny - FOOT, nz)
+    } else {
+      runtime.player.velocity.set(0, 0, 0)
+      runtime.player.position.set(cur.x, cur.y - FOOT, cur.z)
+    }
+    runtime.player.grounded = mover.grounded
+    runtime.player.facing = mover.facing
+    runtime.player.speed = Math.hypot(runtime.player.velocity.x, runtime.player.velocity.z)
+
+    // visuals
+    const v = visual.current
+    v.position.copy(runtime.player.position)
+    const prev = v.rotation.y
+    v.rotation.y = mover.facing
+    const a = anim.current
+    if (a) {
+      a.speed = runtime.player.speed
+      a.grounded = mover.grounded
+      a.vy = mover.vy
+      a.turnRate = dt > 0 ? Math.atan2(Math.sin(mover.facing - prev), Math.cos(mover.facing - prev)) / dt : 0
+      if (mover.landedImpact > 0) { a.landedImpact = mover.landedImpact; mover.landedImpact = 0 }
+    }
+    void tmp
+  }, -5)
+
+  return (
+    <>
+      <RigidBody ref={body} type="kinematicPosition" colliders={false} position={start} enabledRotations={[false, false, false]} ccd>
+        <CapsuleCollider ref={collider} args={[P.halfHeight, P.radius]} />
+      </RigidBody>
+      <group ref={visual}>
+        <PlaceholderWanderer ref={anim} />
+      </group>
+    </>
+  )
+}
