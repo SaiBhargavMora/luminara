@@ -3,6 +3,7 @@
 import { createWorld, advance, serialize, deserialize, listeners } from './world.js'
 import { use as usePower } from './powers.js'
 import { dialogueFor } from './voice.js'
+import { setWeather } from '../systems/WeatherSystem.js'
 
 const KEY = 'luminara.world.v1'
 const AWAY_MINUTES_PER_DAY = 15 // while away, a day passes every 15 real minutes
@@ -12,6 +13,14 @@ let world = null
 let carry = 0
 let lastClock = null
 let lastSave = 0
+let skyDay = -1
+
+// The valley's weather of the day sets the sky at dawn; the sky then drifts on its own.
+function syncSky(w, force = false) {
+  if (!force && w.day === skyDay) return
+  skyDay = w.day
+  setWeather(w.weather.kind, { lock: false, seconds: force ? 8 : 40 })
+}
 
 export function loadWorld(seed = 'luminara') {
   let saved = null
@@ -42,10 +51,15 @@ export function tickWorld(clockTime) {
   carry += d * 24
   const hours = Math.floor(carry)
   if (hours > 0) { carry -= hours; advance(w, Math.min(hours, 48)) }
+  syncSky(w)
   const now = performance.now()
   if (now - lastSave > 30000) { lastSave = now; saveWorld() }
 }
 export function fastForward(days) { advance(getWorld(), days * 24); saveWorld() }
-export function intervene(key, target) { const r = usePower(getWorld(), key, target); saveWorld(); return r }
+export function intervene(key, target) {
+  const w = getWorld(), r = usePower(w, key, target)
+  if (r?.ok && (key === 'rain' || key === 'clear')) { w.weather.kind = w.weather.forced.kind; syncSky(w, true) }
+  saveWorld(); return r
+}
 export const villagerLine = (id, salt) => (world ? dialogueFor(world, id, salt) : null)
 export { listeners }

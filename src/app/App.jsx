@@ -58,13 +58,9 @@ export default function App() {
         } else st.setPhase('menu')
       })
       .catch((e) => { console.error(e); setError(e) })
-<<<<<<< HEAD
     loadWorld()
     window.__luminaraSim = { get world() { return getWorld() } }
-    if (debug) window.__luminara = { runtime, store: useWorldStore, chunkManager, celestialEvents, CONFIG, travel: Travel, interiors: INTERIORS, listInteractables, villagers, navGraph: getGraph, hourOf }
-=======
     if (debug) window.__luminara = { runtime, store: useWorldStore, chunkManager, celestialEvents, CONFIG, travel: Travel, interiors: INTERIORS, listInteractables, villagers, navGraph: getGraph, hourOf, fauna, weather: WeatherSystem }
->>>>>>> 685c3f706902403b71ef1260b9005d70f9b09a6c
   }, [])
 
   const begin = useCallback((sp) => {
