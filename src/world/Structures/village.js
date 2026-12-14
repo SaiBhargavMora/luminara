@@ -41,7 +41,56 @@ function garden(out, b, y, rng, { fenceBack = true, laundry = false, veg = false
   woodpile(lp, hw - 0.8, -b.d / 2 - 0.6, 0, Math.PI / 2, rng)
   if (rng() < 0.6) bench(lp, -hw + 1.2, b.d / 2 + 1.6, 0, Math.PI / 2)
   barrel(lp, b.w / 2 + 0.5, b.d / 2 - 0.4, 0, rng, 0.9)
+  // flower borders inside the front fence, either side of the gate
+  for (const [x0, x1] of [[-hw + 0.45, gateL - 0.35], [gateR + 0.35, hw - 0.45]]) flowerBed(lp, x0, x1, front - 0.45, rng)
+  // stepping stones from the gate to the door
+  const steps = 4
+  for (let i = 0; i < steps; i++) {
+    const z = front - 0.5 - (i + 0.5) * ((front - 0.5 - (b.d / 2 + 0.5)) / steps)
+    lp.push(P(new THREE.CylinderGeometry(0.28 + rng() * 0.08, 0.3 + rng() * 0.08, 0.06, 7), jitter(MAT.stone, rng, 0.08), { x: (rng() - 0.5) * 0.2, y: 0.03, z, ry: rng() * 3 }, { shade: 0.2 }))
+  }
+  // potted plants by the door
+  for (const sx of [-1, 1]) if (rng() < 0.7) pottedShrub(lp, sx * 0.95, b.d / 2 + 0.45, rng)
+  // a small fruit tree in the back garden
+  if (!laundry) {
+    const tx = hw - 1.3, tz = back + 1.3
+    fruitTree(lp, tx, tz, rng)
+    const [wx, , wz] = L(tx, tz)
+    colCyl(out, wx, y, wz, 0.14, 1.0)
+  }
   put(out, lp, b.x, y, b.z, b.rot)
+}
+
+const FLOWER_COLS = ['#D5B6C8', '#9B85BB', '#E5C991', '#f0a7c0', '#f4efe6', '#c86f6f', '#e39b5c']
+function flowerBed(lp, x0, x1, z, rng) {
+  const len = x1 - x0
+  if (len < 0.6) return
+  lp.push(P(box(len, 0.12, 0.6), '#5a4232', { x: (x0 + x1) / 2, y: 0.04, z }, { shade: 0.2 }))
+  const n = Math.max(2, Math.round(len / 0.38))
+  for (let i = 0; i < n; i++) {
+    const x = x0 + (i + 0.5) * (len / n) + (rng() - 0.5) * 0.12, zz = z + (rng() - 0.5) * 0.25
+    const hgt = 0.25 + rng() * 0.25
+    lp.push(P(blob(0.17, 0, 0.2, i), jitter('#5f8f4a', rng, 0.12), { x, y: hgt * 0.5, z: zz, sy: hgt * 3 }, { sway: 0.25 }))
+    const col = FLOWER_COLS[Math.floor(rng() * FLOWER_COLS.length)]
+    for (let k = 0; k < 3; k++) lp.push(P(new THREE.IcosahedronGeometry(0.055 + rng() * 0.03, 0), jitter(col, rng, 0.08), { x: x + (rng() - 0.5) * 0.24, y: hgt + 0.05 + rng() * 0.1, z: zz + (rng() - 0.5) * 0.22 }, { sway: 0.4 }))
+  }
+}
+
+function pottedShrub(lp, x, z, rng) {
+  lp.push(P(new THREE.CylinderGeometry(0.2, 0.15, 0.32, 9), jitter('#b0603e', rng, 0.06), { x, y: 0.16, z }, { shade: 0.25 }))
+  lp.push(P(new THREE.CylinderGeometry(0.21, 0.21, 0.04, 9), '#9a4f33', { x, y: 0.32, z }))
+  lp.push(P(blob(0.24, 1, 0.22, x * 7), jitter('#557f45', rng, 0.1), { x, y: 0.55, z, sy: 1.15 }, { sway: 0.2 }))
+  if (rng() < 0.6) { const col = FLOWER_COLS[Math.floor(rng() * FLOWER_COLS.length)]; for (let k = 0; k < 5; k++) lp.push(P(new THREE.IcosahedronGeometry(0.05, 0), col, { x: x + (rng() - 0.5) * 0.36, y: 0.55 + rng() * 0.3, z: z + (rng() - 0.5) * 0.36 })) }
+}
+
+function fruitTree(lp, x, z, rng) {
+  lp.push(P(new THREE.CylinderGeometry(0.09, 0.14, 1.7, 7), '#6b4c33', { x, y: 0.85, z, rz: (rng() - 0.5) * 0.12 }, { shade: 0.3 }))
+  for (let i = 0; i < 4; i++) {
+    const a = i * 1.7 + rng(), r = i === 0 ? 0 : 0.45
+    lp.push(P(blob(0.6 + rng() * 0.15, 1, 0.2, i + x), jitter('#5e8a46', rng, 0.1), { x: x + Math.cos(a) * r, y: 2.0 + (i === 0 ? 0.35 : rng() * 0.2), z: z + Math.sin(a) * r, sy: 0.85 }, { sway: 0.5, shade: 0.35 }))
+  }
+  const fruit = rng() < 0.5 ? '#c8402e' : '#e0b04a'
+  for (let k = 0; k < 9; k++) { const a = rng() * 6.28, r = 0.5 + rng() * 0.35; lp.push(P(new THREE.IcosahedronGeometry(0.06, 0), fruit, { x: x + Math.cos(a) * r, y: 1.75 + rng() * 0.6, z: z + Math.sin(a) * r }, { sway: 0.5 })) }
 }
 
 function cottage(out, b, y, rng) {
