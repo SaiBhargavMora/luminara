@@ -3,7 +3,8 @@
 // the camera (ground clearance) and the water shader (baked heightmap).
 import { CONFIG } from '../../core/GameConfig.js'
 import { createNoise2D, fbm, ridged, smoothstep, lerp } from '../../core/noise.js'
-import { REGIONS, RIVER, PATHS, PATH_WIDTH, LAKE, POND, ISLANDS, HEART_TREE, VILLAGE } from '../Regions/regions.js'
+import { REGIONS, RIVER, PATHS, PATH_WIDTH, LAKE, POND, ISLANDS, HEART_TREE, STREAMS, FOREST_POND, CLIFFS } from '../Regions/regions.js'
+import { SQUARE, PADS } from '../Regions/settlements.js'
 
 const seed = CONFIG.world.seed
 const nBase = createNoise2D(seed)
@@ -12,6 +13,8 @@ const nHills = createNoise2D(seed + 2)
 const nWarp = createNoise2D(seed + 3)
 const nMount = createNoise2D(seed + 4)
 
+const VILLAGE = { square: SQUARE }
+const WATER_LEVEL_C = CONFIG.world.waterLevel
 const regionById = Object.fromEntries(REGIONS.map((r) => [r.id, r]))
 
 function segDist(px, pz, ax, az, bx, bz) {
@@ -48,7 +51,11 @@ function smoothPolyline(pts, steps = 6) {
 
 export const RIVER_CURVE = smoothPolyline(RIVER.points, 8)
 export const PATH_CURVES = PATHS.map((p) => smoothPolyline(p, 6))
+export const STREAM_CURVES = STREAMS.map((s) => ({ ...s, curve: smoothPolyline(s.points, 6) }))
 
+export function streamDistance(x, z) {
+  return streamInfo(x, z)
+}
 export function riverDistance(x, z) {
   const w = nWarp(x * 0.05, z * 0.05) * 2.2
   return distToPolyline(x, z, RIVER_CURVE) + w
@@ -90,7 +97,7 @@ export function edgeDistance(x, z) {
   return Math.pow(Math.pow(ax, 6) + Math.pow(az, 6), 1 / 6)
 }
 
-export function getHeight(x, z) {
+function landHeight(x, z) {
   const n = fbm(nBase, x * 0.0065, z * 0.0065, 4)
   const d = fbm(nDetail, x * 0.04, z * 0.04, 3)
   let h = 3.4 + n * 3.0 + d * 0.55
@@ -148,7 +155,107 @@ export function getHeight(x, z) {
     const r = ridged(nMount, x * 0.012, z * 0.012, 5)
     h += smoothstep(165, 192, e) * 5 + m * m * (28 + r * 46)
   }
+
+  // Rock shelves that make waterfalls, with a pool on top.
+  for (const c of CLIFFS) {
+    const dx = x - c.x, dz = z - c.z
+    const dd = Math.sqrt(dx * dx + dz * dz)
+    if (dd < c.radius * 1.8) {
+      const shelf = smoothstep(c.radius * 1.6, c.radius * 0.7, dd + nDetail(x * 0.3, z * 0.3) * 1.5)
+      h = Math.max(h, lerp(h, c.pool.level + 1.2 + d * 0.6, shelf))
+      const pd = Math.hypot(x - c.pool.x, z - c.pool.z)
+      if (pd < c.pool.radius + 2) h = lerp(h, c.pool.level - 1, smoothstep(c.pool.radius + 1.5, c.pool.radius - 1, pd))
+    }
+    // a notch in the rim where the pool spills over into the fall
+    const nd = segDist(x, z, c.pool.x, c.pool.z, c.fall.from[0], c.fall.from[1])
+    if (nd < 2.4) h = Math.min(h, lerp(h, c.pool.level - 0.85, smoothstep(2.4, 0.9, nd)))
+  }
+
   return h
+}
+
+// Streams follow the land downhill: each curve gets a bed profile sampled from
+// the land and forced to never climb, so water always runs from source to mouth.
+for (const sc of STREAM_CURVES) {
+  const prof = []
+  let prev = Infinity
+  for (const [x, z] of sc.curve) {
+    let lowest = Infinity
+    for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; lowest = Math.min(lowest, landHeight(x + Math.cos(a) * 1.5, z + Math.sin(a) * 1.5)) }
+    prev = Math.min(prev, (lowest + landHeight(x, z)) / 2 - 0.15)
+    prof.push(prev)
+  }
+  sc.surface = prof.map((v) => Math.max(v, WATER_LEVEL_C - 0.05)) // water surface height per curve point
+}
+
+// The woodland pond sits where the stream ends, at the stream's own level.
+export const FOREST_POND_LEVEL = STREAM_CURVES[0].surface[STREAM_CURVES[0].surface.length - 1]
+
+/** Nearest point on a stream: distance, stream width and the water surface height there. */
+export function streamInfo(x, z) {
+  let best = Infinity, width = 1, surface = 0
+  for (const sc of STREAM_CURVES) {
+    const c = sc.curve
+    for (let i = 0; i < c.length - 1; i++) {
+      const ax = c[i][0], az = c[i][1], bx = c[i + 1][0], bz = c[i + 1][1]
+      const dx = bx - ax, dz = bz - az
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)))
+      const ex = ax + dx * t - x, ez = az + dz * t - z
+      const d = Math.sqrt(ex * ex + ez * ez)
+      if (d < best) { best = d; width = sc.width; surface = sc.surface[i] + (sc.surface[i + 1] - sc.surface[i]) * t }
+    }
+  }
+  return { d: best + nWarp(x * 0.15, z * 0.15) * 0.4, width, surface }
+}
+
+function baseHeight(x, z) {
+  let h = landHeight(x, z)
+  // Forest streams: a shallow channel just below the local water surface.
+  const st = streamInfo(x, z)
+  if (st.d < st.width + 4) {
+    const bed = st.surface - 0.45 - smoothstep(st.width, 0, st.d) * 0.25
+    h = Math.min(h, lerp(h, bed, smoothstep(st.width + 3.5, st.width * 0.5, st.d)))
+  }
+  const fp = Math.hypot(x - FOREST_POND.x, z - FOREST_POND.z)
+  if (fp < FOREST_POND.radius + 8) h = Math.min(h, lerp(h, FOREST_POND_LEVEL + FOREST_POND.depth, smoothstep(FOREST_POND.radius + 6, FOREST_POND.radius - 3, fp)))
+  return h
+}
+
+// Level platforms for buildings, camps and fields.
+const padHeights = new Map()
+function padHeight(p) {
+  if (!padHeights.has(p)) padHeights.set(p, Math.max(baseHeight(p.x, p.z), 0.8))
+  return padHeights.get(p)
+}
+
+export function getHeight(x, z) {
+  let h = baseHeight(x, z)
+  for (const p of PADS) {
+    const dx = x - p.x, dz = z - p.z
+    const lim = Math.max(p.hw, p.hd) + p.margin + 2
+    if (dx > lim || dx < -lim || dz > lim || dz < -lim) continue
+    const c = Math.cos(p.rot), s = Math.sin(p.rot)
+    const lx = Math.abs(dx * c - dz * s), lz = Math.abs(dx * s + dz * c)
+    const ox = Math.max(0, lx - p.hw), oz = Math.max(0, lz - p.hd)
+    const out = Math.sqrt(ox * ox + oz * oz)
+    if (out < p.margin) h = lerp(h, padHeight(p), smoothstep(p.margin, 0, out))
+  }
+  return h
+}
+
+/** 1 on a building pad, fading to 0 over 2 units outside it (for ground colour). */
+export function padWeight(x, z) {
+  let w = 0
+  for (const p of PADS) {
+    const dx = x - p.x, dz = z - p.z
+    const lim = Math.max(p.hw, p.hd) + 3
+    if (dx > lim || dx < -lim || dz > lim || dz < -lim) continue
+    const c = Math.cos(p.rot), s = Math.sin(p.rot)
+    const lx = Math.abs(dx * c - dz * s), lz = Math.abs(dx * s + dz * c)
+    const out = Math.hypot(Math.max(0, lx - p.hw + 1), Math.max(0, lz - p.hd + 1))
+    w = Math.max(w, smoothstep(2.5, 0, out))
+  }
+  return w
 }
 
 export function getNormal(x, z, out, eps = 0.5) {
@@ -171,6 +278,8 @@ export function sampleBiome(x, z, h, out = {}) {
   out.path = pathDistance(x, z)
   out.edge = edgeDistance(x, z)
   out.lakeShore = basinMask(x, z, LAKE, 5).mask
+  out.stream = streamDistance(x, z).d
+  out.pad = padWeight(x, z)
   out.height = h
   out.variation = nDetail(x * 0.11, z * 0.11)
   out.patch = fbm(nHills, x * 0.025 + 50, z * 0.025, 2)

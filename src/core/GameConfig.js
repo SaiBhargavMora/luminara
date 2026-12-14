@@ -40,7 +40,7 @@ export const CONFIG = {
     maxSlopeDeg: 50,
     coyoteTime: 0.12,
     jumpBuffer: 0.14,
-    spawn: { x: 6, z: 57, yaw: 0.05 },
+    spawn: { x: -3, z: 57.2, yaw: 1.45 },
   },
   camera: {
     distance: 6.5,

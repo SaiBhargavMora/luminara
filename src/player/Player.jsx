@@ -9,7 +9,7 @@ import { CONFIG } from '../core/GameConfig.js'
 import { runtime } from '../core/runtime.js'
 import { getHeight } from '../world/Terrain/heightfield.js'
 import { createMoverState, stepMovement, afterCollision } from './Movement.js'
-import PlaceholderWanderer from './PlaceholderWanderer.jsx'
+import Explorer from './Explorer.jsx'
 import { useWorldStore } from '../store/worldStore.js'
 
 const P = CONFIG.player
@@ -100,7 +100,7 @@ export default function Player({ spawn }) {
         <CapsuleCollider ref={collider} args={[P.halfHeight, P.radius]} />
       </RigidBody>
       <group ref={visual}>
-        <PlaceholderWanderer ref={anim} />
+        <Explorer ref={anim} />
       </group>
     </>
   )

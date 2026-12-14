@@ -15,6 +15,8 @@ import WorldStreamer from '../world/Streaming/WorldStreamer.jsx'
 import FarTerrain from '../world/Terrain/FarTerrain.jsx'
 import FarTrees from '../world/Vegetation/FarTrees.jsx'
 import Water from '../world/Water/Water.jsx'
+import WaterFeatures from '../world/Water/WaterFeatures.jsx'
+import Wildlife from '../world/Wildlife/Wildlife.jsx'
 import Landmarks from '../world/Structures/Landmarks.jsx'
 import Player from '../player/Player.jsx'
 import CameraController from '../player/CameraController.jsx'
@@ -67,6 +69,8 @@ export default function Game({ spawn }) {
         <FarTerrain />
         <FarTrees />
         <Water />
+        <WaterFeatures />
+        <Wildlife />
         <GameplaySystems />
         <PostFX />
         <StatsProbe />

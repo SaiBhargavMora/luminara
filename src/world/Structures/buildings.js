@@ -3,7 +3,7 @@
 import * as THREE from 'three'
 import { colorize, place, merge, blob, jaggedRock } from '../../core/geometryUtils.js'
 import { getHeight, PATH_CURVES } from '../Terrain/heightfield.js'
-import { VILLAGE, WINDMILLS, HEART_TREE, OBSERVATORY, RUINS_CIRCLE, PATH_WIDTH, RIVER } from '../Regions/regions.js'
+import { WINDMILLS, HEART_TREE, OBSERVATORY, RUINS_CIRCLE, PATH_WIDTH, RIVER } from '../Regions/regions.js'
 import { BRIDGES, isExcluded } from './layout.js'
 import { rngFor } from '../../core/random.js'
 import { riverDistance } from '../Terrain/heightfield.js'
@@ -31,74 +31,6 @@ const ROOFS = ['#7d6a96', '#56757a', '#9b5f4c']
 const WOOD = '#5e4434'
 const WINDOW = '#ffd58a'
 const STONE = '#9d978d'
-
-export function buildVillage() {
-  const parts = [], colliders = []
-  for (const c of VILLAGE.cottages) {
-    const { w, d, h, style } = c
-    const lp = []
-    const ground = Math.min(getHeight(c.x - w / 2, c.z), getHeight(c.x + w / 2, c.z), getHeight(c.x, c.z - d / 2), getHeight(c.x, c.z + d / 2))
-    const roofH = w * 0.55
-    lp.push(colorize(place(box(w + 0.3, 1.1, d + 0.3), { y: 0.05 }), STONE, { shade: 0.3 }))
-    lp.push(colorize(place(box(w, h, d), { y: 0.6 + h / 2 }), WALLS[style], { shade: 0.15 }))
-    // timber frame
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) lp.push(colorize(place(box(0.18, h, 0.18), { x: sx * w / 2, y: 0.6 + h / 2, z: sz * d / 2 }), WOOD))
-    lp.push(colorize(place(box(w + 0.1, 0.16, d + 0.1), { y: 0.6 + h * 0.55 }), WOOD))
-    lp.push(colorize(place(box(w + 0.1, 0.18, d + 0.1), { y: 0.6 + h }), WOOD))
-    // roof with overhang
-    lp.push(colorize(place(prism(w + 1.0, roofH, d + 0.9), { y: 0.6 + h }), ROOFS[style], { shade: 0.35, colorTop: new THREE.Color(ROOFS[style]).multiplyScalar(1.15) }))
-    // chimney
-    lp.push(colorize(place(box(0.55, 1.6, 0.55), { x: w * 0.22, y: 0.6 + h + roofH * 0.6, z: -d * 0.2 }), '#8f877c'))
-    // door + lantern
-    lp.push(colorize(place(box(0.85, 1.5, 0.1), { y: 0.6 + 0.75, z: d / 2 + 0.03 }), '#6b4a36'))
-    lp.push(colorize(place(box(0.2, 0.28, 0.2), { x: 0.75, y: 2.0, z: d / 2 + 0.2 }), WINDOW, { glow: 2.2 }))
-    // glowing windows (front and sides)
-    for (const sx of [-0.3, 0.3]) lp.push(colorize(place(box(0.6, 0.6, 0.08), { x: sx * w * 1.15, y: 0.6 + h * 0.55, z: d / 2 + 0.03 }), WINDOW, { glow: 1.4 }))
-    for (const s of [-1, 1]) lp.push(colorize(place(box(0.08, 0.6, 0.65), { x: s * (w / 2 + 0.03), y: 0.6 + h * 0.55 }), WINDOW, { glow: 1.4 }))
-    lp.push(colorize(place(box(0.5, 0.5, 0.08), { y: 0.6 + h + roofH * 0.35, z: d / 2 + 0.46 }), WINDOW, { glow: 1.2 }))
-    // flower boxes
-    for (const sx of [-0.3, 0.3]) lp.push(colorize(place(box(0.75, 0.18, 0.25), { x: sx * w * 1.15, y: 0.6 + h * 0.55 - 0.42, z: d / 2 + 0.15 }), '#c48fae', { shade: -0.3, colorTop: '#e9c27a' }))
-    if (c.shop) {
-      lp.push(colorize(place(box(w * 0.8, 0.08, 1.3), { y: 0.6 + h * 0.78, z: d / 2 + 0.6, rx: 0.35 }), '#c86f6f', { colorTop: '#efe1c4' }))
-      lp.push(colorize(place(box(0.9, 0.5, 0.06), { x: -w / 2 - 0.45, y: 0.6 + h * 0.75, z: d / 2 + 0.1, ry: Math.PI / 2 }), '#E5C991', { glow: 0.3 }))
-    }
-    parts.push(...toWorld(lp, c.x, ground, c.z, c.rot))
-    colliders.push({ type: 'box', x: c.x, y: ground + (0.6 + h + roofH * 0.5) / 2, z: c.z, hx: w / 2 + 0.15, hy: (0.6 + h + roofH * 0.5) / 2, hz: d / 2 + 0.15, ry: c.rot })
-    // garden fence: three sides
-    const fence = []
-    const fw = w + 3.2, fd = d + 3.6
-    const ry = c.rot
-    for (let i = 0; i <= 8; i++) {
-      const t = i / 8 - 0.5
-      for (const [fx, fz] of [[t * fw, -fd / 2], [-fw / 2, t * fd], [fw / 2, t * fd]]) {
-        const [wx, wz] = rot2(fx, fz, ry)
-        const gx = c.x + wx, gz = c.z + wz
-        fence.push(colorize(place(box(0.1, 0.8, 0.1), { x: gx, y: getHeight(gx, gz) + 0.35, z: gz }), '#7a5a44'))
-      }
-    }
-    for (const [fx, fz, len, a] of [[0, -fd / 2, fw, 0], [-fw / 2, 0, fd, Math.PI / 2], [fw / 2, 0, fd, Math.PI / 2]]) {
-      const [wx, wz] = rot2(fx, fz, ry)
-      const gx = c.x + wx, gz = c.z + wz
-      fence.push(colorize(place(box(len, 0.08, 0.06), { x: gx, y: getHeight(gx, gz) + 0.55, z: gz, ry: ry + a }), '#8a6a50'))
-      const [hx, hz] = [Math.sin(ry + a), Math.cos(ry + a)]
-      colliders.push({ type: 'box', x: gx, y: getHeight(gx, gz) + 0.45, z: gz, hx: len / 2, hy: 0.45, hz: 0.08, ry: ry + a })
-      void hx; void hz
-    }
-    parts.push(...fence)
-  }
-  // Fountain in the square
-  const { x: fx, z: fz } = VILLAGE.square
-  const fy = getHeight(fx, fz)
-  const fp = []
-  fp.push(colorize(new THREE.CylinderGeometry(2.6, 2.8, 0.7, 20).translate(0, 0.35, 0), STONE, { shade: 0.3 }))
-  fp.push(colorize(new THREE.CylinderGeometry(2.25, 2.25, 0.05, 20).translate(0, 0.62, 0), '#6fb3b0', { glow: 0.5 }))
-  fp.push(colorize(new THREE.CylinderGeometry(0.35, 0.5, 2.1, 10).translate(0, 1.05, 0), STONE))
-  fp.push(colorize(new THREE.CylinderGeometry(1.0, 0.4, 0.4, 14).translate(0, 2.05, 0), STONE))
-  fp.push(colorize(new THREE.OctahedronGeometry(0.42, 0).translate(0, 2.75, 0), '#a9f0e4', { glow: 2.5 }))
-  parts.push(...toWorld(fp, fx, fy, fz, 0))
-  colliders.push({ type: 'cylinder', x: fx, y: fy, z: fz, radius: 2.75, halfHeight: 0.4 }, { type: 'cylinder', x: fx, y: fy, z: fz, radius: 0.55, halfHeight: 1.3 })
-  return { geometry: merge(parts), colliders, fountainLight: [fx, fy + 3, fz] }
-}
 
 export function buildWindmills() {
   const parts = [], colliders = [], hubs = []
