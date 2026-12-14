@@ -11,9 +11,46 @@ import { daylight } from '../../core/gameTime.js'
 import { getHeight, WATER_LEVEL } from '../Terrain/heightfield.js'
 import { useWorldStore } from '../../store/worldStore.js'
 import { mulberry32 } from '../../core/random.js'
+import { obstacleColliders, onObstaclesChanged } from '../../npc/navgraph.js'
+
+// --- shelter map: the highest solid top (roof, porch, stall) per 0.5 m cell over the
+// village, so rain and splashes stop at roofs instead of falling into rooms and porches
+const OCC = { x0: -90, z0: -20, size: 200, res: 0.5 }
+const OCC_N = OCC.size / OCC.res
+const occData = new Float32Array(OCC_N * OCC_N).fill(-1000)
+const occTexture = new THREE.DataTexture(occData, OCC_N, OCC_N, THREE.RedFormat, THREE.FloatType)
+occTexture.magFilter = occTexture.minFilter = THREE.NearestFilter
+function rebuildShelter() {
+  occData.fill(-1000)
+  for (const c of obstacleColliders()) {
+    if (c.rx || c.rz) continue
+    let top, r
+    if (c.type === 'box') { top = c.y + c.hy; r = Math.hypot(c.hx, c.hz) } else { if (c.radius < 0.45) continue; top = c.y + c.halfHeight; r = c.radius }
+    const ry = c.ry ?? 0, cs = Math.cos(ry), sn = Math.sin(ry)
+    const i0 = Math.max(0, Math.floor((c.x - r - OCC.x0) / OCC.res)), i1 = Math.min(OCC_N - 1, Math.ceil((c.x + r - OCC.x0) / OCC.res))
+    const j0 = Math.max(0, Math.floor((c.z - r - OCC.z0) / OCC.res)), j1 = Math.min(OCC_N - 1, Math.ceil((c.z + r - OCC.z0) / OCC.res))
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const x = OCC.x0 + (i + 0.5) * OCC.res, z = OCC.z0 + (j + 0.5) * OCC.res
+      const dx = x - c.x, dz = z - c.z
+      let inside
+      if (c.type === 'box') { const lx = dx * cs - dz * sn, lz = dx * sn + dz * cs; inside = Math.abs(lx) < c.hx + 0.35 && Math.abs(lz) < c.hz + 0.35 } else inside = dx * dx + dz * dz < c.radius * c.radius
+      if (inside && top > occData[j * OCC_N + i]) occData[j * OCC_N + i] = top
+    }
+  }
+  occTexture.needsUpdate = true
+}
+onObstaclesChanged(rebuildShelter)
+rebuildShelter()
+/** Height of the shelter over a point (-1000 where open sky). */
+export function shelterAt(x, z) {
+  const i = Math.floor((x - OCC.x0) / OCC.res), j = Math.floor((z - OCC.z0) / OCC.res)
+  if (i < 0 || j < 0 || i >= OCC_N || j >= OCC_N) return -1000
+  return occData[j * OCC_N + i]
+}
 
 export const weatherUniforms = {
   uRain: { value: 0 }, uSnowFall: { value: 0 }, uCloud: { value: 0 }, uWindVec: { value: new THREE.Vector2(0.8, 0.6) },
+  uOcc: { value: occTexture }, uOccBox: { value: new THREE.Vector3(OCC.x0, OCC.z0, OCC.size) },
   uCloudLit: { value: new THREE.Color() }, uCloudDark: { value: new THREE.Color() }, uFlash: { value: 0 }, uCamPos: { value: new THREE.Vector3() },
 }
 
@@ -86,6 +123,7 @@ function Precip({ snow = false, count }) {
       vertexShader: /* glsl */ `
         attribute vec4 aSeed; attribute vec2 aCorner;
         uniform float uTime, uRain, uSnowFall; uniform vec2 uWindVec; uniform vec3 uCamPos;
+        uniform sampler2D uOcc; uniform vec3 uOccBox;
         varying float vA; varying vec2 vC;
         void main(){
           vec3 box = ${BOX};
@@ -100,6 +138,9 @@ function Precip({ snow = false, count }) {
           float dist = length(p - uCamPos);
           // only a share of the particles show in light rain
           float on = step(aSeed.w, amount * 1.05);
+          // sheltered: under a roof, porch or stall canopy
+          vec2 ouv = (p.xz - uOccBox.xy) / uOccBox.z;
+          if (ouv.x > 0.0 && ouv.y > 0.0 && ouv.x < 1.0 && ouv.y < 1.0 && p.y < texture2D(uOcc, ouv).r) on = 0.0;
           vec3 fall = normalize(vec3(-drift.x / speed, -1.0, -drift.z / speed));
           vec3 toCam = normalize(uCamPos - p);
           vec3 side = normalize(cross(fall, toCam));
@@ -187,6 +228,7 @@ function Splashes({ count }) {
         const a = rand() * Math.PI * 2, r = 1 + Math.sqrt(rand()) * 16
         const x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r
         const h = getHeight(x, z)
+        if (shelterAt(x, z) > h + 0.3) { attr.setXYZW(i, 0, -1000, 0, 0); it.x = undefined; continue }
         const water = h < WATER_LEVEL
         it.x = x; it.y = (water ? WATER_LEVEL : h) + 0.04; it.z = z; it.water = water
       }
