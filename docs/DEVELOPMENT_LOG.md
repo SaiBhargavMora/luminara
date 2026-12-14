@@ -12,4 +12,10 @@ Base: `overhaul/living-world` (PR 2).
 - Footstep surface detection for the audio work.
 - Lighting indoors follows daylight through the windows plus a pool of flickering lamp lights; the outdoor world is hidden while inside.
 
-Next: villagers with daily schedules, ground wildlife and farm animals, weather.
+## 2026-12-14: Living-world pass 2 (villagers, wildlife, weather)
+
+- Villagers: 14 people with homes, jobs, looks and hour-by-hour days. Skinned 15-bone rigs with per-joint clip blending (ozz-animation's idea, written in JS), A* paths over a navgraph built from the village colliders, doors that open as they pass, work poses at counters, anvils, stalls and fields, chats on the square, evenings at the inn, sleep at home, shelter from rain, greetings and talk (E).
+- Wildlife: deer herds, rabbits, sheep, cows, a goat, chickens and ground birds, each species one instanced draw call posed in the vertex shader, with grazing, alertness, fleeing, resting, flying off and hiding. Fish circle and leap in the lake and ponds.
+- Weather and seasons: Markov weather with seasonal odds; clouds, rain, splashes, storms with lightning, mist, snow; wet ground, puddles, snow cover, rain rings on water; light, fog and wind all follow the weather.
+
+Next: seasonal foliage colours, rain occlusion under roofs, footstep and thunder audio hooks for the audio thread, real-GPU performance pass.

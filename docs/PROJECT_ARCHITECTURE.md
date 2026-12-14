@@ -32,9 +32,11 @@ src/
     Regions/    Hand-planned data: regions, paths, settlements (buildings, market, fields)
     Structures/ Building kit, village, sites, landmarks, street doors (+ door state)
     Interiors/  Room kit, furniture, layouts per building, interior cells, pickups
-    Wildlife/   Shader-animated fliers (butterflies, birds, fireflies)
+    Wildlife/   Shader-animated fliers, ground animals (fauna brains + instanced posing), fish
+    Weather/    Clouds, rain, splashes, snow, lightning; pushes weather into shared uniforms
+  npc/          Villagers: rig, poses, navgraph, schedules, VillagerSystem, Villagers.jsx
   player/       Movement model, Rapier character controller, camera, Explorer character, surface detection
-  systems/      Input, Interaction (E to use), Travel (doors, sleep), Discovery, Save, Events
+  systems/      Input, Interaction (E to use), Travel (doors, sleep), Weather, Discovery, Save, Events
   ui/           HUD (prompt, books, dialogue), menus, loading, settings
 tools/          Headless-Chrome test scenarios (screenshots + logged assertions)
 docs/           These documents
@@ -57,8 +59,9 @@ docs/           These documents
 1. `CelestialDriver` (priority -2): advances the clock, writes sky uniforms and fog.
 2. `Player` (-5): consumes teleports, sitting, movement, collision, surface detection.
 3. `CameraController` (-1): orbit, collision ray, terrain clearance (outdoors only).
-4. Systems (`GameplaySystems`): interaction focus and E, discovery, autosave.
-5. Rendering, post-processing.
+4. `WeatherUniforms` (-3) pushes weather into shared uniforms; `Villagers` (-4) runs schedules and paths; `Fauna` runs animal brains.
+5. Systems (`GameplaySystems`): interaction focus and E, weather, discovery, autosave.
+6. Rendering, post-processing.
 
 ## Spaces
 
