@@ -7,6 +7,7 @@ import * as THREE from 'three'
 import { createLuminaraMaterial } from '../../environment/materials.js'
 import { createStaticColliders, removeBody } from '../../physics/CollisionSystem.js'
 import Motes from './Motes.jsx'
+import Doors from './Doors.jsx'
 import { Smoke, LightPool } from './Effects.jsx'
 import { buildVillage } from './village.js'
 import { buildSites } from './sites.js'
@@ -19,7 +20,7 @@ function useLandmarkData() {
   return useMemo(() => {
     const v = buildVillage()
     const sites = buildSites()
-    const village = { geometry: merge(v.parts), colliders: v.colliders }
+    const village = { geometry: merge(v.parts), colliders: v.colliders, doors: v.doors }
     const siteGeo = { geometry: merge(sites.parts), colliders: sites.colliders }
     const windmills = buildWindmills()
     const bridges = buildBridges()
@@ -61,7 +62,7 @@ function Lanterns({ data, material }) {
 
 export default function Landmarks({ physics = true }) {
   const d = useLandmarkData()
-  const material = useMemo(() => createLuminaraMaterial({ wind: true, roughness: 0.85 }), [])
+  const material = useMemo(() => createLuminaraMaterial({ wind: true, roughness: 0.85, surface: true }), [])
   const blades = useMemo(() => windmillBladesGeometry(), [])
   const { world, rapier } = useRapier()
   useEffect(() => {
@@ -73,6 +74,7 @@ export default function Landmarks({ physics = true }) {
   return (
     <group>
       <mesh geometry={d.village.geometry} material={material} castShadow receiveShadow />
+      <Doors doors={d.village.doors} material={material} />
       <mesh geometry={d.sites.geometry} material={material} castShadow receiveShadow />
       <Smoke emitters={d.smoke} />
       <LightPool emitters={d.lights} />

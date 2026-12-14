@@ -24,13 +24,26 @@ import MenuCamera from '../player/MenuCamera.jsx'
 import { updateDiscovery } from '../systems/DiscoverySystem.js'
 import { SaveSystem } from '../systems/SaveSystem.js'
 import StatsProbe from '../ui/StatsProbe.jsx'
+import Interior from '../world/Interiors/Interior.jsx'
+import Pickups from '../world/Interiors/Pickups.jsx'
+import { updateInteraction } from '../systems/Interaction.js'
+import { interiorById } from '../world/Interiors/registry.js'
+
+// Everything that only exists outdoors. Hidden (not unmounted) while inside a
+// building, so the GPU skips the valley entirely and coming back out is instant.
+function Outdoors({ children }) {
+  const ref = useRef()
+  useFrame(() => { if (ref.current) ref.current.visible = !runtime.interior })
+  return <group ref={ref}>{children}</group>
+}
 
 function GameplaySystems() {
   const saveTimer = useRef({ t: 0 }).current
   useFrame((_, dt) => {
     const st = useWorldStore.getState()
     if (st.phase !== 'playing' || !runtime.player.ready) return
-    updateDiscovery(dt, runtime.player.position)
+    updateInteraction(dt)
+    if (!runtime.interior) updateDiscovery(dt, runtime.player.position)
     saveTimer.t += dt
     if (saveTimer.t > 10) { saveTimer.t = 0; saveNow() }
   })
@@ -39,7 +52,9 @@ function GameplaySystems() {
 
 export function saveNow() {
   if (!runtime.player.ready) return
-  const p = runtime.player.position
+  let p = runtime.player.position
+  // inside a building, save the doorstep instead (interiors are entered through doors)
+  if (runtime.interior) { const r = interiorById[runtime.interior.id]; const b = r.building; p = { x: b.x + Math.sin(b.rot) * (b.d / 2 + 1.4), y: 0, z: b.z + Math.cos(b.rot) * (b.d / 2 + 1.4) } }
   SaveSystem.saveGame({ player: { x: p.x, y: p.y, z: p.z, yaw: runtime.camera.yaw, facing: runtime.player.facing }, discovered: useWorldStore.getState().discovered, time: runtime.clockTime, worldState: {} })
 }
 
@@ -48,6 +63,7 @@ export default function Game({ spawn }) {
   const quality = useWorldStore((s) => s.quality)
   const q = CONFIG.quality[quality]
   const inWorld = phase === 'playing' || phase === 'paused'
+  const interior = useWorldStore((s) => s.interior)
   return (
     <Canvas
       shadows={q.shadows ? 'soft' : false}
@@ -58,19 +74,25 @@ export default function Game({ spawn }) {
     >
       <Suspense fallback={null}>
         <CelestialDriver />
-        <CelestialSky />
+        <Outdoors><CelestialSky /></Outdoors>
         <Lighting />
         <Physics timeStep="vary" gravity={[0, CONFIG.player.gravity, 0]}>
-          <WorldStreamer />
-          <Landmarks />
+          <Outdoors>
+            <WorldStreamer />
+            <Landmarks />
+          </Outdoors>
+          {interior && <Interior key={interior} id={interior} />}
+          {inWorld && <Pickups />}
           {inWorld && <Player spawn={spawn} />}
           {inWorld ? <CameraController /> : <MenuCamera />}
         </Physics>
-        <FarTerrain />
-        <FarTrees />
-        <Water />
-        <WaterFeatures />
-        <Wildlife />
+        <Outdoors>
+          <FarTerrain />
+          <FarTrees />
+          <Water />
+          <WaterFeatures />
+          <Wildlife />
+        </Outdoors>
         <GameplaySystems />
         <PostFX />
         <StatsProbe />

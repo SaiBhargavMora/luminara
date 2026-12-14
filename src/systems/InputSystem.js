@@ -14,6 +14,8 @@ export function attachInput(getCanvas, { onPause, isPlaying, onToggleStats }) {
   const down = (e) => {
     if (e.code === 'Space') { if (!inp.jump) inp.jumpPressedAt = performance.now(); inp.jump = true; if (isPlaying()) e.preventDefault() }
     const k = KEYMAP[e.code]; if (k) inp[k] = true
+    if (e.code === 'KeyE' && !e.repeat) inp.interactPressedAt = performance.now()
+    if (e.code === 'KeyF' && !e.repeat) inp.throwPressedAt = performance.now()
     if (e.code === 'Escape' && isPlaying()) onPause()
     if (e.code === 'F3') { e.preventDefault(); onToggleStats() }
   }

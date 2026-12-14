@@ -120,6 +120,25 @@ const Explorer = forwardRef(function Explorer(_, ref) {
     a.roll += (THREE.MathUtils.clamp(-a.turnRate * 0.06, -0.25, 0.25) - a.roll) * Math.min(1, dt * 6)
     body.current.rotation.x = a.lean + (a.grounded ? 0 : (a.vy > 0 ? -0.1 : 0.12))
     body.current.rotation.z = a.roll
+    // seated: thighs forward, hands resting on the knees
+    a.sit = (a.sit ?? 0) + ((a.sitting ? 1 : 0) - (a.sit ?? 0)) * Math.min(1, dt * 8)
+    if (a.sit > 0.01) {
+      const k = a.sit
+      legL.current.rotation.x += (-1.45 - legL.current.rotation.x) * k
+      legR.current.rotation.x += (-1.38 - legR.current.rotation.x) * k
+      armL.current.rotation.x += (-0.55 - armL.current.rotation.x) * k
+      armR.current.rotation.x += (-0.7 - armR.current.rotation.x) * k
+      body.current.rotation.x *= 1 - k
+      body.current.position.y = 0
+    }
+    // carrying something in both hands
+    a.hold = (a.hold ?? 0) + ((a.carrying ? 1 : 0) - (a.hold ?? 0)) * Math.min(1, dt * 10)
+    if (a.hold > 0.01) {
+      armL.current.rotation.x += (-1.15 - armL.current.rotation.x) * a.hold
+      armR.current.rotation.x += (-1.15 - armR.current.rotation.x) * a.hold
+      armL.current.rotation.z += (-0.25 - armL.current.rotation.z) * a.hold
+      armR.current.rotation.z += (0.25 - armR.current.rotation.z) * a.hold
+    }
     head.current.rotation.y = Math.sin(t * 0.5) * 0.08 * (1 - swing)
     head.current.rotation.x = -a.lean * 0.6
     // the coat tail streams out behind when running or falling

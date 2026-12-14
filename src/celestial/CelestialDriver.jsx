@@ -25,7 +25,7 @@ export default function CelestialDriver() {
     celestialUniforms.uTime.value = runtime.elapsed
     const s = sampleCelestial(runtime.clockTime)
     celestialEvents.update(dt)
-    if (scene.fog) { scene.fog.color.copy(s.fogColor); scene.fog.density = s.fogDensity }
+    if (scene.fog) { scene.fog.color.copy(s.fogColor); scene.fog.density = runtime.interior ? 0 : s.fogDensity }
     gl.toneMappingExposure = s.exposure
     const st = useWorldStore.getState()
     if (st.celestialPhase !== s.phaseName) st.setCelestialPhase(s.phaseName)

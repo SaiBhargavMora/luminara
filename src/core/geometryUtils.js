@@ -8,7 +8,16 @@ import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferG
 
 const _c = new THREE.Color()
 
-export function colorize(geo, color, { tint = 0, glow = 0, sway = null, shade = 0, colorTop = null } = {}) {
+// Surface material codes, read by the structure shader to add procedural detail
+// (wood grain, masonry, plaster, shingles, metal, cloth) and per-material roughness.
+export const SURF = { none: 0, wood: 1, stone: 2, plaster: 3, roof: 4, metal: 5, fabric: 6, thatch: 7, glass: 8, brick: 9 }
+const surfByColor = new Map()
+const norm = (c) => (typeof c === 'string' ? c.toLowerCase() : '#' + _c.set(c).getHexString())
+/** Teach the shader what a palette colour is made of; jittered variants inherit it. */
+export function registerSurface(color, surf) { surfByColor.set(norm(color), surf) }
+export function surfaceOf(color) { return surfByColor.get(norm(color)) ?? 0 }
+
+export function colorize(geo, color, { tint = 0, glow = 0, sway = null, shade = 0, colorTop = null, surf = null } = {}) {
   const g = geo.index ? geo.toNonIndexed() : geo
   const pos = g.attributes.position
   const n = pos.count
@@ -16,6 +25,7 @@ export function colorize(geo, color, { tint = 0, glow = 0, sway = null, shade = 
   const tintA = new Float32Array(n).fill(tint)
   const glowA = new Float32Array(n).fill(glow)
   const swayA = new Float32Array(n)
+  const surfA = new Float32Array(n).fill(surf ?? (glow > 0.5 ? SURF.glass : surfaceOf(color)))
   g.computeBoundingBox()
   const { min, max } = g.boundingBox
   const base = _c.set(color).clone()
@@ -32,6 +42,7 @@ export function colorize(geo, color, { tint = 0, glow = 0, sway = null, shade = 
   g.setAttribute('tint', new THREE.BufferAttribute(tintA, 1))
   g.setAttribute('glow', new THREE.BufferAttribute(glowA, 1))
   g.setAttribute('sway', new THREE.BufferAttribute(swayA, 1))
+  g.setAttribute('surf', new THREE.BufferAttribute(surfA, 1))
   if (g.attributes.uv) g.deleteAttribute('uv')
   if (!g.attributes.normal) g.computeVertexNormals()
   return g

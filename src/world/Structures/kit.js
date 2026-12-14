@@ -6,7 +6,7 @@
 // Local space of a building: origin at the centre of the footprint at floor level,
 // +z is the front (door side), +x is the building's right when facing it.
 import * as THREE from 'three'
-import { colorize, place, blob } from '../../core/geometryUtils.js'
+import { colorize, place, blob, registerSurface, surfaceOf, SURF } from '../../core/geometryUtils.js'
 
 export const box = (w, h, d) => new THREE.BoxGeometry(w, h, d)
 export const P = (geo, color, t = {}, opts = {}) => colorize(place(geo, t), color, opts)
@@ -15,7 +15,10 @@ const _c = new THREE.Color()
 export function jitter(hex, rng, amt = 0.06) {
   _c.set(hex)
   const k = 1 + (rng() - 0.5) * 2 * amt
-  return '#' + _c.multiplyScalar(k).getHexString()
+  const out = '#' + _c.multiplyScalar(k).getHexString()
+  const surf = surfaceOf(hex)
+  if (surf) registerSurface(out, surf)
+  return out
 }
 
 export const MAT = {
@@ -31,6 +34,20 @@ export const ROOFS = {
   slate: ['#4d6472', '#58707d'], teal: ['#3f6f72', '#4a7e80'], plum: ['#6c5486', '#7a6194'],
   terracotta: ['#a4583f', '#b8684a'], thatch: ['#c6a15c', '#d4b36d'], moss: ['#5f7a4c', '#6d8a58'],
 }
+
+// What each palette colour is made of (drives the procedural surface detail).
+for (const c of [MAT.timber, MAT.timberLight, MAT.plank, MAT.door, '#3e2b20', '#8a6446', '#a37a52', '#8a5f3c', '#6b4c33', '#6b4a36', '#7a5236', '#6a4b33', '#8a6a50', '#5e4434', '#7a5a44', '#a0785a', '#94704f', '#6b4d38', '#4d3b30', '#5a4232', '#b99a80', '#6e5848', '#6a5444', '#5b4130', '#7a4f3a', '#9a7656', '#c9a982'])
+  registerSurface(c, SURF.wood)
+for (const c of [MAT.stone, MAT.stoneDark, MAT.cobble, '#9d978d', '#a29d94', '#b2ab9f', '#a39c90', '#c7bfb0', '#837b70', '#a3825e', '#ddd3c2', '#b3ab9d'])
+  registerSurface(c, SURF.stone)
+for (const c of [MAT.plaster, MAT.plasterWarm, MAT.plasterRose, '#e9dfc8', '#eee4d2'])
+  registerSurface(c, SURF.plaster)
+for (const k of ['slate', 'teal', 'plum', 'terracotta', 'moss']) for (const c of ROOFS[k]) registerSurface(c, SURF.roof)
+for (const c of ROOFS.thatch) registerSurface(c, SURF.thatch)
+for (const c of [MAT.iron, MAT.gold, '#3d3a45', '#2f2c36', '#b5924f'])
+  registerSurface(c, SURF.metal)
+for (const c of ['#efe6d6', '#efe1c4', '#d9c79e', '#d9c7a0', '#c86f6f', '#5f8a5a', '#668F91', '#9B85BB'])
+  registerSurface(c, SURF.fabric)
 
 /** A gable roof with visible shingle courses, ridge cap and fascia. */
 export function gableRoof(parts, { w, d, y, pitchH, color = ROOFS.slate, overhang = 0.5, rng, moss = 0 }) {
@@ -109,13 +126,27 @@ export function windowAt(parts, { x, y, z, ry = 0, w = 0.7, h = 0.8, glass = MAT
   parts.push(...lp)
 }
 
-export function doorAt(parts, { x, z, y = 0, ry = 0, w = 0.95, h = 1.75, color = MAT.door, lantern = true, step = true }) {
+/** Door leaf in hinge space: hinge on the local y axis, leaf extends along +x, outside face +z. */
+export function doorLeafParts(w = 0.95, h = 1.75, color = MAT.door) {
+  const lp = []
+  lp.push(P(box(w, h, 0.08), color, { x: w / 2, y: h / 2 }, { shade: 0.2 }))
+  for (let i = -1; i <= 1; i++) lp.push(P(box(0.03, h * 0.95, 0.03), '#3e2b20', { x: w / 2 + i * w * 0.28, y: h / 2, z: 0.05 }))
+  for (const hy of [0.35, h - 0.35]) lp.push(P(box(w * 0.7, 0.06, 0.03), MAT.iron, { x: w * 0.38, y: hy, z: 0.06 }))
+  lp.push(P(new THREE.SphereGeometry(0.05, 6, 4), MAT.gold, { x: w * 0.82, y: h * 0.5, z: 0.08 }))
+  lp.push(P(new THREE.SphereGeometry(0.05, 6, 4), MAT.gold, { x: w * 0.82, y: h * 0.5, z: -0.08 }))
+  return lp
+}
+
+/**
+ * Door frame, step and lantern. With leaf = false the leaf is left out (a dark
+ * recess is drawn instead) because the door is a separate, animated object.
+ */
+export function doorAt(parts, { x, z, y = 0, ry = 0, w = 0.95, h = 1.75, color = MAT.door, lantern = true, step = true, leaf = true }) {
   const lp = []
   lp.push(P(box(w + 0.2, h + 0.12, 0.12), MAT.timber, { y: h / 2 }))
-  lp.push(P(box(w, h, 0.08), color, { y: h / 2, z: 0.04 }, { shade: 0.2 }))
-  for (let i = -1; i <= 1; i++) lp.push(P(box(0.03, h * 0.95, 0.03), '#3e2b20', { x: i * w * 0.28, y: h / 2, z: 0.09 }))
-  for (const hy of [0.35, h - 0.35]) lp.push(P(box(w * 0.7, 0.06, 0.03), MAT.iron, { x: -w * 0.1, y: hy, z: 0.1 }))
-  lp.push(P(new THREE.SphereGeometry(0.05, 6, 4), MAT.gold, { x: w * 0.32, y: h * 0.5, z: 0.12 }))
+  if (leaf) {
+    for (const g of doorLeafParts(w, h, color)) lp.push(g.translate(-w / 2, 0, 0.04))
+  } else lp.push(P(box(w, h, 0.02), '#15100c', { y: h / 2, z: 0.02 }, { surf: 0 }))
   if (step) lp.push(P(box(w + 0.6, 0.18, 0.6), MAT.stone, { y: 0.02, z: 0.32 }))
   if (lantern) {
     lp.push(P(box(0.06, 0.06, 0.3), MAT.iron, { x: w / 2 + 0.3, y: h + 0.05, z: 0.15 }))
@@ -208,7 +239,8 @@ export function house(spec, rng) {
     y += fh
   }
   // door
-  doorAt(parts, { x: spec.doorX ?? 0, z: d / 2 + 0.04, y: base, color: spec.doorColor ?? MAT.door })
+  doorAt(parts, { x: spec.doorX ?? 0, z: d / 2 + 0.04, y: base, color: spec.doorColor ?? MAT.door, leaf: false })
+  emitters.doors = [{ x: spec.doorX ?? 0, y: base, z: d / 2 + 0.04, w: 0.95, h: 1.75, color: spec.doorColor ?? MAT.door }]
   // roof
   const ridgeX = spec.ridgeX ?? ww > dd
   const pitch = spec.pitch ?? Math.max(1.5, (ridgeX ? dd : ww) * 0.55)

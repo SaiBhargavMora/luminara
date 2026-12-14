@@ -11,16 +11,28 @@ export const runtime = {
     grounded: false,
     speed: 0,
     ready: false,
+    mode: 'walk', // walk | sit
+    frozen: false, // true during screen transitions
+    seat: null, // { x, y, z, facing } while sitting
+    surface: 'grass', // what the feet are on: grass | path | wood | stone | water | earth | snow
   },
+  // Building the player is inside (null outdoors). See world/Interiors.
+  interior: null,
+  // One-shot teleport consumed by the Player: { x, y, z, facing, yaw }
+  teleport: null,
+  interact: { focus: null },
+  carry: { id: null },
   camera: {
     yaw: 0,
     pitch: 0.28,
     distance: 6.5,
+    snap: false,
   },
   input: {
     forward: false, back: false, left: false, right: false,
     run: false, jump: false, jumpPressedAt: -1,
     lookDX: 0, lookDY: 0, zoom: 0,
+    interactPressedAt: -1, throwPressedAt: -1,
   },
   stats: { chunkBuildMs: 0, chunksLoaded: 0, physicsChunks: 0 },
   elapsed: 0,

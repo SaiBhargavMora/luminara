@@ -20,6 +20,12 @@ function finish(out, lp, emit, b, y) {
   const tf = (p) => [b.x + p[0] * c + p[2] * s, y + p[1], b.z - p[0] * s + p[2] * c]
   for (const e of emit.smoke) out.emitters.smoke.push(tf(e))
   for (const e of emit.fires ?? []) out.emitters.fires.push(tf(e))
+  for (const d of emit.doors ?? []) {
+    // hinge on the door's left edge (seen from outside), just proud of the wall
+    const hinge = tf([d.x - d.w / 2, d.y, d.z + 0.04])
+    out.doors.push({ id: b.id, building: b, hinge, rot: b.rot, w: d.w, h: d.h, color: d.color, noLeaf: b.kind === 'barn',
+      front: tf([d.x, d.y, d.z + 1.15]), sill: tf([d.x, d.y, d.z]) })
+  }
   put(out, lp, b.x, y, b.z, b.rot)
 }
 
@@ -259,7 +265,7 @@ function square(out, rng) {
 }
 
 export function buildVillage() {
-  const out = { parts: [], colliders: [], emitters: { smoke: [], fires: [], lights: [] } }
+  const out = { parts: [], colliders: [], doors: [], emitters: { smoke: [], fires: [], lights: [] } }
   for (const b of BUILDINGS) {
     const rng = rngFor(Math.round(b.x * 10), Math.round(b.z * 10), 77)
     const y = getHeight(b.x, b.z)
