@@ -17,6 +17,7 @@ import FarTrees from '../world/Vegetation/FarTrees.jsx'
 import Water from '../world/Water/Water.jsx'
 import WaterFeatures from '../world/Water/WaterFeatures.jsx'
 import Wildlife from '../world/Wildlife/Wildlife.jsx'
+import Fauna from '../world/Wildlife/Fauna.jsx'
 import Landmarks from '../world/Structures/Landmarks.jsx'
 import Player from '../player/Player.jsx'
 import CameraController from '../player/CameraController.jsx'
@@ -28,6 +29,8 @@ import Interior from '../world/Interiors/Interior.jsx'
 import Pickups from '../world/Interiors/Pickups.jsx'
 import Villagers from '../npc/Villagers.jsx'
 import { updateInteraction } from '../systems/Interaction.js'
+import { updateWeather } from '../systems/WeatherSystem.js'
+import Weather, { WeatherUniforms } from '../world/Weather/Weather.jsx'
 import { interiorById } from '../world/Interiors/registry.js'
 import { tickWorld } from '../sim/live.js'
 
@@ -45,6 +48,7 @@ function GameplaySystems() {
     const st = useWorldStore.getState()
     if (st.phase !== 'playing' || !runtime.player.ready) return
     updateInteraction(dt)
+    updateWeather(dt)
     tickWorld(runtime.clockTime) // the living world keeps time with the sky
     if (!runtime.interior) updateDiscovery(dt, runtime.player.position)
     saveTimer.t += dt
@@ -96,7 +100,10 @@ export default function Game({ spawn }) {
           <Water />
           <WaterFeatures />
           <Wildlife />
+          <Fauna />
+          <Weather />
         </Outdoors>
+        <WeatherUniforms />
         <GameplaySystems />
         <PostFX />
         <StatsProbe />

@@ -1,5 +1,19 @@
 import { useEffect, useState } from 'react'
 import { useWorldStore } from '../store/worldStore.js'
+import { runtime } from '../core/runtime.js'
+import { hourOf, formatHour } from '../core/gameTime.js'
+
+const WEATHER_NAMES = { clear: 'Clear', cloudy: 'Overcast', fog: 'Mist', rain: 'Rain', storm: 'Thunderstorm', snow: 'Snow' }
+
+/** Time of day, weather and season, refreshed once a second (no per-frame renders). */
+function useAlmanac() {
+  const [a, setA] = useState('')
+  useEffect(() => {
+    const tick = () => { const w = runtime.weather; const season = w.season ? w.season[0].toUpperCase() + w.season.slice(1) : ''; setA(`${formatHour(hourOf(runtime.clockTime))} · ${WEATHER_NAMES[w.kind] ?? ''} · ${season}`) }
+    tick(); const id = setInterval(tick, 1000); return () => clearInterval(id)
+  }, [])
+  return a
+}
 
 export default function HUD() {
   const toasts = useWorldStore((s) => s.toasts)
@@ -7,11 +21,13 @@ export default function HUD() {
   const prompt = useWorldStore((s) => s.prompt)
   const reading = useWorldStore((s) => s.reading)
   const dialogue = useWorldStore((s) => s.dialogue)
+  const almanac = useAlmanac()
   const [hint, setHint] = useState(true)
   useEffect(() => { const t = setTimeout(() => setHint(false), 22000); return () => clearTimeout(t) }, [])
   return (
     <div className="hud">
       <div className="celestial-phase" key={phaseName}>{phaseName}</div>
+      <div className="almanac">{almanac}</div>
       <div className="toasts">
         {toasts.map((t) => (
           <div key={t.id} className={`toast ${t.kind}`}>
