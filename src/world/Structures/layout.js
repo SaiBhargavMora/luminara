@@ -1,0 +1,51 @@
+// Derived layout: bridges where paths cross the river, and exclusion zones that keep
+// vegetation out of buildings and landmarks. Computed once from regions.js.
+import { RIVER_CURVE, PATH_CURVES, getHeight } from '../Terrain/heightfield.js'
+import { VILLAGE, WINDMILLS, HEART_TREE, OBSERVATORY, RUINS_CIRCLE } from '../Regions/regions.js'
+
+function segIntersect(a, b, c, d) {
+  const r0 = b[0] - a[0], r1 = b[1] - a[1]
+  const s0 = d[0] - c[0], s1 = d[1] - c[1]
+  const den = r0 * s1 - r1 * s0
+  if (Math.abs(den) < 1e-9) return null
+  const t = ((c[0] - a[0]) * s1 - (c[1] - a[1]) * s0) / den
+  const u = ((c[0] - a[0]) * r1 - (c[1] - a[1]) * r0) / den
+  if (t < 0 || t > 1 || u < 0 || u > 1) return null
+  return { x: a[0] + r0 * t, z: a[1] + r1 * t, dir: Math.atan2(r0, r1) }
+}
+
+export const BRIDGES = []
+for (const path of PATH_CURVES) {
+  for (let i = 0; i < path.length - 1; i++) {
+    for (let j = 0; j < RIVER_CURVE.length - 1; j++) {
+      const hit = segIntersect(path[i], path[i + 1], RIVER_CURVE[j], RIVER_CURVE[j + 1])
+      if (hit && !BRIDGES.some((b) => Math.hypot(b.x - hit.x, b.z - hit.z) < 8)) {
+        // Deck height: the bank height a little way along the path on either side.
+        const len = 17
+        const ax = hit.x - Math.sin(hit.dir) * len * 0.5, az = hit.z - Math.cos(hit.dir) * len * 0.5
+        const bx = hit.x + Math.sin(hit.dir) * len * 0.5, bz = hit.z + Math.cos(hit.dir) * len * 0.5
+        const ha = getHeight(ax, az), hb = getHeight(bx, bz)
+        BRIDGES.push({ ...hit, length: len, width: 2.6, y: Math.max(ha, hb, 1.2) + 0.15, ends: [[ax, az, ha], [bx, bz, hb]] })
+      }
+    }
+  }
+}
+
+export const EXCLUSIONS = [
+  { x: VILLAGE.square.x, z: VILLAGE.square.z, r: VILLAGE.square.radius + 2 },
+  ...VILLAGE.cottages.map((c) => ({ x: c.x, z: c.z, r: Math.max(c.w, c.d) * 0.75 + 2 })),
+  ...WINDMILLS.map((w) => ({ x: w.x, z: w.z, r: 6 })),
+  { x: HEART_TREE.x, z: HEART_TREE.z, r: 10 },
+  { x: OBSERVATORY.x, z: OBSERVATORY.z, r: 10 },
+  { x: RUINS_CIRCLE.x, z: RUINS_CIRCLE.z, r: 15 },
+  ...BRIDGES.map((b) => ({ x: b.x, z: b.z, r: b.length * 0.6 })),
+]
+
+export function isExcluded(x, z, pad = 0) {
+  for (const e of EXCLUSIONS) {
+    const dx = x - e.x, dz = z - e.z
+    const r = e.r + pad
+    if (dx * dx + dz * dz < r * r) return true
+  }
+  return false
+}
