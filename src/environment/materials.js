@@ -25,7 +25,7 @@ const nearMaskChunk = /* glsl */ `
   }
 `
 
-export function createLuminaraMaterial({ doubleSide = false, farMask = false, wind = true, roughness = 0.92 } = {}) {
+export function createLuminaraMaterial({ doubleSide = false, farMask = false, wind = true, roughness = 0.92, keepNormal = false } = {}) {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness, metalness: 0, side: doubleSide ? THREE.DoubleSide : THREE.FrontSide })
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = celestialUniforms.uTime
@@ -69,8 +69,11 @@ export function createLuminaraMaterial({ doubleSide = false, farMask = false, wi
         varying float vGlow; uniform float uGlow;`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         totalEmissiveRadiance += vColor.rgb * vGlow * uGlow;`)
+    // thin foliage cards: light both faces with the authored (upward) normal
+    if (keepNormal) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
+        normal = normalize(vNormal);`)
   }
-  mat.customProgramCacheKey = () => `lum-${doubleSide}-${farMask}-${wind}`
+  mat.customProgramCacheKey = () => `lum-${doubleSide}-${farMask}-${wind}-${keepNormal}`
   return mat
 }
 
