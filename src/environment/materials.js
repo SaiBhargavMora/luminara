@@ -70,6 +70,27 @@ export function createLuminaraMaterial({ doubleSide = false, farMask = false, wi
         varying float vGlow; uniform float uGlow;`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         totalEmissiveRadiance += vColor.rgb * vGlow * uGlow;`)
+    if (!surface) {
+      // foliage and props: darker when rain-soaked, snow resting on upward faces
+      shader.uniforms.uWet = surfaceUniforms.uWet
+      shader.uniforms.uSnow = surfaceUniforms.uSnow
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\n varying vec3 vLWN; varying vec3 vLWP;')
+        .replace('#include <fog_vertex>', `#include <fog_vertex>
+          vLWN = normalize((vec4(transformedNormal, 0.0) * viewMatrix).xyz);
+          vLWP = (vec4(mvPosition.xyz - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;`)
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\n varying vec3 vLWN; varying vec3 vLWP; uniform float uWet; uniform float uSnow;')
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          if (vGlow < 0.5) {
+            diffuseColor.rgb *= 1.0 - uWet * 0.16;
+            if (uSnow > 0.001) {
+              float sn = fract(sin(dot(floor(vLWP.xz * 3.0), vec2(12.9898, 78.233))) * 43758.5453);
+              float cover = smoothstep(0.35, 0.8, vLWN.y + (sn - 0.5) * 0.3 + (uSnow - 0.6) * 0.6) * smoothstep(0.0, 0.7, uSnow);
+              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.9, 0.93, 0.97), cover * 0.85);
+            }
+          }`)
+    }
     // thin foliage cards: light both faces with the authored (upward) normal
     if (keepNormal) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
         normal = normalize(vNormal);`)
@@ -85,10 +106,15 @@ export function createTerrainMaterial({ far = false } = {}) {
     shader.uniforms.uNearMask = { value: nearMaskTexture }
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\n varying vec3 vWPos;')
-      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;')
+      .replace('#include <common>', '#include <common>\n varying vec3 vWN;')
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n vWN = normalize(mat3(modelMatrix) * objectNormal);')
+    shader.uniforms.uWet = surfaceUniforms.uWet
+    shader.uniforms.uSnow = surfaceUniforms.uSnow
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
-        varying vec3 vWPos;
+        varying vec3 vWPos; varying vec3 vWN;
+        uniform float uWet; uniform float uSnow;
+        float tWetRough = 0.0;
         ${nearMaskChunk}
         float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
         float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
@@ -99,7 +125,25 @@ export function createTerrainMaterial({ far = false } = {}) {
         {
           float n = vnoise(vWPos.xz * 0.9) * 0.55 + vnoise(vWPos.xz * 3.7) * 0.3 + vnoise(vWPos.xz * 0.15) * 0.4;
           diffuseColor.rgb *= 0.84 + n * 0.28;
+          // weather: rain darkens soil and grass, pools gather on paths and in
+          // hollows, and snow settles on the flatter ground first
+          if (uWet > 0.001) {
+            float earth = smoothstep(0.0, 0.07, diffuseColor.r - diffuseColor.g);
+            float flatK = smoothstep(0.86, 0.97, vWN.y);
+            float pn = vnoise(vWPos.xz * 0.35) * 0.65 + vnoise(vWPos.xz * 1.3) * 0.35;
+            float puddle = smoothstep(0.62, 0.7, pn + (1.0 - uWet) * 0.25) * earth * flatK * smoothstep(0.35, 0.8, uWet);
+            diffuseColor.rgb *= 1.0 - uWet * (0.22 + earth * 0.18);
+            diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.45 + vec3(0.05, 0.06, 0.08), puddle);
+            tWetRough = max(uWet * (0.35 + earth * 0.2), puddle * 0.97);
+          }
+          if (uSnow > 0.001) {
+            float cover = smoothstep(0.55, 0.85, vWN.y + (vnoise(vWPos.xz * 0.6) - 0.5) * 0.35 + (uSnow - 0.5) * 0.5);
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.9, 0.93, 0.97) * (0.92 + vnoise(vWPos.xz * 4.0) * 0.08), cover * smoothstep(0.0, 0.6, uSnow));
+            tWetRough *= 1.0 - cover;
+          }
         }`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor = mix(roughnessFactor, 0.12, tWetRough);`)
   }
   mat.customProgramCacheKey = () => `terrain-${far}`
   return mat

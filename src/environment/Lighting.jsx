@@ -8,6 +8,7 @@ import { useWorldStore } from '../store/worldStore.js'
 import { daylight } from '../core/gameTime.js'
 import * as THREE from 'three'
 
+const _overcast = new THREE.Color('#aab3bd'), _flash = new THREE.Color('#dfe6ff')
 const _warm = new THREE.Color('#f3e2c8'), _cool = new THREE.Color('#5a6690'), _floor = new THREE.Color('#5a4636')
 
 export default function Lighting() {
@@ -44,13 +45,16 @@ export default function Lighting() {
       amb.current.intensity = 0.04 + d * 0.06
       return
     }
-    l.color.copy(S.lightColor)
-    l.intensity = S.lightIntensity
-    hemi.current.color.copy(S.hemiSky)
+    // clouds dim and soften the sun; overcast light is flatter and greyer
+    const w = runtime.weather
+    const flash = w.flash ?? 0
+    l.color.copy(S.lightColor).lerp(_overcast, w.cloud * 0.45)
+    l.intensity = S.lightIntensity * (1 - w.cloud * 0.72) * (1 - w.fog * 0.3)
+    hemi.current.color.copy(S.hemiSky).lerp(_overcast, w.cloud * 0.5).lerp(_flash, Math.min(1, flash * 0.8))
     hemi.current.groundColor.copy(S.hemiGround)
-    hemi.current.intensity = S.hemiIntensity * 1.1
-    amb.current.color.copy(S.hemiSky)
-    amb.current.intensity = 0.12
+    hemi.current.intensity = S.hemiIntensity * 1.1 * (1 - w.cloud * 0.18) + flash * 2.2
+    amb.current.color.copy(hemi.current.color)
+    amb.current.intensity = 0.12 + w.cloud * 0.05
   })
   return (
     <>

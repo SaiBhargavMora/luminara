@@ -29,6 +29,8 @@ import Interior from '../world/Interiors/Interior.jsx'
 import Pickups from '../world/Interiors/Pickups.jsx'
 import Villagers from '../npc/Villagers.jsx'
 import { updateInteraction } from '../systems/Interaction.js'
+import { updateWeather } from '../systems/WeatherSystem.js'
+import Weather, { WeatherUniforms } from '../world/Weather/Weather.jsx'
 import { interiorById } from '../world/Interiors/registry.js'
 
 // Everything that only exists outdoors. Hidden (not unmounted) while inside a
@@ -45,6 +47,7 @@ function GameplaySystems() {
     const st = useWorldStore.getState()
     if (st.phase !== 'playing' || !runtime.player.ready) return
     updateInteraction(dt)
+    updateWeather(dt)
     if (!runtime.interior) updateDiscovery(dt, runtime.player.position)
     saveTimer.t += dt
     if (saveTimer.t > 10) { saveTimer.t = 0; saveNow() }
@@ -96,7 +99,9 @@ export default function Game({ spawn }) {
           <WaterFeatures />
           <Wildlife />
           <Fauna />
+          <Weather />
         </Outdoors>
+        <WeatherUniforms />
         <GameplaySystems />
         <PostFX />
         <StatsProbe />
