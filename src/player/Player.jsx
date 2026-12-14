@@ -18,7 +18,7 @@ const LIMIT = CONFIG.world.half - CONFIG.world.playableMargin
 const MAX_WADE = 0.75 // metres of water the wanderer will step into
 
 export default function Player({ spawn }) {
-  const body = useRef(), collider = useRef(), visual = useRef(), anim = useRef()
+  const body = useRef(), collider = useRef(), visual = useRef(), anim = useRef(), wasJumping = useRef(false)
   const { world, rapier } = useRapier()
   const mover = useMemo(() => { const s = createMoverState(); s.facing = spawn.facing ?? 0; return s }, [spawn])
   const controller = useMemo(() => {
@@ -84,7 +84,11 @@ export default function Player({ spawn }) {
     const prev = v.rotation.y
     v.rotation.y = mover.facing
     const a = anim.current
+    if (mover.jumping && !wasJumping.current) runtime.player.jumpCount++
+    wasJumping.current = mover.jumping
+    if (mover.landedImpact > 0) { runtime.player.landImpact = mover.landedImpact; runtime.player.landCount++ }
     if (a) {
+      runtime.player.gait = a.phase
       a.speed = runtime.player.speed
       a.grounded = mover.grounded
       a.vy = mover.vy

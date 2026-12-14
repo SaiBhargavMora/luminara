@@ -37,6 +37,7 @@ Useful URL parameters (dev builds, or add `?debug` to a production build to expo
 | Wheel | Camera distance |
 | Esc | Pause |
 | F3 | Performance overlay |
+| M | Mute / unmute all sound |
 
 `E` (interact) is reserved for the Phase 5 interaction system and does nothing yet, so it is not shown in the HUD.
 
@@ -102,17 +103,35 @@ tools/          shot.mjs + scenario scripts for headless screenshot / movement /
 - Settings: quality (Low/Medium/High: resolution, shadows, bloom, star count, detail radius, vegetation density), mouse sensitivity, invert Y, flow of time, performance overlay. Settings persist.
 - Save system (localStorage, versioned, validated): position, orientation, time of day, discovered regions; autosaves every 10 s and on pause/exit.
 
+## Audio
+
+Everything lives in `src/audio/`. The audio context starts on the first click or key press.
+
+| Layer | What it does |
+|---|---|
+| `AudioEngine.js` | One context, buses for music, ambience, effects and menu sounds, two reverbs (music hall, outdoor space), glue compressor and limiter, listener on the camera, pause muffling. Volumes come from Settings. |
+| `composer.js` | Generative score. Each region has its own key, mode, tempo, metre, progression and instruments (piano, harp, flute, strings, choir, celesta, horn, drone). Phrases are written live with a returning motif and cadences, in sections separated by 14 to 32 s of rest so the ambience can breathe. Night slows the tempo and swaps flute for celesta and strings for choir. |
+| `MusicDirector.js` | Chooses the theme from the current region and the menu state, waits 3.5 s after you settle before changing, then crossfades over 6 s. Uses recorded tracks instead when the manifest has them. |
+| `AmbienceDirector.js` | Wind (gusts, stronger on high ground), forest leaves, crickets and frogs at night, ruins drone and drips, and spatial sources at their real positions: Silverstream, forest streams, both waterfalls, lake and pond shores, campfires and the forge fire. Life around you: birds by region (warbler, whistle, skylark, wood pigeon, cuckoo), owls at night, the smith's anvil, windmill creaks, wind chimes at the Violet Alembic, a distant village bell, water plops, magic twinkles in the Heart Glade and by the lake at night. |
+| `SfxDirector.js`, `surface.js` | Footsteps on the stride, chosen by surface (grass, forest floor, dirt path, cobbles and stone, wooden bridges and piers, shallow water), jump and landing sounds, discovery chimes (new place, new region, revisit), celestial event sounds, shooting stars, menu hover and click. |
+
+Regions and their musical identity: Mossmere Village (F major waltz, flute, harp, strings), Whispering Woods (D dorian, harp, flute, choir at night), Silverstream (E flat major, flowing piano), Fernwood Hills (G major, flute melody, horns, strings), The Old Ruins (A aeolian, drone, choir, sparse flute), Starfall Lake (D flat lydian, harp, celesta, choir at night), the Heart Glade (E lydian, choir and celesta), open country between regions, and the title screen.
+
+**Swapping in recorded audio.** Download any assets listed in `AUDIO_CREDITS.md` into one folder (zips are fine) and run `node tools/audio-import.mjs <folder>` (add `--all` for non-starter assets). It converts them to Ogg, loudness-normalises music and ambience, copies them to `public/audio/` and writes `public/audio/manifest.json`. Each listed file replaces its procedural slot; anything missing keeps the procedural sound. You can also edit the manifest by hand.
+
+**Auditioning.** With `npm run dev` running, open `/tools/audio-lab.html` to play every theme by day and night and an effects reel. `node tools/render-audio.mjs <outDir> [seconds] [ids]` renders them to WAV. `node tools/shot.mjs 'http://127.0.0.1:5173/?autostart&debug&quality=low' a.png 3000 tools/audio.mjs` tours the regions, prints the audio state at each stop and, with `AUDIO_OUT=tour.webm`, records the mix.
+
 ## Temporary assets and known limitations
 
 - **The Explorer** (`player/Explorer.jsx`) is built procedurally from the concept sheet (black coat with purple lining and gold trim, star brooch, compass-star back emblem, high collar, hood, messy black hair, violet eyes, sword, violet magic light) and animated procedurally. A rigged glTF model can replace it later using the same `anim` contract.
-- No audio yet. No ground animals (rabbits, deer, foxes) or fish yet. No interactions, collectibles or journal yet (Phase 5). No mobile controls yet (Phase 6).
+- Audio is fully procedural until recorded assets are imported (see Audio below). No ground animals (rabbits, deer, foxes) or fish yet. No interactions, collectibles or journal yet (Phase 5). No mobile controls yet (Phase 6).
 - Water reflections are approximated from sky colours (no planar reflection pass).
 - Terrain LOD is two-level (near chunks / distant ring); trees switch to the distant model at the edge of the detail radius.
 - Tested in headless Chrome with software rendering (SwiftShader), which verifies correctness and visuals but not real frame rate. Frame rate on the target RTX 3050 still needs a check on real hardware.
 
 ## Asset sources and licences
 
-All geometry, materials, shaders and UI art are procedural and original to this project. The GLSL simplex noise in `celestial/glsl.js` is the Ashima Arts / Stefan Gustavson implementation (MIT). No external models, textures, fonts or sounds are used.
+All geometry, materials, shaders and UI art are procedural and original to this project. The GLSL simplex noise in `celestial/glsl.js` is the Ashima Arts / Stefan Gustavson implementation (MIT). No external models, textures or fonts are used. All sound in the current build is generated in code; licence-checked recordings that can replace it are listed in [AUDIO_CREDITS.md](AUDIO_CREDITS.md).
 
 ## Deployment
 
@@ -136,7 +155,7 @@ node tools/shot.mjs 'http://127.0.0.1:5173/?autostart&speed=0&pos=-18,66' c.png 
 
 - [x] Phase 1 — Visual foundation (terrain, vegetation, landmarks, full celestial sky, lighting, fog)
 - [x] Phase 2 — Player exploration (character, controller, camera, gravity, jumping, collision)
-- [ ] Phase 3 — Living environment (grass, wildlife, waterfalls, flowing river, ambient audio, weather)
+- [ ] Phase 3 — Living environment (grass, wildlife, waterfalls, flowing river and dynamic audio done; weather to do)
 - [~] Phase 4 — World expansion (regions, streaming, LOD and persistent landmarks done; region-specific detail to deepen)
 - [ ] Phase 5 — Interactions and discovery (E interactions, letters, collectibles, journal; event system exists)
 - [~] Phase 6 — Polish (menu, loading, settings, save done; audio, mobile, optimisation pass outstanding)
