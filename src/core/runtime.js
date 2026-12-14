@@ -21,6 +21,8 @@ export const runtime = {
   // One-shot teleport consumed by the Player: { x, y, z, facing, yaw }
   teleport: null,
   interact: { focus: null },
+  // Current weather, written by the weather system: 0..1 intensities
+  weather: { kind: 'clear', rain: 0, snow: 0, fog: 0, storm: 0, cloud: 0.2, wind: 0.3, wet: 0 },
   carry: { id: null },
   camera: {
     yaw: 0,

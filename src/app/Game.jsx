@@ -26,6 +26,7 @@ import { SaveSystem } from '../systems/SaveSystem.js'
 import StatsProbe from '../ui/StatsProbe.jsx'
 import Interior from '../world/Interiors/Interior.jsx'
 import Pickups from '../world/Interiors/Pickups.jsx'
+import Villagers from '../npc/Villagers.jsx'
 import { updateInteraction } from '../systems/Interaction.js'
 import { interiorById } from '../world/Interiors/registry.js'
 
@@ -83,6 +84,7 @@ export default function Game({ spawn }) {
           </Outdoors>
           {interior && <Interior key={interior} id={interior} />}
           {inWorld && <Pickups />}
+          {inWorld && <Villagers />}
           {inWorld && <Player spawn={spawn} />}
           {inWorld ? <CameraController /> : <MenuCamera />}
         </Physics>

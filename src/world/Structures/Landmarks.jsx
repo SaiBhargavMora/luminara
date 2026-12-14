@@ -8,6 +8,7 @@ import { createLuminaraMaterial } from '../../environment/materials.js'
 import { createStaticColliders, removeBody } from '../../physics/CollisionSystem.js'
 import Motes from './Motes.jsx'
 import Doors from './Doors.jsx'
+import { setObstacles, getGraph } from '../../npc/navgraph.js'
 import { Smoke, LightPool } from './Effects.jsx'
 import { buildVillage } from './village.js'
 import { buildSites } from './sites.js'
@@ -65,6 +66,7 @@ export default function Landmarks({ physics = true }) {
   const material = useMemo(() => createLuminaraMaterial({ wind: true, roughness: 0.85, surface: true }), [])
   const blades = useMemo(() => windmillBladesGeometry(), [])
   const { world, rapier } = useRapier()
+  useEffect(() => { setObstacles([...d.village.colliders, ...d.sites.colliders, ...d.lanterns.colliders]); getGraph() }, [d])
   useEffect(() => {
     if (!physics) return
     const body = createStaticColliders(world, rapier, d.colliders)
