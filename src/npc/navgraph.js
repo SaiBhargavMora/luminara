@@ -13,9 +13,30 @@ const inBounds = (x, z, m = 0) => x > VILLAGE_BOUNDS.x0 - m && x < VILLAGE_BOUND
 // --- obstacle field built from colliders ------------------------------------
 const CELL = 4
 let grid = null
+let base = [], extra = []
+const obstacleListeners = new Set()
+/** Every collider the village knows about (for rain occlusion and other top-down queries). */
+export const obstacleColliders = () => [...base, ...extra]
+export const onObstaclesChanged = (fn) => { obstacleListeners.add(fn); return () => obstacleListeners.delete(fn) }
+
 export function setObstacles(colliders) {
+  base = colliders
+  rebuildGrid()
+}
+
+/**
+ * Add colliders from systems that place buildings later (e.g. the simulation's new
+ * houses). Returns a function that removes them again. The nav graph rebuilds lazily.
+ */
+export function addObstacles(colliders) {
+  extra = [...extra, ...colliders]
+  rebuildGrid()
+  return () => { extra = extra.filter((c) => !colliders.includes(c)); rebuildGrid() }
+}
+
+function rebuildGrid() {
   grid = new Map()
-  for (const c of colliders) {
+  for (const c of [...base, ...extra]) {
     if (c.rx || c.rz) continue
     const r = c.type === 'box' ? Math.hypot(c.hx, c.hz) : c.radius
     if (!inBounds(c.x, c.z, 10)) continue
@@ -27,6 +48,7 @@ export function setObstacles(colliders) {
       }
   }
   graph = null
+  obstacleListeners.forEach((fn) => fn())
 }
 
 export const obstaclesReady = () => grid !== null
