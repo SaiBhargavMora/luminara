@@ -108,17 +108,18 @@ export function createTerrainMaterial({ far = false } = {}) {
     shader.uniforms.uNearMask = { value: nearMaskTexture }
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\n varying vec3 vWPos;')
-      .replace('#include <common>', '#include <common>\n varying vec3 vWN;')
-      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n vWN = normalize(mat3(modelMatrix) * objectNormal);')
+      .replace('#include <common>', '#include <common>\n varying vec3 vWN; attribute vec2 ground; varying vec2 vGround;')
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n vWN = normalize(mat3(modelMatrix) * objectNormal);\n vGround = ground;')
     shader.uniforms.uWet = surfaceUniforms.uWet
     shader.uniforms.uSnow = surfaceUniforms.uSnow
     Object.assign(shader.uniforms, seasonUniforms)
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         ${SEASON_GLSL}
-        varying vec3 vWPos; varying vec3 vWN;
+        varying vec3 vWPos; varying vec3 vWN; varying vec2 vGround;
         uniform float uWet; uniform float uSnow;
-        float tWetRough = 0.0;
+        float tWetRough = 0.0; float gH = 0.0; float gBump = 0.0; float gRough = -1.0;
+        ${NOISE_GLSL}
         ${nearMaskChunk}
         float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
         float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
@@ -129,6 +130,35 @@ export function createTerrainMaterial({ far = false } = {}) {
         {
           float n = vnoise(vWPos.xz * 0.9) * 0.55 + vnoise(vWPos.xz * 3.7) * 0.3 + vnoise(vWPos.xz * 0.15) * 0.4;
           diffuseColor.rgb *= 0.84 + n * 0.28;
+          // cobbled streets in the village and ruins: rounded setts with dark joints
+          // and moss creeping in from the verges; a ragged edge where they meet grass
+          float paveK = smoothstep(0.25, 0.6, vGround.x + (svn(vWPos.xz * 0.9) - 0.5) * 0.45);
+          if (paveK > 0.001) {
+            vec2 cp = vWPos.xz * vec2(2.4, 2.9);
+            vec2 ce = cells(cp);
+            float joint = smoothstep(0.03, 0.13, ce.x);
+            float dome = smoothstep(0.0, 0.35, ce.x);
+            float tone = 0.82 + ce.y * 0.3 + (svn(cp * 4.0) - 0.5) * 0.12;
+            vec3 sett = mix(vec3(0.47, 0.44, 0.39), vec3(0.44, 0.42, 0.44), step(0.6, ce.y)) * tone;
+            sett = mix(sett, diffuseColor.rgb * 0.8, 0.2);
+            vec3 jointCol = mix(vec3(0.26, 0.24, 0.2), vec3(0.3, 0.38, 0.2), smoothstep(0.4, 0.8, svn(vWPos.xz * 0.5)) * (1.0 - vGround.x * 0.6));
+            vec3 paved = mix(jointCol, sett, joint);
+            diffuseColor.rgb = mix(diffuseColor.rgb, paved, paveK);
+            gH = mix(gH, joint * 0.6 + dome * 0.4, paveK);
+            gBump = max(gBump, paveK * 1.3);
+            gRough = mix(0.97, mix(0.98, 0.78, joint), paveK);
+          }
+          // dirt tracks: wheel ruts, scattered pebbles and a trodden middle
+          float dirtK = smoothstep(0.1, 0.5, vGround.y) * (1.0 - paveK);
+          if (dirtK > 0.001) {
+            vec2 pc = cells(vWPos.xz * 5.0);
+            float pebble = smoothstep(0.22, 0.32, pc.x) * step(0.72, pc.y);
+            diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * (0.85 + pc.y * 0.3) + vec3(0.04), pebble * dirtK);
+            float grit = svn(vWPos.xz * 7.0);
+            diffuseColor.rgb *= 1.0 - dirtK * (grit - 0.5) * 0.12;
+            gH = mix(gH, pebble * 0.6 + grit * 0.25, dirtK);
+            gBump = max(gBump, dirtK * 0.8);
+          }
           // seasons: meadows go golden in autumn and dull in winter (softer than foliage)
           diffuseColor.rgb = seasonal(diffuseColor.rgb, vWPos.xz * 0.2, 0.5);
           // weather: rain darkens soil and grass, pools gather on paths and in
@@ -149,7 +179,17 @@ export function createTerrainMaterial({ far = false } = {}) {
           }
         }`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        if (gRough > 0.0) roughnessFactor = gRough;
         roughnessFactor = mix(roughnessFactor, 0.12, tWetRough);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        if (gBump > 0.0) {
+          vec3 vp = -vViewPosition;
+          vec3 dpx = dFdx(vp), dpy = dFdy(vp);
+          float hx = dFdx(gH) * 0.012 * gBump, hy = dFdy(gH) * 0.012 * gBump;
+          vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
+          float det = dot(dpx, r1);
+          normal = normalize(abs(det) * normal - sign(det) * (hx * r1 + hy * r2));
+        }`)
   }
   mat.customProgramCacheKey = () => `terrain-${far}`
   return mat

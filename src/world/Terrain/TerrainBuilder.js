@@ -4,7 +4,8 @@
 import * as THREE from 'three'
 import { CONFIG } from '../../core/GameConfig.js'
 import { getHeight, sampleBiome } from './heightfield.js'
-import { terrainColor } from './terrainColors.js'
+import { terrainColor, groundKind } from './terrainColors.js'
+const _gk = [0, 0]
 
 const CS = CONFIG.world.chunkSize
 const HALF = CONFIG.world.half
@@ -54,7 +55,7 @@ function fillGrid(minX, minZ, n, spacing, heightsOut) {
   for (let j = -1; j <= v; j++) for (let i = -1; i <= v; i++) {
     H[(j + 1) * (v + 2) + (i + 1)] = getHeight(minX + i * spacing, minZ + j * spacing)
   }
-  const pos = new Float32Array(v * v * 3), nor = new Float32Array(v * v * 3), col = new Float32Array(v * v * 3)
+  const pos = new Float32Array(v * v * 3), nor = new Float32Array(v * v * 3), col = new Float32Array(v * v * 3), gnd = new Float32Array(v * v * 2)
   for (let j = 0; j < v; j++) for (let i = 0; i < v; i++) {
     const k = j * v + i
     const x = minX + i * spacing, z = minZ + j * spacing
@@ -68,9 +69,10 @@ function fillGrid(minX, minZ, n, spacing, heightsOut) {
     const b = sampleBiome(x, z, h, _b); b.x = x; b.z = z
     terrainColor(b, ny, _c)
     col[k * 3] = _c.r; col[k * 3 + 1] = _c.g; col[k * 3 + 2] = _c.b
+    groundKind(b, _gk); gnd[k * 2] = _gk[0]; gnd[k * 2 + 1] = _gk[1]
     if (heightsOut) heightsOut[i * v + j] = h // Rapier order: x-major, z-minor
   }
-  return { pos, nor, col }
+  return { pos, nor, col, gnd }
 }
 
 export function buildChunkTerrain(cx, cz) {
@@ -79,12 +81,12 @@ export function buildChunkTerrain(cx, cz) {
   const v = n + 1
   const minX = cx * CS - HALF, minZ = cz * CS - HALF
   const heights = new Float32Array(v * v)
-  const { pos, nor, col } = fillGrid(minX, minZ, n, spacing, heights)
+  const { pos, nor, col, gnd } = fillGrid(minX, minZ, n, spacing, heights)
   // Append skirt ring.
   const ring = borderRing(n)
   const total = v * v + ring.length
-  const P = new Float32Array(total * 3), N = new Float32Array(total * 3), Cc = new Float32Array(total * 3)
-  P.set(pos); N.set(nor); Cc.set(col)
+  const P = new Float32Array(total * 3), N = new Float32Array(total * 3), Cc = new Float32Array(total * 3), G = new Float32Array(total * 2)
+  P.set(pos); N.set(nor); Cc.set(col); G.set(gnd)
   ring.forEach((src, k) => {
     const d = (v * v + k) * 3
     P[d] = pos[src * 3]; P[d + 1] = pos[src * 3 + 1] - CONFIG.terrain.skirtDepth; P[d + 2] = pos[src * 3 + 2]
@@ -95,6 +97,7 @@ export function buildChunkTerrain(cx, cz) {
   g.setAttribute('position', new THREE.BufferAttribute(P, 3))
   g.setAttribute('normal', new THREE.BufferAttribute(N, 3))
   g.setAttribute('color', new THREE.BufferAttribute(Cc, 3))
+  g.setAttribute('ground', new THREE.BufferAttribute(G, 2))
   g.setIndex(sharedIndex(n, true))
   g.computeBoundingSphere()
   g.computeBoundingBox()
