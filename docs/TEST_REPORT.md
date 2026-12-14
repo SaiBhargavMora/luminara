@@ -34,8 +34,17 @@ representative of a real GPU) against the Vite dev server. Scenarios live in `to
 
 Bug found and fixed in testing: rain particles were back-face culled (quad winding faced away from the camera); the rain material is now double-sided.
 
+## 2026-12-14: overnight polish
+
+| Test | Command | Result |
+|---|---|---|
+| Build and layout | `npx vite build`, `node tools/layoutcheck.mjs` | Pass |
+| Seasons | `tools/weather.mjs` with `?season=summer/autumn/winter` | Pass: autumn gold and red broadleaf and meadow, winter dull, conifers green |
+| Cobbles dry and wet | `tools/weather.mjs` at the square | Pass: setts with joints; in rain the joints darken and the stones gloss |
+| Rain shelter | `tools/weather.mjs` beside the market | Pass by inspection: no streaks under stall canopies |
+| Gardens and lamp baskets | `tools/weather.mjs` at cottage c2 and the smithy | Pass |
+
 Known issues
 - The camera can still get very close to the character in tight corners of small rooms.
 - Real-GPU frame rate has not been measured from the sandbox. Outdoors adds about 10 draw calls for animals and weather.
-- Rain falls through roofs and porches (no occlusion map yet).
 - Animals do not physically collide with the player; they step away instead.

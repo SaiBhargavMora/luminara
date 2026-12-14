@@ -32,6 +32,15 @@ export function lampPost(lp, x, z, y = 0, h = 2.6) {
   lp.push(P(box(0.55, 0.05, 0.05), MAT.iron, { x: x + 0.22, y: y + h - 0.05, z }))
   lp.push(P(box(0.24, 0.32, 0.24), '#ffd59a', { x: x + 0.45, y: y + h - 0.32, z }, { glow: 2.6 }))
   lp.push(P(new THREE.ConeGeometry(0.22, 0.18, 4).rotateY(Math.PI / 4), MAT.iron, { x: x + 0.45, y: y + h - 0.08, z }))
+  // a hanging flower basket on the other side of the post
+  const bx = x - 0.32, by = y + h - 0.75
+  lp.push(P(box(0.32, 0.03, 0.03), MAT.iron, { x: x - 0.16, y: y + h - 0.35, z }))
+  lp.push(P(new THREE.CylinderGeometry(0.006, 0.006, 0.32, 3), MAT.iron, { x: bx, y: by + 0.24, z }))
+  lp.push(P(new THREE.SphereGeometry(0.2, 9, 5, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), '#7a5a3a', { x: bx, y: by + 0.06, z }, { shade: 0.3 }))
+  lp.push(P(new THREE.IcosahedronGeometry(0.22, 1), '#5f8f4a', { x: bx, y: by + 0.1, z, sy: 0.6 }, { sway: 0.3 }))
+  const cols = ['#D5B6C8', '#9B85BB', '#f0a7c0', '#E5C991']
+  for (let k = 0; k < 7; k++) { const a = k * 0.9 + x, r = 0.15 + (k % 2) * 0.06; lp.push(P(new THREE.IcosahedronGeometry(0.045, 0), cols[k % cols.length], { x: bx + Math.cos(a) * r, y: by + 0.12 - (k % 3) * 0.08, z: z + Math.sin(a) * r }, { sway: 0.4 })) }
+  for (let k = 0; k < 4; k++) { const a = k * 1.6 + 0.4; lp.push(P(box(0.03, 0.28, 0.03), '#4f7a3e', { x: bx + Math.cos(a) * 0.17, y: by - 0.12, z: z + Math.sin(a) * 0.17 }, { sway: 0.6 })) }
 }
 export function bench(lp, x, z, y = 0, ry = 0) {
   const g = []

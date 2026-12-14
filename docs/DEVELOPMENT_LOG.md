@@ -19,3 +19,10 @@ Base: `overhaul/living-world` (PR 2).
 - Weather and seasons: Markov weather with seasonal odds; clouds, rain, splashes, storms with lightning, mist, snow; wet ground, puddles, snow cover, rain rings on water; light, fog and wind all follow the weather.
 
 Next: seasonal foliage colours, rain occlusion under roofs, footstep and thunder audio hooks for the audio thread, real-GPU performance pass.
+
+## 2026-12-14: Living-world pass 3 (overnight polish)
+
+- Rain and splashes stop under roofs, porches and stall canopies: a shelter height map is rasterised from the village colliders (`navgraph.obstacleColliders()`, updated through `addObstacles()` when other systems add buildings).
+- Seasons recolour the world: broadleaf foliage and meadows turn gold and red in autumn and dull in winter, with fresher greens in spring; dark conifers stay evergreen.
+- Ground detail: cobbled setts with mossy joints on the village streets, square and ruins paths, pebbled dirt tracks elsewhere, all bump-mapped and wet-aware (puddles collect in the joints).
+- Village density: every cottage garden now has flower borders, stepping stones from the gate, potted shrubs by the door and (in vegetable gardens) a fruit tree; every lamp post has a hanging flower basket.

@@ -21,7 +21,9 @@ Status legend: **Working** (built and verified in the running game), **Partial**
 | Ground wildlife and farm animals | Working | `world/Wildlife/fauna.js`, `Fauna.jsx`, `animalModels.js` | Deer herds with stags, rabbits, a sheep flock, cows, a goat and chickens in the barn pen, ground birds; one instanced draw call per species, legs/head/tail/wings posed in the vertex shader; CPU brains: graze, idle, walk, alert, flee, rest (lying down at night), fly away, hide (coop, burrow, rain); the goat is curious |
 | Fish | Working | `Fauna.jsx` | Shader-only schools in the lake and both ponds, orbit paths validated against water depth, occasional leaps |
 | Weather | Working | `systems/WeatherSystem.js`, `world/Weather/Weather.jsx` | Markov chain of clear, overcast, mist, drizzle, rain, thunderstorm and snow with seasonal odds (spring, summer, autumn, winter, 3 game days each); blends into `runtime.weather`. Cloud deck, rain streaks and splash rings, snowfall, lightning bolts and flashes, overcast lighting, weather fog, wet ground with puddles on paths, snow cover on terrain, foliage and roofs, raindrop rings and wind on water, wind strength for vegetation. `?weather=rain&season=winter` to force; HUD shows time, weather and season |
-| Seasons changing vegetation colour | Planned | | Seasons exist and drive weather odds; foliage tinting by season is next |
+| Seasons changing vegetation colour | Working | `environment/materials.js` (`seasonUniforms`), `Weather.jsx` | Smooth blends between seasons; conifers stay green |
+| Rain shelter under roofs | Working | `Weather.jsx` (`shelterAt`) | Height map from village colliders |
+| Cobbled streets and dirt tracks | Working | `materials.js` terrain shader, `terrainColors.groundKind` | Per-vertex `ground` attribute (paved, dirt) |
 | Spatial audio and music | Out of scope here | | Built in a separate thread |
 
 ## Weather contract
