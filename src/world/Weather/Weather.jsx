@@ -6,7 +6,8 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { runtime } from '../../core/runtime.js'
 import { celestialState as S, celestialUniforms } from '../../celestial/celestialUniforms.js'
-import { surfaceUniforms, windUniforms } from '../../environment/materials.js'
+import { surfaceUniforms, windUniforms, seasonUniforms } from '../../environment/materials.js'
+import { SEASONS, SEASON_DAYS } from '../../systems/WeatherSystem.js'
 import { daylight } from '../../core/gameTime.js'
 import { getHeight, WATER_LEVEL } from '../Terrain/heightfield.js'
 import { useWorldStore } from '../../store/worldStore.js'
@@ -276,6 +277,18 @@ function Lightning() {
   return <mesh ref={ref} geometry={geo} material={mat} frustumCulled={false} renderOrder={6} />
 }
 
+// smooth 0..1 ramps around the year: pos runs 0..4 (spring, summer, autumn, winter)
+const ramp = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)))
+function seasonLook(clockTime) {
+  const forced = new URLSearchParams(location.search).get('season')
+  const pos = SEASONS.includes(forced) ? SEASONS.indexOf(forced) + 0.5 : (((clockTime + 0.1) / SEASON_DAYS) % 4 + 4) % 4
+  const autumn = ramp(pos, 1.75, 2.2) * (1 - ramp(pos, 3.0, 3.35))
+  const winter = pos >= 2 ? ramp(pos, 2.9, 3.2) * (1 - ramp(pos, 3.85, 4.0)) : 1 - ramp(pos, 0, 0.15)
+  const spring = ramp(pos, 0.05, 0.3) * (1 - ramp(pos, 0.8, 1.1))
+  return { autumn, winter: pos < 2 && pos > 0.15 ? 0 : winter, spring }
+}
+
+
 const _lit = new THREE.Color(), _dark = new THREE.Color(), _grey = new THREE.Color('#8d949c')
 
 /** Pushes weather into shared uniforms every frame (runs indoors too, so materials stay in step). */
@@ -297,6 +310,10 @@ export function WeatherUniforms() {
     _dark.copy(_grey).multiplyScalar(0.18 + d * 0.42)
     weatherUniforms.uCloudLit.value.copy(_lit)
     weatherUniforms.uCloudDark.value.copy(_dark)
+    const look = seasonLook(runtime.clockTime)
+    seasonUniforms.uAutumn.value = look.autumn
+    seasonUniforms.uWinter.value = look.winter
+    seasonUniforms.uSpring.value = look.spring
     surfaceUniforms.uWet.value = w.wet
     surfaceUniforms.uSnow.value = w.snowCover ?? 0
     windUniforms.uWindStrength.value = 0.7 + w.wind * 1.3 + (w.gust ?? 0) * 0.8

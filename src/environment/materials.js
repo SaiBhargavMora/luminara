@@ -74,15 +74,17 @@ export function createLuminaraMaterial({ doubleSide = false, farMask = false, wi
       // foliage and props: darker when rain-soaked, snow resting on upward faces
       shader.uniforms.uWet = surfaceUniforms.uWet
       shader.uniforms.uSnow = surfaceUniforms.uSnow
+      Object.assign(shader.uniforms, seasonUniforms)
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\n varying vec3 vLWN; varying vec3 vLWP;')
         .replace('#include <fog_vertex>', `#include <fog_vertex>
           vLWN = normalize((vec4(transformedNormal, 0.0) * viewMatrix).xyz);
           vLWP = (vec4(mvPosition.xyz - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;`)
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\n varying vec3 vLWN; varying vec3 vLWP; uniform float uWet; uniform float uSnow;')
+        .replace('#include <common>', '#include <common>\n varying vec3 vLWN; varying vec3 vLWP; uniform float uWet; uniform float uSnow;\n' + SEASON_GLSL)
         .replace('#include <color_fragment>', `#include <color_fragment>
           if (vGlow < 0.5) {
+            diffuseColor.rgb = seasonal(diffuseColor.rgb, vLWP.xz, 1.0);
             diffuseColor.rgb *= 1.0 - uWet * 0.16;
             if (uSnow > 0.001) {
               float sn = fract(sin(dot(floor(vLWP.xz * 3.0), vec2(12.9898, 78.233))) * 43758.5453);
@@ -110,8 +112,10 @@ export function createTerrainMaterial({ far = false } = {}) {
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n vWN = normalize(mat3(modelMatrix) * objectNormal);')
     shader.uniforms.uWet = surfaceUniforms.uWet
     shader.uniforms.uSnow = surfaceUniforms.uSnow
+    Object.assign(shader.uniforms, seasonUniforms)
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
+        ${SEASON_GLSL}
         varying vec3 vWPos; varying vec3 vWN;
         uniform float uWet; uniform float uSnow;
         float tWetRough = 0.0;
@@ -125,6 +129,8 @@ export function createTerrainMaterial({ far = false } = {}) {
         {
           float n = vnoise(vWPos.xz * 0.9) * 0.55 + vnoise(vWPos.xz * 3.7) * 0.3 + vnoise(vWPos.xz * 0.15) * 0.4;
           diffuseColor.rgb *= 0.84 + n * 0.28;
+          // seasons: meadows go golden in autumn and dull in winter (softer than foliage)
+          diffuseColor.rgb = seasonal(diffuseColor.rgb, vWPos.xz * 0.2, 0.5);
           // weather: rain darkens soil and grass, pools gather on paths and in
           // hollows, and snow settles on the flatter ground first
           if (uWet > 0.001) {
@@ -309,3 +315,24 @@ function applySurfaceDetail(shader) {
 }
 
 export const surfaceUniforms = { uWet: { value: 0 }, uSnow: { value: 0 } }
+// 0..1 strength of each season's look, blended across season changes (see Weather.jsx)
+export const seasonUniforms = { uAutumn: { value: 0 }, uWinter: { value: 0 }, uSpring: { value: 0 } }
+
+// Seasonal recolouring of green vertex colours: autumn turns broadleaf foliage gold,
+// orange and red (dark conifer greens stay evergreen), winter dulls it brown-grey.
+const SEASON_GLSL = /* glsl */ `
+  uniform float uAutumn, uWinter, uSpring;
+  vec3 seasonal(vec3 c, vec2 xz, float strength){
+    float lum = dot(c, vec3(0.3, 0.59, 0.11));
+    float leaf = smoothstep(0.008, 0.07, c.g - max(c.r, c.b)) * strength;
+    if (leaf <= 0.0) return c;
+    float evergreen = 1.0 - smoothstep(0.035, 0.09, lum);
+    float n = fract(sin(dot(floor(xz * 0.3), vec2(12.9898, 78.233))) * 43758.5453);
+    vec3 autumn = mix(mix(vec3(0.95, 0.62, 0.16), vec3(0.85, 0.32, 0.1), n), vec3(0.62, 0.16, 0.1), step(0.82, n)) * (lum * 2.1 + 0.03);
+    c = mix(c, autumn, uAutumn * leaf * (1.0 - evergreen) * (0.55 + 0.45 * n));
+    vec3 dull = mix(vec3(lum), vec3(0.5, 0.43, 0.32) * lum * 2.0, 0.6);
+    c = mix(c, dull, uWinter * leaf * (1.0 - evergreen * 0.75) * 0.75);
+    c.g *= 1.0 + 0.07 * uSpring * leaf;
+    return c;
+  }
+`
