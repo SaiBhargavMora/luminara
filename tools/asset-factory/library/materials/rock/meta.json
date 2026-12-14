@@ -1,0 +1,17 @@
+{
+  "name": "rock",
+  "description": "Stratified cliff rock",
+  "tile_size_m": 3.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.05285784389477863,
+  "mean_albedo": [
+    0.465,
+    0.451,
+    0.431
+  ],
+  "mean_roughness": 0.861
+}

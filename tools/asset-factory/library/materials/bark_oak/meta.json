@@ -1,0 +1,17 @@
+{
+  "name": "bark_oak",
+  "description": "Furrowed oak bark",
+  "tile_size_m": 1.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.028137939329056623,
+  "mean_albedo": [
+    0.256,
+    0.207,
+    0.154
+  ],
+  "mean_roughness": 0.9
+}

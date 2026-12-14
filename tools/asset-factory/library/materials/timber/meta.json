@@ -1,0 +1,17 @@
+{
+  "name": "timber",
+  "description": "Dark oak beams for timber framing",
+  "tile_size_m": 1.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.005058591523677859,
+  "mean_albedo": [
+    0.27,
+    0.194,
+    0.13
+  ],
+  "mean_roughness": 0.718
+}

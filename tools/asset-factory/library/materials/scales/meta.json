@@ -1,0 +1,17 @@
+{
+  "name": "scales",
+  "description": "Neutral scales (tinted by vertex colour)",
+  "tile_size_m": 0.6,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.005997643180162009,
+  "mean_albedo": [
+    0.812,
+    0.789,
+    0.742
+  ],
+  "mean_roughness": 0.583
+}

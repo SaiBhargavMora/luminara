@@ -1,0 +1,17 @@
+{
+  "name": "soil",
+  "description": "Loamy soil with pebbles",
+  "tile_size_m": 2.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.013735713860291857,
+  "mean_albedo": [
+    0.308,
+    0.234,
+    0.153
+  ],
+  "mean_roughness": 0.949
+}

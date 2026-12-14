@@ -1,0 +1,17 @@
+{
+  "name": "glass",
+  "description": "Old window glass",
+  "tile_size_m": 1.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.00032448746019385306,
+  "mean_albedo": [
+    0.21,
+    0.263,
+    0.308
+  ],
+  "mean_roughness": 0.08
+}

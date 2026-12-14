@@ -1,0 +1,17 @@
+{
+  "name": "metal",
+  "description": "Wrought iron with rust",
+  "tile_size_m": 1.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.003022822340484601,
+  "mean_albedo": [
+    0.253,
+    0.235,
+    0.226
+  ],
+  "mean_roughness": 0.551
+}

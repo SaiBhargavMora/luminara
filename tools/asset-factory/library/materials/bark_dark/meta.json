@@ -1,0 +1,17 @@
+{
+  "name": "bark_dark",
+  "description": "Old dark bark",
+  "tile_size_m": 1.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.02804364102314082,
+  "mean_albedo": [
+    0.191,
+    0.182,
+    0.151
+  ],
+  "mean_roughness": 0.9
+}

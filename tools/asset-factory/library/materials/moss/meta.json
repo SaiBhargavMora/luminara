@@ -1,0 +1,17 @@
+{
+  "name": "moss",
+  "description": "Cushion moss",
+  "tile_size_m": 1.5,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.010435968157609254,
+  "mean_albedo": [
+    0.287,
+    0.389,
+    0.14
+  ],
+  "mean_roughness": 0.95
+}

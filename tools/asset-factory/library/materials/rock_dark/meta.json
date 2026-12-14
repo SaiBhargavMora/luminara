@@ -1,0 +1,17 @@
+{
+  "name": "rock_dark",
+  "description": "Dark basalt",
+  "tile_size_m": 3.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.03530422484826057,
+  "mean_albedo": [
+    0.238,
+    0.252,
+    0.255
+  ],
+  "mean_roughness": 0.853
+}

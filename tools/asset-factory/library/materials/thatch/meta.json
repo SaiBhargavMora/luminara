@@ -1,0 +1,17 @@
+{
+  "name": "thatch",
+  "description": "Reed thatch",
+  "tile_size_m": 2.0,
+  "resolution": 512,
+  "seed": 1,
+  "alpha": false,
+  "source": "procedural (af/textures.py)",
+  "licence": "CC0 (generated)",
+  "height_range_m": 0.040448157426164054,
+  "mean_albedo": [
+    0.54,
+    0.438,
+    0.249
+  ],
+  "mean_roughness": 0.93
+}
