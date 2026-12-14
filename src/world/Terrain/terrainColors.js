@@ -45,3 +45,14 @@ export function terrainColor(b, ny, out) {
   if (h > 55) out.lerp(peak, sm(h, 55, 85) * sm(ny, 0.5, 0.8))
   return out
 }
+
+/** How much of a point is paved (cobbles) and how much is a dirt track, 0..1 each. */
+export function groundKind(b, out) {
+  const dsq = Math.hypot(b.x - SQUARE.x, b.z - SQUARE.z)
+  const square = sm(dsq, SQUARE.radius + 1.5, SQUARE.radius - 0.5)
+  const path = b.path < 3 ? sm(b.path, 2.4, 0.9) : 0
+  const paved = Math.max(square, path * Math.min(1, b.ruins + b.village * 1.4))
+  out[0] = paved
+  out[1] = Math.max(0, path - paved) + (b.pad > 0 ? b.pad * 0.3 : 0)
+  return out
+}

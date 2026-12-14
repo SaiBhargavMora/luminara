@@ -9,6 +9,14 @@ import { attachInput } from '../systems/InputSystem.js'
 import { celestialEvents } from '../systems/EventSystem.js'
 import { chunkManager } from '../world/Streaming/ChunkManager.js'
 import { HEART_TREE } from '../world/Regions/regions.js'
+import * as Travel from '../systems/Travel.js'
+import { listInteractables } from '../systems/Interaction.js'
+import { villagers } from '../npc/VillagerSystem.js'
+import { getGraph } from '../npc/navgraph.js'
+import { hourOf } from '../core/gameTime.js'
+import { fauna } from '../world/Wildlife/fauna.js'
+import * as WeatherSystem from '../systems/WeatherSystem.js'
+import { INTERIORS } from '../world/Interiors/registry.js'
 import LoadingScreen from '../ui/LoadingScreen.jsx'
 import MainMenu from '../ui/MainMenu.jsx'
 import HUD from '../ui/HUD.jsx'
@@ -48,7 +56,7 @@ export default function App() {
         } else st.setPhase('menu')
       })
       .catch((e) => { console.error(e); setError(e) })
-    if (debug) window.__luminara = { runtime, store: useWorldStore, chunkManager, celestialEvents, CONFIG }
+    if (debug) window.__luminara = { runtime, store: useWorldStore, chunkManager, celestialEvents, CONFIG, travel: Travel, interiors: INTERIORS, listInteractables, villagers, navGraph: getGraph, hourOf, fauna, weather: WeatherSystem }
   }, [])
 
   const begin = useCallback((sp) => {
@@ -109,9 +117,15 @@ export default function App() {
       {phase === 'paused' && !overlay && <PauseMenu onResume={resume} onMenu={toMenu} />}
       {overlay === 'settings' && <Settings />}
       {overlay === 'about' && <About />}
+      <Fade />
       <pre id="luminara-stats" className="stats" />
     </>
   )
+}
+
+function Fade() {
+  const fade = useWorldStore((s) => s.fade)
+  return <div className={`screen-fade${fade ? ' on' : ''}`} />
 }
 
 function requestLock() {

@@ -17,6 +17,11 @@ export const useWorldStore = create((set, get) => ({
   currentRegion: null,
   discovered: SaveSystem.loadGame()?.discovered ?? [],
   toasts: [],
+  prompt: null, // { verb, label } for the focused interactable
+  reading: null, // { title, body } open book
+  fade: false, // screen fade for doors, sleep and other transitions
+  interior: null, // id of the building the player is inside
+  dialogue: null, // { name, role, text } villager speaking to the player
   hasSave: !!SaveSystem.loadGame()?.player,
 
   qualitySettings: () => CONFIG.quality[get().quality],
@@ -29,6 +34,11 @@ export const useWorldStore = create((set, get) => ({
     set({ settings })
     SaveSystem.saveSettings({ quality: get().quality, settings })
   },
+  setPrompt: (prompt) => set({ prompt }),
+  setReading: (reading) => set({ reading }),
+  setFade: (fade) => set({ fade }),
+  setInterior: (interior) => set({ interior }),
+  setDialogue: (dialogue) => set({ dialogue }),
   setCelestialPhase: (celestialPhase) => set({ celestialPhase }),
   setRegion: (currentRegion) => set({ currentRegion }),
   discover: (id) => {
