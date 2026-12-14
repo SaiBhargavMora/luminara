@@ -14,6 +14,7 @@ export default function HUD() {
           <div key={t.id} className={`toast ${t.kind}`}>
             {t.kind === 'region' && t.isNew && <span className="eyebrow">Discovered</span>}
             {t.kind === 'celestial' && <span className="eyebrow">Celestial event</span>}
+            {t.kind === 'place' && <span className="eyebrow">Place found</span>}
             <span className="toast-title">{t.title}</span>
             <span className="toast-body">{t.body}</span>
           </div>

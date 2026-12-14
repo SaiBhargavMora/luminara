@@ -3,7 +3,7 @@
 // Coordinates: +x = east, -z = north. Playable area is [-200, 200] on both axes.
 
 export const REGIONS = [
-  { id: 'village', name: 'Mossmere Village', subtitle: 'Warm windows and quiet lanes', x: -18, z: 58, radius: 34, priority: 3 },
+  { id: 'village', name: 'Mossmere Village', subtitle: 'Warm windows and quiet lanes', x: -14, z: 64, radius: 44, priority: 3 },
   { id: 'heart', name: 'The Heart Glade', subtitle: 'Where the first light woke', x: -44, z: 12, radius: 16, priority: 4 },
   { id: 'woods', name: 'Whispering Woods', subtitle: 'The trees remember', x: -96, z: -8, radius: 72, priority: 2 },
   { id: 'hills', name: 'Fernwood Hills', subtitle: 'Wind over the meadows', x: 108, z: 58, radius: 78, priority: 1 },
@@ -31,8 +31,8 @@ export const ISLANDS = [
 ]
 
 export const PATHS = [
-  // village -> east bridge -> Fernwood Hills
-  [[-18, 58], [4, 52], [40, 47], [76, 50], [108, 58]],
+  // village main street -> east bridge -> Fernwood Hills
+  [[-18, 58], [-6, 56], [8, 52.2], [22, 48.4], [40, 47], [76, 50], [108, 58]],
   // village -> Heart Glade -> Whispering Woods
   [[-18, 58], [-28, 36], [-42, 16], [-66, 0], [-96, -6]],
   // woods -> ruins
@@ -42,30 +42,29 @@ export const PATHS = [
   // hills -> lake north-east shore
   [[108, 58], [118, 12], [112, -36], [100, -54]],
   // village -> Mirror Pond
-  [[-18, 58], [-20, 90], [-34, 124], [-40, 146]],
+  [[-18, 58], [-20, 90], [-34, 124], [-44, 140]],
   // southern meadow loop across the second bridge
   [[-20, 90], [16, 104], [60, 110], [104, 96]],
+  // farm lane: main street -> Thistledown Farm -> southern loop
+  [[40, 47], [37.5, 66], [38.5, 84], [42, 108]],
 ]
 export const PATH_WIDTH = 1.8
+
+// Small forest streams (shallow, wadeable) and cascades where water drops.
+export const STREAMS = [
+  { id: 'woodstream', points: [[-91, -94], [-86, -80], [-81, -64], [-75, -48], [-70, -36]], width: 1.6 },
+  { id: 'lakefalls', points: [[96, -158], [94, -150], [92, -143]], width: 2 },
+]
+export const FOREST_POND = { x: -69, z: -31, radius: 9, depth: -1.4 }
+// Raised rock shelves that create waterfalls; each has a small pool on top.
+export const CLIFFS = [
+  { id: 'starfallFalls', name: 'Starfall Falls', subtitle: 'The lake is fed by the sky', x: 97, z: -166, radius: 16, height: 15, pool: { x: 96, z: -161, radius: 4.2, level: 13.2 }, fall: { from: [95.5, -157.5], to: [93, -146] } },
+  { id: 'ruinsFalls', name: 'Whisperfall', subtitle: 'Water leaving the old stones', x: -98, z: -106, radius: 7, height: 1.5, pool: { x: -97, z: -104, radius: 4, level: 8.2 }, fall: { from: [-95, -100], to: [-90.5, -91] } },
+]
 
 export const HEART_TREE = { x: -44, z: 12 }
 export const OBSERVATORY = { x: 30, z: -112 }
 export const RUINS_CIRCLE = { x: -112, z: -122 }
-
-// Village layout around the square. rot = facing angle (radians, y-axis).
-export const VILLAGE = {
-  square: { x: -18, z: 58, radius: 9 },
-  cottages: [
-    { x: -4, z: 46, rot: -2.3, w: 4.4, d: 3.6, h: 2.6, style: 0 },
-    { x: -8, z: 72, rot: -0.6, w: 5.2, d: 4, h: 2.8, style: 1 },
-    { x: -32, z: 68, rot: 0.9, w: 4.2, d: 3.8, h: 2.4, style: 2 },
-    { x: -34, z: 48, rot: 2.2, w: 4.8, d: 3.6, h: 2.7, style: 0 },
-    { x: -20, z: 38, rot: 3.1, w: 4, d: 3.4, h: 2.5, style: 1 },
-    { x: 2, z: 62, rot: -1.4, w: 3.8, d: 3.4, h: 2.3, style: 2, shop: true },
-    { x: -26, z: 82, rot: 0.2, w: 4.6, d: 3.8, h: 2.6, style: 0 },
-    { x: -42, z: 60, rot: 1.6, w: 3.8, d: 3.2, h: 2.3, style: 1, shop: true },
-  ],
-}
 
 export const WINDMILLS = [
   { x: 96, z: 30, rot: 0.6 },

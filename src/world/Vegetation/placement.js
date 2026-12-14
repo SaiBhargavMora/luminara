@@ -57,7 +57,7 @@ export function generateChunkPlacements(cx, cz, densityScale = 1, treesOnly = fa
         if (r1 > p) continue
         if (rule.water >= 0 && (h < 0.35 + rule.water * 0.3 || b.river < RIVER.width + rule.water)) continue
         if (b.path < PATH_WIDTH + rule.path) continue
-        if (isExcluded(x, z, name === 'flower' || name === 'fern' ? -1 : 0.5)) continue
+        if (isExcluded(x, z, name === 'flower' || name === 'fern' ? -1 : TREES.includes(name) ? 3.5 : 0.5)) continue
         getNormal(x, z, _n)
         if (_n[1] < rule.slope) continue
         const s = rule.scale[0] + (rule.scale[1] - rule.scale[0]) * r2 * r2

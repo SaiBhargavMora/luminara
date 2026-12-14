@@ -1,7 +1,8 @@
 // Derived layout: bridges where paths cross the river, and exclusion zones that keep
 // vegetation out of buildings and landmarks. Computed once from regions.js.
 import { RIVER_CURVE, PATH_CURVES, getHeight } from '../Terrain/heightfield.js'
-import { VILLAGE, WINDMILLS, HEART_TREE, OBSERVATORY, RUINS_CIRCLE } from '../Regions/regions.js'
+import { WINDMILLS, HEART_TREE, OBSERVATORY, RUINS_CIRCLE, CLIFFS } from '../Regions/regions.js'
+import { SQUARE, BUILDINGS, SITES, FIELDS, MARKET } from '../Regions/settlements.js'
 
 function segIntersect(a, b, c, d) {
   const r0 = b[0] - a[0], r1 = b[1] - a[1]
@@ -32,8 +33,13 @@ for (const path of PATH_CURVES) {
 }
 
 export const EXCLUSIONS = [
-  { x: VILLAGE.square.x, z: VILLAGE.square.z, r: VILLAGE.square.radius + 2 },
-  ...VILLAGE.cottages.map((c) => ({ x: c.x, z: c.z, r: Math.max(c.w, c.d) * 0.75 + 2 })),
+  { x: SQUARE.x, z: SQUARE.z, r: SQUARE.radius + 1 },
+  // buildings plus their gardens / yards
+  ...BUILDINGS.map((b) => ({ x: b.x, z: b.z, r: Math.hypot(b.w, b.d) * 0.5 + (b.kind === 'cottage' ? 4.5 : 3) })),
+  ...SITES.map((s) => ({ x: s.x, z: s.z, r: s.kind === 'camp' ? 7 : s.kind === 'dock' ? 3 : s.kind === 'garden' ? 6.5 : 4.5 })),
+  ...FIELDS.map((f) => ({ x: f.x, z: f.z, r: Math.hypot(f.w, f.d) * 0.5 + 0.8 })),
+  ...MARKET.map((m) => ({ x: m.x, z: m.z, r: 2.6 })),
+  ...CLIFFS.map((c) => ({ x: c.pool.x, z: c.pool.z, r: c.pool.radius + 0.5 })),
   ...WINDMILLS.map((w) => ({ x: w.x, z: w.z, r: 6 })),
   { x: HEART_TREE.x, z: HEART_TREE.z, r: 10 },
   { x: OBSERVATORY.x, z: OBSERVATORY.z, r: 10 },
