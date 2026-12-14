@@ -86,11 +86,22 @@ def repair(ob, log, merge_dist=0.0, open_ok_materials=()):
         actions.append(f"removed {len(loose)} loose vertices")
     # 3. closed parts must face outwards: flip any inside-out solid
     bm.faces.ensure_lookup_table()
+    # (consistent winding first: a closed part with some faces wound inwards renders with holes in a
+    #  back-face-culled engine even though a double-sided preview hides it)
     flipped = 0
+    fixed = 0
     for comp in _components(bm):
-        if _is_closed(comp) and _signed_volume(comp) < 0:
+        if not _is_closed(comp):
+            continue
+        before = [f.normal.copy() for f in comp]
+        bmesh.ops.recalc_face_normals(bm, faces=comp)
+        if any(f.normal.dot(n) < 0 for f, n in zip(comp, before)):
+            fixed += 1
+        if _signed_volume(comp) < 0:
             bmesh.ops.reverse_faces(bm, faces=comp)
             flipped += 1
+    if fixed:
+        actions.append(f"made face winding consistent on {fixed} closed parts")
     if flipped:
         actions.append(f"flipped {flipped} inside-out parts")
     bm.to_mesh(ob.data)

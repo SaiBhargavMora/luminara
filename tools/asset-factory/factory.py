@@ -111,13 +111,19 @@ def cmd_review(a):
     m = manifest.load()
     rows = []
     for aid, e in sorted(m["assets"].items()):
-        if e["quality_status"] in ("qa_passed", "needs_review") or (a.all and e["attempts"]):
-            att = e["attempts"][-1]
+        att = e["attempts"][-1] if e["attempts"] else None
+        newer = (e["quality_status"] == "approved" and att and att["status"] in ("qa_passed", "needs_review")
+                 and e["versions"] and att.get("time", "") > e["versions"][-1]["time"])
+        if e["quality_status"] in ("qa_passed", "needs_review") or newer or (a.all and att):
+            if newer:
+                e = dict(e, quality_status=f"update for v{len(e['versions']):03d}: {att['status']}")
             paths = [str(REPO / att["previews"][k]) for k in ("front34", "side", "back34", "top") if k in att["previews"]]
             rows.append((f"{aid} ({att['polycount']} tris, {att.get('glb_kb')} KB)", paths, e["quality_status"]))
-    out = WORK / "review" / "review.jpg"
-    imageqa.contact_sheet(rows, out)
-    print(f"{len(rows)} assets -> {out}")
+    per = 10
+    for k in range(0, len(rows), per):
+        out = WORK / "review" / f"review_{k // per + 1:02d}.jpg"
+        imageqa.contact_sheet(rows[k:k + per], out)
+        print(f"{len(rows[k:k + per])} assets -> {out}")
 
 
 def cmd_approve(a):

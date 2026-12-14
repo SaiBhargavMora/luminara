@@ -161,12 +161,8 @@ def woodpile(rng, mb, p):
             rr = r * rng.uniform(0.8, 1.1)
             y0 = -depth / 2 + rng.uniform(-0.05, 0.05)
             pts = [V(x, y0, z), V(x, y0 + depth, z)]
-            mb.tube(pts, [rr, rr], 7, "bark", cap_start=False, cap_end=False, twist=rng.uniform(0, 1))
-            for end, nr in ((pts[0], -1), (pts[1], 1)):
-                ring = [end + V(math.cos(a / 7 * math.tau) * rr, 0, math.sin(a / 7 * math.tau) * rr) for a in range(7)]
-                if nr < 0:
-                    ring.reverse()
-                mb.add_face([mb.add_vert(q) for q in ring], "endgrain")
+            mb.tube(pts, [rr, rr], 7, "bark", twist=rng.uniform(0, 1))
+            mb.face_mat[-1] = mb.face_mat[-2] = "endgrain"  # the tube's two caps show the cut end grain
     if rng.random() < 0.5:
         mb.box((-L / 2 - 0.1, -depth / 2 - 0.1, -0.02), (L / 2 + 0.1, depth / 2 + 0.1, 0.02), "endgrain")
     return {"bark": rng.choice(["bark_oak", "bark_birch", "bark_pine"]), "endgrain": "light_wood"}, {"rows": rows}

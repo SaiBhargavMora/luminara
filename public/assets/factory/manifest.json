@@ -1,0 +1,2218 @@
+{
+  "schema": 1,
+  "generated": "2026-12-14T06:35:01",
+  "materials": {
+    "aged_wood": {
+      "path": "materials/aged_wood",
+      "tile_size_m": 1.2,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "bark_birch": {
+      "path": "materials/bark_birch",
+      "tile_size_m": 1.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "bark_dark": {
+      "path": "materials/bark_dark",
+      "tile_size_m": 1.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "bark_oak": {
+      "path": "materials/bark_oak",
+      "tile_size_m": 1.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "bark_pine": {
+      "path": "materials/bark_pine",
+      "tile_size_m": 1.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "brass": {
+      "path": "materials/brass",
+      "tile_size_m": 1.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "brick": {
+      "path": "materials/brick",
+      "tile_size_m": 1.2,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "fabric_linen": {
+      "path": "materials/fabric_linen",
+      "tile_size_m": 1.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "fabric_red": {
+      "path": "materials/fabric_red",
+      "tile_size_m": 1.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "fur": {
+      "path": "materials/fur",
+      "tile_size_m": 0.5,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "glass": {
+      "path": "materials/glass",
+      "tile_size_m": 1.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "grass": {
+      "path": "materials/grass",
+      "tile_size_m": 2.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "leaves_broad": {
+      "path": "materials/leaves_broad",
+      "tile_size_m": 1.0,
+      "alpha": true,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "leaves_needle": {
+      "path": "materials/leaves_needle",
+      "tile_size_m": 1.0,
+      "alpha": true,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "light_wood": {
+      "path": "materials/light_wood",
+      "tile_size_m": 1.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "metal": {
+      "path": "materials/metal",
+      "tile_size_m": 1.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "moss": {
+      "path": "materials/moss",
+      "tile_size_m": 1.5,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "petal": {
+      "path": "materials/petal",
+      "tile_size_m": 0.1,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "plaster": {
+      "path": "materials/plaster",
+      "tile_size_m": 2.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "plaster_rose": {
+      "path": "materials/plaster_rose",
+      "tile_size_m": 2.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "rock": {
+      "path": "materials/rock",
+      "tile_size_m": 3.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "roof_shingle": {
+      "path": "materials/roof_shingle",
+      "tile_size_m": 2.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "roof_slate": {
+      "path": "materials/roof_slate",
+      "tile_size_m": 2.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "roof_tiles": {
+      "path": "materials/roof_tiles",
+      "tile_size_m": 2.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "sand": {
+      "path": "materials/sand",
+      "tile_size_m": 2.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "skin": {
+      "path": "materials/skin",
+      "tile_size_m": 0.5,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "soil": {
+      "path": "materials/soil",
+      "tile_size_m": 2.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "stone": {
+      "path": "materials/stone",
+      "tile_size_m": 2.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "stone_block": {
+      "path": "materials/stone_block",
+      "tile_size_m": 2.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "thatch": {
+      "path": "materials/thatch",
+      "tile_size_m": 2.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "timber": {
+      "path": "materials/timber",
+      "tile_size_m": 1.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    },
+    "water": {
+      "path": "materials/water",
+      "tile_size_m": 4.0,
+      "alpha": false,
+      "licence": "CC0 (generated)",
+      "source": "procedural (af/textures.py)"
+    }
+  },
+  "assets": {
+    "barrel_92265": {
+      "url": "architecture/interiors/barrel_92265.v002.glb",
+      "category": "architecture/interiors",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 528
+        },
+        {
+          "distance": 5.2,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 264
+        },
+        {
+          "distance": 13.9,
+          "level": 2,
+          "ratio": 0.3787878787878788,
+          "tris": 200
+        }
+      ],
+      "materials": [
+        "metal",
+        "aged_wood",
+        "aged_wood"
+      ],
+      "polycount": 528,
+      "meta": {
+        "height": 1.06,
+        "hoops": 3,
+        "kind": "barrel"
+      },
+      "recipe": "barrel"
+    },
+    "bed_76427": {
+      "url": "architecture/interiors/bed_76427.v002.glb",
+      "category": "architecture/interiors",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 224
+        },
+        {
+          "distance": 8.4,
+          "level": 1,
+          "ratio": 0.8928571428571429,
+          "tris": 224
+        },
+        {
+          "distance": 22.4,
+          "level": 2,
+          "ratio": 0.8928571428571429,
+          "tris": 224
+        }
+      ],
+      "materials": [
+        "fabric_linen",
+        "timber",
+        "fabric_linen"
+      ],
+      "polycount": 224,
+      "meta": {
+        "kind": "bed",
+        "width": 1.45
+      },
+      "recipe": "bed"
+    },
+    "bench_68508": {
+      "url": "architecture/interiors/bench_68508.v002.glb",
+      "category": "architecture/interiors",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 60
+        },
+        {
+          "distance": 6.2,
+          "level": 1,
+          "ratio": 1.0,
+          "tris": 60
+        },
+        {
+          "distance": 16.6,
+          "level": 2,
+          "ratio": 1.0,
+          "tris": 60
+        }
+      ],
+      "materials": [
+        "light_wood",
+        "aged_wood"
+      ],
+      "polycount": 60,
+      "meta": {
+        "back": false,
+        "kind": "bench",
+        "length": 2.01
+      },
+      "recipe": "bench"
+    },
+    "birch_49723": {
+      "url": "nature/trees/birch_49723.v002.glb",
+      "category": "nature/trees",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 14113
+        },
+        {
+          "distance": 44.7,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 6048
+        },
+        {
+          "distance": 119.2,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 2136
+        }
+      ],
+      "materials": [
+        "bark_birch",
+        "leaves_broad"
+      ],
+      "polycount": 14113,
+      "meta": {
+        "height": 11.38,
+        "leaf_cards": 1236,
+        "season": "summer",
+        "species": "birch",
+        "trunk_radius": 0.199
+      },
+      "recipe": "birch"
+    },
+    "blacksmith_38857": {
+      "url": "architecture/shops/blacksmith_38857.v002.glb",
+      "category": "architecture/shops",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 1602
+        },
+        {
+          "distance": 45.9,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 1340
+        },
+        {
+          "distance": 122.3,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 1244
+        }
+      ],
+      "materials": [
+        "stone",
+        "brick",
+        "aged_wood",
+        "aged_wood",
+        "timber",
+        "stone",
+        "glass",
+        "metal",
+        "roof_shingle",
+        "roof_shingle",
+        "light_wood",
+        "stone_block",
+        "timber",
+        "stone_block",
+        "light_wood",
+        "stone"
+      ],
+      "polycount": 1602,
+      "meta": {
+        "depth": 5.91,
+        "height": 5.01,
+        "jetty": 0.0,
+        "kind": "blacksmith",
+        "pitch": 35.3,
+        "roof": "roof_shingle",
+        "roof_kind": "gable",
+        "ruin": false,
+        "storeys": 1,
+        "style": "stone",
+        "width": 7.65
+      },
+      "recipe": "blacksmith"
+    },
+    "bush_73480": {
+      "url": "nature/trees/bush_73480.v001.glb",
+      "category": "nature/trees",
+      "version": 1,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 540
+        },
+        {
+          "distance": 9.8,
+          "level": 1,
+          "ratio": 0.8,
+          "tris": 396
+        },
+        {
+          "distance": 26.2,
+          "level": 2,
+          "ratio": 0.32000000000000006,
+          "tris": 126
+        }
+      ],
+      "materials": [
+        "bark_oak",
+        "leaves_broad"
+      ],
+      "polycount": 540,
+      "meta": {
+        "berries": false,
+        "style": "upright",
+        "width": 1.18
+      },
+      "recipe": "bush"
+    },
+    "bush_81399": {
+      "url": "nature/trees/bush_81399.v002.glb",
+      "category": "nature/trees",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 720
+        },
+        {
+          "distance": 12.6,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 298
+        },
+        {
+          "distance": 33.5,
+          "level": 2,
+          "ratio": 0.2777777777777778,
+          "tris": 156
+        }
+      ],
+      "materials": [
+        "bark_oak",
+        "leaves_broad"
+      ],
+      "polycount": 720,
+      "meta": {
+        "berries": false,
+        "style": "spreading",
+        "width": 1.86
+      },
+      "recipe": "bush"
+    },
+    "cabin_15100": {
+      "url": "architecture/houses/cabin_15100.v002.glb",
+      "category": "architecture/houses",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 2372
+        },
+        {
+          "distance": 33.8,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 1144
+        },
+        {
+          "distance": 90.2,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 600
+        }
+      ],
+      "materials": [
+        "stone",
+        "brick",
+        "aged_wood",
+        "aged_wood",
+        "timber",
+        "aged_wood",
+        "glass",
+        "metal",
+        "roof_shingle",
+        "roof_shingle",
+        "stone_block",
+        "timber",
+        "stone_block",
+        "light_wood",
+        "aged_wood"
+      ],
+      "polycount": 2372,
+      "meta": {
+        "depth": 4.57,
+        "height": 4.99,
+        "jetty": 0.0,
+        "kind": "cabin",
+        "pitch": 41.2,
+        "roof": "roof_shingle",
+        "roof_kind": "gable",
+        "ruin": false,
+        "storeys": 1,
+        "style": "plank",
+        "width": 4.87
+      },
+      "recipe": "cabin"
+    },
+    "cart_94290": {
+      "url": "environment/props/cart_94290.v002.glb",
+      "category": "environment/props",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 748
+        },
+        {
+          "distance": 11.4,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 748
+        },
+        {
+          "distance": 30.5,
+          "level": 2,
+          "ratio": 0.26737967914438504,
+          "tris": 676
+        }
+      ],
+      "materials": [
+        "aged_wood",
+        "metal",
+        "timber"
+      ],
+      "polycount": 748,
+      "meta": {
+        "kind": "cart",
+        "length": 1.78
+      },
+      "recipe": "cart"
+    },
+    "chair_52670": {
+      "url": "architecture/interiors/chair_52670.v002.glb",
+      "category": "architecture/interiors",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 96
+        },
+        {
+          "distance": 3.5,
+          "level": 1,
+          "ratio": 1.0,
+          "tris": 96
+        },
+        {
+          "distance": 9.3,
+          "level": 2,
+          "ratio": 1.0,
+          "tris": 96
+        }
+      ],
+      "materials": [
+        "timber",
+        "timber"
+      ],
+      "polycount": 96,
+      "meta": {
+        "kind": "chair",
+        "style": "plank"
+      },
+      "recipe": "chair"
+    },
+    "chair_60589": {
+      "url": "architecture/interiors/chair_60589.v002.glb",
+      "category": "architecture/interiors",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 196
+        },
+        {
+          "distance": 3.5,
+          "level": 1,
+          "ratio": 1.0,
+          "tris": 196
+        },
+        {
+          "distance": 9.3,
+          "level": 2,
+          "ratio": 1.0,
+          "tris": 196
+        }
+      ],
+      "materials": [
+        "timber",
+        "timber"
+      ],
+      "polycount": 196,
+      "meta": {
+        "kind": "chair",
+        "style": "spindle"
+      },
+      "recipe": "chair"
+    },
+    "chest_08103": {
+      "url": "architecture/interiors/chest_08103.v002.glb",
+      "category": "architecture/interiors",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 92
+        },
+        {
+          "distance": 4.4,
+          "level": 1,
+          "ratio": 1.0,
+          "tris": 92
+        },
+        {
+          "distance": 11.8,
+          "level": 2,
+          "ratio": 1.0,
+          "tris": 80
+        }
+      ],
+      "materials": [
+        "timber",
+        "brass"
+      ],
+      "polycount": 92,
+      "meta": {
+        "domed": true,
+        "kind": "chest"
+      },
+      "recipe": "chest"
+    },
+    "crate_00184": {
+      "url": "architecture/interiors/crate_00184.v002.glb",
+      "category": "architecture/interiors",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 264
+        },
+        {
+          "distance": 3.0,
+          "level": 1,
+          "ratio": 0.7575757575757576,
+          "tris": 264
+        },
+        {
+          "distance": 7.9,
+          "level": 2,
+          "ratio": 0.7575757575757576,
+          "tris": 264
+        }
+      ],
+      "materials": [
+        "aged_wood",
+        "aged_wood"
+      ],
+      "polycount": 264,
+      "meta": {
+        "kind": "crate",
+        "size": 0.57
+      },
+      "recipe": "crate"
+    },
+    "cupboard_16022": {
+      "url": "architecture/interiors/cupboard_16022.v002.glb",
+      "category": "architecture/interiors",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 188
+        },
+        {
+          "distance": 6.4,
+          "level": 1,
+          "ratio": 1.0,
+          "tris": 188
+        },
+        {
+          "distance": 17.2,
+          "level": 2,
+          "ratio": 1.0,
+          "tris": 84
+        }
+      ],
+      "materials": [
+        "timber",
+        "metal",
+        "light_wood"
+      ],
+      "polycount": 188,
+      "meta": {
+        "doors": 1,
+        "drawers": 3,
+        "kind": "cupboard",
+        "painted": false
+      },
+      "recipe": "cupboard"
+    },
+    "dead_tree_65561": {
+      "url": "nature/trees/dead_tree_65561.v002.glb",
+      "category": "nature/trees",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 2708
+        },
+        {
+          "distance": 31.8,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 1354
+        },
+        {
+          "distance": 84.7,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 541
+        }
+      ],
+      "materials": [
+        "bark_dark"
+      ],
+      "polycount": 2708,
+      "meta": {
+        "height": 9.15,
+        "leaf_cards": 256,
+        "season": "summer",
+        "species": "dead",
+        "trunk_radius": 0.408
+      },
+      "recipe": "dead_tree"
+    },
+    "deer_95212": {
+      "url": "creatures/animals/deer_95212.v002.glb",
+      "category": "creatures/animals",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 9706
+        }
+      ],
+      "materials": [
+        "fur",
+        "glass",
+        "skin"
+      ],
+      "polycount": 9706,
+      "meta": {
+        "body": 1.39,
+        "girth": 0.2,
+        "height": 1.02,
+        "kind": "deer",
+        "leg": 0.6,
+        "neck": 0.63,
+        "palette": [
+          [
+            0.6,
+            0.45,
+            0.3
+          ],
+          [
+            0.95,
+            0.9,
+            0.8
+          ]
+        ],
+        "tail": 0.14,
+        "winged": false
+      },
+      "recipe": "deer"
+    },
+    "farm_plot_10128": {
+      "url": "environment/props/farm_plot_10128.v002.glb",
+      "category": "environment/props",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 3660
+        },
+        {
+          "distance": 23.3,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 1742
+        },
+        {
+          "distance": 62.1,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 670
+        }
+      ],
+      "materials": [
+        "skin",
+        "leaves_broad",
+        "soil"
+      ],
+      "polycount": 3660,
+      "meta": {
+        "crop": "pumpkin",
+        "kind": "farm_plot",
+        "rows": 6
+      },
+      "recipe": "farm_plot"
+    },
+    "fence_62614": {
+      "url": "environment/props/fence_62614.v002.glb",
+      "category": "environment/props",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 960
+        },
+        {
+          "distance": 19.3,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 624
+        },
+        {
+          "distance": 51.4,
+          "level": 2,
+          "ratio": 0.20833333333333334,
+          "tris": 624
+        }
+      ],
+      "materials": [
+        "light_wood"
+      ],
+      "polycount": 960,
+      "meta": {
+        "kind": "fence",
+        "length": 6.12,
+        "style": "picket"
+      },
+      "recipe": "fence"
+    },
+    "fence_70533": {
+      "url": "environment/props/fence_70533.v002.glb",
+      "category": "environment/props",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 3324
+        },
+        {
+          "distance": 19.7,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 3108
+        },
+        {
+          "distance": 52.4,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 3108
+        }
+      ],
+      "materials": [
+        "bark_oak"
+      ],
+      "polycount": 3324,
+      "meta": {
+        "kind": "fence",
+        "length": 6.26,
+        "style": "wattle"
+      },
+      "recipe": "fence"
+    },
+    "flower_20994": {
+      "url": "nature/flowers/flower_20994.v002.glb",
+      "category": "nature/flowers",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 958
+        }
+      ],
+      "materials": [
+        "leaves_broad",
+        "petal",
+        "grass"
+      ],
+      "polycount": 958,
+      "meta": {
+        "species": "cornflower",
+        "stems": 9
+      },
+      "recipe": "flower"
+    },
+    "grass_28913": {
+      "url": "nature/grass/grass_28913.v002.glb",
+      "category": "nature/grass",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 480
+        }
+      ],
+      "materials": [
+        "grass"
+      ],
+      "polycount": 480,
+      "meta": {
+        "blades": 30,
+        "style": "tall"
+      },
+      "recipe": "grass"
+    },
+    "house_07181": {
+      "url": "architecture/houses/house_07181.v002.glb",
+      "category": "architecture/houses",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 1468
+        },
+        {
+          "distance": 38.6,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 976
+        },
+        {
+          "distance": 103.1,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 880
+        }
+      ],
+      "materials": [
+        "stone",
+        "brick",
+        "aged_wood",
+        "leaves_broad",
+        "glass",
+        "metal",
+        "roof_shingle",
+        "light_wood",
+        "stone_block",
+        "timber",
+        "stone_block",
+        "light_wood",
+        "aged_wood"
+      ],
+      "polycount": 1468,
+      "meta": {
+        "depth": 6.14,
+        "height": 6.08,
+        "jetty": 0.0,
+        "kind": "house",
+        "pitch": 43.4,
+        "roof": "roof_shingle",
+        "roof_kind": "hip",
+        "ruin": false,
+        "storeys": 1,
+        "style": "plank",
+        "width": 6.59
+      },
+      "recipe": "house"
+    },
+    "house_91343": {
+      "url": "architecture/houses/house_91343.v002.glb",
+      "category": "architecture/houses",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 4800
+        },
+        {
+          "distance": 41.3,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 4142
+        },
+        {
+          "distance": 110.0,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 3514
+        }
+      ],
+      "materials": [
+        "stone",
+        "brick",
+        "aged_wood",
+        "timber",
+        "plaster_rose",
+        "glass",
+        "metal",
+        "roof_slate",
+        "roof_slate",
+        "light_wood",
+        "stone_block",
+        "timber",
+        "stone_block",
+        "light_wood",
+        "plaster_rose"
+      ],
+      "polycount": 4800,
+      "meta": {
+        "depth": 5.18,
+        "height": 7.82,
+        "jetty": 0.35,
+        "kind": "house",
+        "pitch": 38.7,
+        "roof": "roof_slate",
+        "roof_kind": "gable",
+        "ruin": false,
+        "storeys": 2,
+        "style": "timber_rose",
+        "width": 6.63
+      },
+      "recipe": "house"
+    },
+    "house_99262": {
+      "url": "architecture/houses/house_99262.v002.glb",
+      "category": "architecture/houses",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 5372
+        },
+        {
+          "distance": 42.7,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 3936
+        },
+        {
+          "distance": 113.9,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 3392
+        }
+      ],
+      "materials": [
+        "stone",
+        "brick",
+        "aged_wood",
+        "leaves_broad",
+        "timber",
+        "glass",
+        "metal",
+        "thatch",
+        "light_wood",
+        "stone_block",
+        "timber",
+        "stone_block",
+        "light_wood",
+        "plaster_rose"
+      ],
+      "polycount": 5372,
+      "meta": {
+        "depth": 5.1,
+        "height": 8.8,
+        "jetty": 0.38,
+        "kind": "house",
+        "pitch": 45,
+        "roof": "thatch",
+        "roof_kind": "hip",
+        "ruin": false,
+        "storeys": 2,
+        "style": "timber_rose",
+        "width": 6.16
+      },
+      "recipe": "house"
+    },
+    "lamppost_78452": {
+      "url": "environment/props/lamppost_78452.v003.glb",
+      "category": "environment/props",
+      "version": 3,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 200
+        },
+        {
+          "distance": 9.4,
+          "level": 1,
+          "ratio": 1.0,
+          "tris": 200
+        },
+        {
+          "distance": 25.0,
+          "level": 2,
+          "ratio": 1.0,
+          "tris": 200
+        }
+      ],
+      "materials": [
+        "glass__lantern",
+        "metal",
+        "metal"
+      ],
+      "polycount": 200,
+      "meta": {
+        "kind": "lamppost",
+        "style": "iron"
+      },
+      "recipe": "lamppost"
+    },
+    "log_55617": {
+      "url": "nature/trees/log_55617.v002.glb",
+      "category": "nature/trees",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 120
+        },
+        {
+          "distance": 5.9,
+          "level": 1,
+          "ratio": 1.0,
+          "tris": 120
+        },
+        {
+          "distance": 15.6,
+          "level": 2,
+          "ratio": 1.0,
+          "tris": 120
+        }
+      ],
+      "materials": [
+        "bark_oak",
+        "light_wood",
+        "moss"
+      ],
+      "polycount": 120,
+      "meta": {
+        "radius": 0.43,
+        "stump": true
+      },
+      "recipe": "log"
+    },
+    "log_89318": {
+      "url": "nature/trees/log_89318.v002.glb",
+      "category": "nature/trees",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 280
+        },
+        {
+          "distance": 16.3,
+          "level": 1,
+          "ratio": 0.7142857142857143,
+          "tris": 200
+        },
+        {
+          "distance": 43.5,
+          "level": 2,
+          "ratio": 0.7142857142857143,
+          "tris": 200
+        }
+      ],
+      "materials": [
+        "bark_oak",
+        "light_wood",
+        "moss"
+      ],
+      "polycount": 280,
+      "meta": {
+        "radius": 0.36,
+        "stump": false
+      },
+      "recipe": "log"
+    },
+    "market_stall_54695": {
+      "url": "environment/props/market_stall_54695.v002.glb",
+      "category": "environment/props",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 764
+        },
+        {
+          "distance": 11.6,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 764
+        },
+        {
+          "distance": 31.0,
+          "level": 2,
+          "ratio": 0.2617801047120419,
+          "tris": 156
+        }
+      ],
+      "materials": [
+        "fabric_linen",
+        "skin",
+        "light_wood"
+      ],
+      "polycount": 764,
+      "meta": {
+        "goods": "pottery",
+        "kind": "market_stall",
+        "width": 2.17
+      },
+      "recipe": "market_stall"
+    },
+    "mushroom_97237": {
+      "url": "nature/flowers/mushroom_97237.v002.glb",
+      "category": "nature/flowers",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 588
+        },
+        {
+          "distance": 6.9,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 294
+        },
+        {
+          "distance": 18.5,
+          "level": 2,
+          "ratio": 0.3401360544217687,
+          "tris": 200
+        }
+      ],
+      "materials": [
+        "skin",
+        "skin"
+      ],
+      "polycount": 588,
+      "meta": {
+        "count": 3,
+        "species": "giant"
+      },
+      "recipe": "mushroom"
+    },
+    "oak_18047": {
+      "url": "nature/trees/oak_18047.v002.glb",
+      "category": "nature/trees",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 8002
+        },
+        {
+          "distance": 41.3,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 3516
+        },
+        {
+          "distance": 110.2,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 1247
+        }
+      ],
+      "materials": [
+        "bark_oak",
+        "leaves_broad"
+      ],
+      "polycount": 8002,
+      "meta": {
+        "height": 7.4,
+        "leaf_cards": 656,
+        "season": "summer",
+        "species": "oak",
+        "trunk_radius": 0.245
+      },
+      "recipe": "oak"
+    },
+    "oak_25966": {
+      "url": "nature/trees/oak_25966.v002.glb",
+      "category": "nature/trees",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 9889
+        },
+        {
+          "distance": 50.1,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 4344
+        },
+        {
+          "distance": 133.7,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 1528
+        }
+      ],
+      "materials": [
+        "bark_oak",
+        "leaves_broad"
+      ],
+      "polycount": 9889,
+      "meta": {
+        "height": 9.69,
+        "leaf_cards": 828,
+        "season": "summer",
+        "species": "oak",
+        "trunk_radius": 0.343
+      },
+      "recipe": "oak"
+    },
+    "pine_33885": {
+      "url": "nature/trees/pine_33885.v002.glb",
+      "category": "nature/trees",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 7528
+        },
+        {
+          "distance": 58.1,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 3038
+        },
+        {
+          "distance": 154.8,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 1120
+        }
+      ],
+      "materials": [
+        "bark_pine",
+        "leaves_needle"
+      ],
+      "polycount": 7528,
+      "meta": {
+        "height": 15.76,
+        "shape": "cone",
+        "species": "pine"
+      },
+      "recipe": "pine"
+    },
+    "pine_41804": {
+      "url": "nature/trees/pine_41804.v002.glb",
+      "category": "nature/trees",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 6010
+        },
+        {
+          "distance": 51.8,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 2457
+        },
+        {
+          "distance": 138.1,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 911
+        }
+      ],
+      "materials": [
+        "bark_pine",
+        "leaves_needle"
+      ],
+      "polycount": 6010,
+      "meta": {
+        "height": 14.11,
+        "shape": "cone",
+        "species": "pine"
+      },
+      "recipe": "pine"
+    },
+    "pond_71455": {
+      "url": "environment/water/pond_71455.v002.glb",
+      "category": "environment/water",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 5896
+        },
+        {
+          "distance": 38.8,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 2784
+        },
+        {
+          "distance": 103.5,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 1696
+        }
+      ],
+      "materials": [
+        "grass",
+        "soil",
+        "grass",
+        "soil",
+        "sand",
+        "rock",
+        "water"
+      ],
+      "polycount": 5896,
+      "meta": {
+        "kind": "pond",
+        "radius": 3.23
+      },
+      "recipe": "pond"
+    },
+    "rock_05156": {
+      "url": "nature/rocks/rock_05156.v002.glb",
+      "category": "nature/rocks",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 1280
+        },
+        {
+          "distance": 4.8,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 640
+        },
+        {
+          "distance": 12.8,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 256
+        }
+      ],
+      "materials": [
+        "moss",
+        "rock"
+      ],
+      "polycount": 1280,
+      "meta": {
+        "moss": 0.56,
+        "shape": "slab"
+      },
+      "recipe": "rock"
+    },
+    "rock_13075": {
+      "url": "nature/rocks/rock_13075.v002.glb",
+      "category": "nature/rocks",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 5120
+        },
+        {
+          "distance": 6.2,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 2560
+        },
+        {
+          "distance": 16.5,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 1024
+        }
+      ],
+      "materials": [
+        "rock"
+      ],
+      "polycount": 5120,
+      "meta": {
+        "moss": 0.45,
+        "shape": "cluster"
+      },
+      "recipe": "rock"
+    },
+    "rock_47698": {
+      "url": "nature/rocks/rock_47698.v002.glb",
+      "category": "nature/rocks",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 1280
+        },
+        {
+          "distance": 7.7,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 640
+        },
+        {
+          "distance": 20.6,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 256
+        }
+      ],
+      "materials": [
+        "moss",
+        "rock"
+      ],
+      "polycount": 1280,
+      "meta": {
+        "moss": 0.54,
+        "shape": "slab"
+      },
+      "recipe": "rock"
+    },
+    "ruined_church_39779": {
+      "url": "architecture/ruins/ruined_church_39779.v002.glb",
+      "category": "architecture/ruins",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 10764
+        },
+        {
+          "distance": 84.8,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 2892
+        },
+        {
+          "distance": 226.2,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 2310
+        }
+      ],
+      "materials": [
+        "aged_wood",
+        "timber",
+        "glass",
+        "metal",
+        "moss",
+        "stone_block",
+        "stone_block",
+        "light_wood",
+        "stone"
+      ],
+      "polycount": 10764,
+      "meta": {
+        "depth": 8.28,
+        "height": 6.37,
+        "jetty": 0.0,
+        "kind": "ruined_church",
+        "pitch": 51.2,
+        "roof": "roof_slate",
+        "roof_kind": "gable",
+        "ruin": true,
+        "storeys": 1,
+        "style": "stone",
+        "width": 16.62
+      },
+      "recipe": "ruined_church"
+    },
+    "ruined_house_23941": {
+      "url": "architecture/ruins/ruined_house_23941.v002.glb",
+      "category": "architecture/ruins",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 3816
+        },
+        {
+          "distance": 39.9,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 1524
+        },
+        {
+          "distance": 106.4,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 1082
+        }
+      ],
+      "materials": [
+        "timber",
+        "glass",
+        "moss",
+        "light_wood",
+        "stone_block",
+        "stone_block",
+        "light_wood",
+        "plaster"
+      ],
+      "polycount": 3816,
+      "meta": {
+        "depth": 5.57,
+        "height": 5.94,
+        "jetty": 0.28,
+        "kind": "ruined_house",
+        "pitch": 46.0,
+        "roof": "thatch",
+        "roof_kind": "gable",
+        "ruin": true,
+        "storeys": 2,
+        "style": "timber_plaster",
+        "width": 8.84
+      },
+      "recipe": "ruined_house"
+    },
+    "ruined_tower_31860": {
+      "url": "architecture/ruins/ruined_tower_31860.v002.glb",
+      "category": "architecture/ruins",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 3144
+        },
+        {
+          "distance": 54.4,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 1032
+        },
+        {
+          "distance": 145.1,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 752
+        }
+      ],
+      "materials": [
+        "aged_wood",
+        "moss",
+        "stone_block",
+        "stone"
+      ],
+      "polycount": 3144,
+      "meta": {
+        "height": 12.88,
+        "kind": "ruined_tower",
+        "radius": 3.18,
+        "storeys": 4,
+        "top": "broken"
+      },
+      "recipe": "ruined_tower"
+    },
+    "shelf_84346": {
+      "url": "architecture/interiors/shelf_84346.v002.glb",
+      "category": "architecture/interiors",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 876
+        },
+        {
+          "distance": 7.6,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 492
+        },
+        {
+          "distance": 20.2,
+          "level": 2,
+          "ratio": 0.228310502283105,
+          "tris": 84
+        }
+      ],
+      "materials": [
+        "fabric_linen",
+        "timber"
+      ],
+      "polycount": 876,
+      "meta": {
+        "kind": "shelf",
+        "load": "books",
+        "shelves": 3
+      },
+      "recipe": "shelf"
+    },
+    "shop_30938": {
+      "url": "architecture/shops/shop_30938.v002.glb",
+      "category": "architecture/shops",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 6740
+        },
+        {
+          "distance": 48.7,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 5028
+        },
+        {
+          "distance": 129.9,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 4160
+        }
+      ],
+      "materials": [
+        "stone",
+        "brick",
+        "fabric_red",
+        "aged_wood",
+        "leaves_broad",
+        "timber",
+        "plaster",
+        "glass",
+        "metal",
+        "roof_slate",
+        "roof_slate",
+        "light_wood",
+        "light_wood",
+        "stone_block",
+        "timber",
+        "stone_block",
+        "light_wood",
+        "plaster"
+      ],
+      "polycount": 6740,
+      "meta": {
+        "depth": 7.76,
+        "height": 9.7,
+        "jetty": 0.31,
+        "kind": "shop",
+        "pitch": 55.0,
+        "roof": "roof_slate",
+        "roof_kind": "gable",
+        "ruin": false,
+        "storeys": 2,
+        "style": "timber_plaster",
+        "width": 5.05
+      },
+      "recipe": "shop"
+    },
+    "spider_50645": {
+      "url": "creatures/monsters/spider_50645.v002.glb",
+      "category": "creatures/monsters",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 19000
+        }
+      ],
+      "materials": [
+        "skin",
+        "glass"
+      ],
+      "polycount": 19000,
+      "meta": {
+        "kind": "spider",
+        "palette": [
+          [
+            0.12,
+            0.1,
+            0.1
+          ],
+          [
+            0.5,
+            0.1,
+            0.1
+          ]
+        ],
+        "size": 1.15,
+        "winged": false
+      },
+      "recipe": "spider"
+    },
+    "stream_87293": {
+      "url": "environment/water/stream_87293.v002.glb",
+      "category": "environment/water",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 4000
+        },
+        {
+          "distance": 65.3,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 2629
+        },
+        {
+          "distance": 174.1,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 2309
+        }
+      ],
+      "materials": [
+        "sand",
+        "soil",
+        "grass",
+        "rock",
+        "water"
+      ],
+      "polycount": 4000,
+      "meta": {
+        "kind": "stream",
+        "length": 15.4,
+        "meander": 1.51
+      },
+      "recipe": "stream"
+    },
+    "table_44751": {
+      "url": "architecture/interiors/table_44751.v002.glb",
+      "category": "architecture/interiors",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 120
+        },
+        {
+          "distance": 6.4,
+          "level": 1,
+          "ratio": 1.0,
+          "tris": 120
+        },
+        {
+          "distance": 17.0,
+          "level": 2,
+          "ratio": 1.0,
+          "tris": 120
+        }
+      ],
+      "materials": [
+        "light_wood",
+        "aged_wood"
+      ],
+      "polycount": 120,
+      "meta": {
+        "kind": "table",
+        "length": 1.79,
+        "style": "four_leg"
+      },
+      "recipe": "table"
+    },
+    "tavern_23019": {
+      "url": "architecture/shops/tavern_23019.v002.glb",
+      "category": "architecture/shops",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 11152
+        },
+        {
+          "distance": 71.5,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 9018
+        },
+        {
+          "distance": 190.6,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 7582
+        }
+      ],
+      "materials": [
+        "stone",
+        "brick",
+        "aged_wood",
+        "aged_wood",
+        "leaves_broad",
+        "timber",
+        "plaster",
+        "glass",
+        "metal",
+        "roof_slate",
+        "roof_slate",
+        "light_wood",
+        "light_wood",
+        "stone_block",
+        "timber",
+        "stone_block",
+        "light_wood",
+        "plaster"
+      ],
+      "polycount": 11152,
+      "meta": {
+        "depth": 8.57,
+        "height": 9.42,
+        "jetty": 0.0,
+        "kind": "tavern",
+        "pitch": 42.1,
+        "roof": "roof_slate",
+        "roof_kind": "gable",
+        "ruin": false,
+        "storeys": 2,
+        "style": "timber_plaster",
+        "width": 12.85
+      },
+      "recipe": "tavern"
+    },
+    "veg_cluster_36832": {
+      "url": "nature/flowers/veg_cluster_36832.v002.glb",
+      "category": "nature/flowers",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 15230
+        },
+        {
+          "distance": 14.8,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 7431
+        },
+        {
+          "distance": 39.4,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 2836
+        }
+      ],
+      "materials": [
+        "bark_oak",
+        "petal",
+        "leaves_broad",
+        "leaves_broad",
+        "petal",
+        "grass",
+        "grass",
+        "soil",
+        "moss",
+        "rock"
+      ],
+      "polycount": 15230,
+      "meta": {
+        "radius": 1.45
+      },
+      "recipe": "veg_cluster"
+    },
+    "well_46776": {
+      "url": "environment/props/well_46776.v002.glb",
+      "category": "environment/props",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 684
+        },
+        {
+          "distance": 14.0,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 524
+        },
+        {
+          "distance": 37.4,
+          "level": 2,
+          "ratio": 0.29239766081871343,
+          "tris": 512
+        }
+      ],
+      "materials": [
+        "aged_wood",
+        "stone_block",
+        "metal",
+        "timber",
+        "roof_tiles",
+        "timber",
+        "stone",
+        "water",
+        "timber"
+      ],
+      "polycount": 684,
+      "meta": {
+        "kind": "well",
+        "radius": 0.93,
+        "roof": true
+      },
+      "recipe": "well"
+    },
+    "willow_57642": {
+      "url": "nature/trees/willow_57642.v002.glb",
+      "category": "nature/trees",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 12604
+        },
+        {
+          "distance": 34.8,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 6637
+        },
+        {
+          "distance": 92.8,
+          "level": 2,
+          "ratio": 0.2,
+          "tris": 5409
+        }
+      ],
+      "materials": [
+        "bark_dark",
+        "leaves_broad"
+      ],
+      "polycount": 12604,
+      "meta": {
+        "height": 7.58,
+        "leaf_cards": 1992,
+        "season": "summer",
+        "species": "willow",
+        "trunk_radius": 0.29
+      },
+      "recipe": "willow"
+    },
+    "woodpile_02209": {
+      "url": "environment/props/woodpile_02209.v002.glb",
+      "category": "environment/props",
+      "version": 2,
+      "lods": [
+        {
+          "distance": 0.0,
+          "level": 0,
+          "ratio": 1.0,
+          "tris": 936
+        },
+        {
+          "distance": 4.9,
+          "level": 1,
+          "ratio": 0.5,
+          "tris": 468
+        },
+        {
+          "distance": 13.2,
+          "level": 2,
+          "ratio": 0.21367521367521367,
+          "tris": 200
+        }
+      ],
+      "materials": [
+        "bark_pine",
+        "light_wood"
+      ],
+      "polycount": 936,
+      "meta": {
+        "kind": "woodpile",
+        "rows": 6
+      },
+      "recipe": "woodpile"
+    }
+  }
+}

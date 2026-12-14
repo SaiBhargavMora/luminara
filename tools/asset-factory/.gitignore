@@ -7,3 +7,4 @@ __pycache__/
 # the PBR library is rebuilt from code (python factory.py materials); only metadata + contact sheet are kept
 library/materials/*/*.png
 library/references/
+library/approved/

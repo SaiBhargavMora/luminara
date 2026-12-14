@@ -52,7 +52,10 @@ await page.setViewport({ width: 640, height: 480 })
 const consoleErrors = []
 page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()) })
 page.on('pageerror', (e) => consoleErrors.push(String(e)))
-const url = `http://127.0.0.1:${port}/tools/asset-factory/viewer/?list=${encodeURIComponent(rel(listUrl))}&materials=${encodeURIComponent('/tools/asset-factory/library/materials/')}&ext=png`
+// AF_PUBLISHED=1 checks what the game ships: webp materials from public/assets/factory
+const published = process.env.AF_PUBLISHED === '1'
+const matBase = published ? '/assets/factory/materials/' : '/tools/asset-factory/library/materials/'
+const url = `http://127.0.0.1:${port}/tools/asset-factory/viewer/?list=${encodeURIComponent(rel(listUrl))}&materials=${encodeURIComponent(matBase)}&ext=${published ? 'webp' : 'png'}`
 await page.goto(url, { waitUntil: 'load', timeout: 120000 })
 await page.waitForFunction('window.__afReady === true', { timeout: 120000 })
 for (let i = 0; i < results.length; i++) {

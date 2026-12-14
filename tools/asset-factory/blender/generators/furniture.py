@@ -191,14 +191,17 @@ def barrel(rng, mb, p):
     def wob(t, z):
         k = int(t / math.tau * staves)
         return 1 + 0.012 * math.sin(k * 12.9898 + 0.3)
-    mb.lathe(prof, staves, "staves", cap_bottom=True, cap_top=False, smooth=True, wobble=wob)
-    mb.lathe([(R * 0.97, H - 0.04), (R * 0.97, H - 0.03)], staves, "lid", cap_top=True, cap_bottom=False)
+    # staves turn over the rim and down to a recessed lid: one closed shell
+    prof = prof + [(R * 0.92, H), (R * 0.92, H - 0.04)]
+    mb.lathe(prof, staves, "staves", cap_bottom=True, cap_top=True, smooth=True, wobble=wob)
+    mb.face_mat[-1] = "lid"
     hoops = rng.choice([2, 3, 4])
     for k in range(hoops):
         t = [0.08, 0.3, 0.7, 0.92][k] if hoops == 4 else [0.1, 0.9, 0.5][k] if hoops == 3 else [0.12, 0.88][k]
         z = H * t
         rr = R * (1 + (bulge - 1) * math.sin(t * math.pi)) + 0.006
-        mb.lathe([(rr, z - 0.025), (rr, z + 0.025)], staves, "hoop", cap_bottom=False, cap_top=False, smooth=True)
+        mb.lathe([(rr, z - 0.025), (rr + 0.008, z - 0.025), (rr + 0.008, z + 0.025), (rr, z + 0.025), (rr, z - 0.025)],
+                 staves, "hoop", smooth=True)
     return {"staves": rng.choice(["aged_wood", "light_wood"]), "lid": "aged_wood", "hoop": "metal"}, {"height": round(H, 2), "hoops": hoops}
 
 

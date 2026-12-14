@@ -1,80 +1,1398 @@
 {
   "_doc": "Asset recipes: what the Master Agent can make. keywords drive request parsing; budget/expected_size drive QA; lod_mode picks the LOD strategy (cull = drop small parts + planar merge for hard surfaces, decimate = edge collapse for organic shapes). agent names the specialist that owns the recipe.",
-  "defaults": {"budget": {"tris": 30000, "texture_px": 1024, "glb_kb": 600}, "lods": [1.0, 0.5, 0.2], "lod_mode": "decimate"},
+  "defaults": {
+    "budget": {
+      "tris": 30000,
+      "texture_px": 1024,
+      "glb_kb": 600
+    },
+    "lods": [
+      1.0,
+      0.5,
+      0.2
+    ],
+    "lod_mode": "decimate"
+  },
   "recipes": {
-    "house":        {"category": "architecture/houses",    "generator": "architecture.building", "kind": "house",        "agent": "architectural_designer", "keywords": ["house", "houses", "home", "cottage", "dwelling"], "budget": {"tris": 25000}, "expected_size": [4, 20], "lod_mode": "cull"},
-    "cabin":        {"category": "architecture/houses",    "generator": "architecture.building", "kind": "cabin",        "agent": "architectural_designer", "keywords": ["cabin", "hut", "lodge"], "budget": {"tris": 20000}, "expected_size": [3, 14], "lod_mode": "cull"},
-    "tavern":       {"category": "architecture/shops",     "generator": "architecture.building", "kind": "tavern",       "agent": "architectural_designer", "keywords": ["tavern", "inn", "pub"], "budget": {"tris": 45000}, "expected_size": [8, 30], "lod_mode": "cull"},
-    "shop":         {"category": "architecture/shops",     "generator": "architecture.building", "kind": "shop",         "agent": "architectural_designer", "keywords": ["shop", "store", "bakery", "merchant"], "budget": {"tris": 30000}, "expected_size": [4, 20], "lod_mode": "cull"},
-    "blacksmith":   {"category": "architecture/shops",     "generator": "architecture.building", "kind": "blacksmith",   "agent": "architectural_designer", "keywords": ["blacksmith", "smithy", "forge"], "budget": {"tris": 30000}, "expected_size": [4, 20], "lod_mode": "cull"},
-    "warehouse":    {"category": "architecture/houses",    "generator": "architecture.building", "kind": "warehouse",    "agent": "architectural_designer", "keywords": ["warehouse", "barn", "storehouse", "granary"], "budget": {"tris": 30000}, "expected_size": [8, 30], "lod_mode": "cull"},
-    "church":       {"category": "architecture/houses",    "generator": "architecture.building", "kind": "church",       "agent": "architectural_designer", "keywords": ["church", "chapel", "temple", "shrine"], "budget": {"tris": 40000}, "expected_size": [10, 40], "lod_mode": "cull"},
-    "tower":        {"category": "architecture/houses",    "generator": "architecture.building", "kind": "tower",        "agent": "architectural_designer", "keywords": ["tower", "watchtower", "lighthouse"], "budget": {"tris": 30000}, "expected_size": [8, 40], "lod_mode": "cull"},
-    "castle":       {"category": "architecture/houses",    "generator": "architecture.building", "kind": "castle",       "agent": "architectural_designer", "keywords": ["castle", "fortress", "keep", "fort"], "budget": {"tris": 120000, "glb_kb": 1500}, "expected_size": [18, 50], "lod_mode": "cull"},
-    "bridge":       {"category": "architecture/houses",    "generator": "architecture.building", "kind": "bridge",       "agent": "architectural_designer", "keywords": ["bridge", "bridges"], "budget": {"tris": 30000}, "expected_size": [8, 30], "lod_mode": "cull"},
-    "ruined_house": {"category": "architecture/ruins",     "generator": "architecture.building", "kind": "ruined_house", "agent": "architectural_designer", "keywords": ["ruin", "ruins", "ruined", "abandoned"], "budget": {"tris": 25000}, "expected_size": [4, 25], "lod_mode": "cull"},
-    "ruined_tower": {"category": "architecture/ruins",     "generator": "architecture.building", "kind": "ruined_tower", "agent": "architectural_designer", "keywords": ["ruined tower", "broken tower"], "budget": {"tris": 25000}, "expected_size": [5, 30], "lod_mode": "cull"},
-    "ruined_church":{"category": "architecture/ruins",     "generator": "architecture.building", "kind": "ruined_church","agent": "architectural_designer", "keywords": ["ruined church", "ruined chapel", "abbey ruin"], "budget": {"tris": 30000}, "expected_size": [8, 40], "lod_mode": "cull"},
-
-    "table":        {"category": "architecture/interiors", "generator": "furniture.furniture", "kind": "table",    "agent": "architectural_designer", "keywords": ["table", "tables"], "budget": {"tris": 3000}, "expected_size": [0.6, 3], "lod_mode": "cull", "lod_cull": [0, 0.08, 0.2]},
-    "chair":        {"category": "architecture/interiors", "generator": "furniture.furniture", "kind": "chair",    "agent": "architectural_designer", "keywords": ["chair", "chairs", "stool"], "budget": {"tris": 2500}, "expected_size": [0.4, 1.4], "lod_mode": "cull", "lod_cull": [0, 0.06, 0.15]},
-    "bench":        {"category": "architecture/interiors", "generator": "furniture.furniture", "kind": "bench",    "agent": "architectural_designer", "keywords": ["bench", "benches"], "budget": {"tris": 2500}, "expected_size": [0.8, 3], "lod_mode": "cull", "lod_cull": [0, 0.08, 0.2]},
-    "bed":          {"category": "architecture/interiors", "generator": "furniture.furniture", "kind": "bed",      "agent": "architectural_designer", "keywords": ["bed", "beds"], "budget": {"tris": 5000}, "expected_size": [1.6, 2.6], "lod_mode": "cull", "lod_cull": [0, 0.1, 0.25]},
-    "shelf":        {"category": "architecture/interiors", "generator": "furniture.furniture", "kind": "shelf",    "agent": "architectural_designer", "keywords": ["shelf", "shelves", "bookcase", "bookshelf"], "budget": {"tris": 8000}, "expected_size": [0.8, 2.6], "lod_mode": "cull", "lod_cull": [0, 0.06, 0.2]},
-    "barrel":       {"category": "architecture/interiors", "generator": "furniture.furniture", "kind": "barrel",   "agent": "architectural_designer", "keywords": ["barrel", "barrels", "cask"], "budget": {"tris": 3000}, "expected_size": [0.5, 1.4], "lod_mode": "decimate"},
-    "crate":        {"category": "architecture/interiors", "generator": "furniture.furniture", "kind": "crate",    "agent": "architectural_designer", "keywords": ["crate", "crates", "box"], "budget": {"tris": 2000}, "expected_size": [0.4, 1.4], "lod_mode": "cull", "lod_cull": [0, 0.05, 0.15]},
-    "chest":        {"category": "architecture/interiors", "generator": "furniture.furniture", "kind": "chest",    "agent": "architectural_designer", "keywords": ["chest", "chests", "trunk"], "budget": {"tris": 3000}, "expected_size": [0.5, 1.4], "lod_mode": "cull", "lod_cull": [0, 0.05, 0.15]},
-    "cupboard":     {"category": "architecture/interiors", "generator": "furniture.furniture", "kind": "cupboard", "agent": "architectural_designer", "keywords": ["cupboard", "wardrobe", "dresser"], "budget": {"tris": 3000}, "expected_size": [0.8, 2.4], "lod_mode": "cull", "lod_cull": [0, 0.06, 0.2]},
-    "anvil":        {"category": "architecture/interiors", "generator": "furniture.furniture", "kind": "anvil",    "agent": "architectural_designer", "keywords": ["anvil"], "budget": {"tris": 2000}, "expected_size": [0.5, 1.2], "lod_mode": "cull", "lod_cull": [0, 0.05, 0.1]},
-    "cauldron":     {"category": "architecture/interiors", "generator": "furniture.furniture", "kind": "cauldron", "agent": "architectural_designer", "keywords": ["cauldron", "pot"], "budget": {"tris": 3000}, "expected_size": [0.4, 1.4], "lod_mode": "decimate"},
-
-    "oak":          {"category": "nature/trees",   "generator": "nature.tree", "kind": "oak",    "agent": "environment_artist", "keywords": ["oak", "tree", "trees", "broadleaf"], "budget": {"tris": 22000}, "expected_size": [5, 22]},
-    "pine":         {"category": "nature/trees",   "generator": "nature.tree", "kind": "pine",   "agent": "environment_artist", "keywords": ["pine", "conifer", "fir", "spruce"], "budget": {"tris": 22000}, "expected_size": [5, 26]},
-    "birch":        {"category": "nature/trees",   "generator": "nature.tree", "kind": "birch",  "agent": "environment_artist", "keywords": ["birch"], "budget": {"tris": 22000}, "expected_size": [5, 22]},
-    "willow":       {"category": "nature/trees",   "generator": "nature.tree", "kind": "willow", "agent": "environment_artist", "keywords": ["willow"], "budget": {"tris": 26000}, "expected_size": [5, 20]},
-    "dead_tree":    {"category": "nature/trees",   "generator": "nature.tree", "kind": "dead",   "agent": "environment_artist", "keywords": ["dead tree", "snag", "bare tree"], "budget": {"tris": 15000}, "expected_size": [4, 18]},
-    "bush":         {"category": "nature/trees",   "generator": "nature.bush", "kind": "bush",   "agent": "environment_artist", "keywords": ["bush", "bushes", "shrub", "hedge"], "budget": {"tris": 8000}, "expected_size": [0.6, 4]},
-    "grass":        {"category": "nature/grass",   "generator": "nature.grass", "kind": "grass", "agent": "environment_artist", "keywords": ["grass", "tuft", "reeds"], "budget": {"tris": 3000}, "expected_size": [0.15, 1.6]},
-    "flower":       {"category": "nature/flowers", "generator": "nature.flower", "kind": "flower","agent": "environment_artist", "keywords": ["flower", "flowers", "wildflower", "bloom"], "budget": {"tris": 4000}, "expected_size": [0.1, 1.2]},
-    "rock":         {"category": "nature/rocks",   "generator": "nature.rock", "kind": "boulder","agent": "environment_artist", "keywords": ["rock", "rocks", "boulder", "stone"], "budget": {"tris": 6000}, "expected_size": [0.3, 6]},
-    "cliff":        {"category": "nature/rocks",   "generator": "nature.rock", "kind": "cliff",  "agent": "environment_artist", "keywords": ["cliff", "crag", "outcrop"], "budget": {"tris": 14000}, "expected_size": [4, 20]},
-    "mushroom":     {"category": "nature/flowers", "generator": "nature.mushroom", "kind": "mushroom", "agent": "environment_artist", "keywords": ["mushroom", "mushrooms", "toadstool", "fungi"], "budget": {"tris": 5000}, "expected_size": [0.08, 1.5]},
-    "log":          {"category": "nature/trees",   "generator": "nature.log", "kind": "log",     "agent": "environment_artist", "keywords": ["log", "logs", "fallen log", "stump"], "budget": {"tris": 6000}, "expected_size": [0.8, 8]},
-    "veg_cluster":  {"category": "nature/flowers", "generator": "nature.cluster", "kind": "cluster", "agent": "environment_artist", "keywords": ["cluster", "undergrowth", "patch"], "budget": {"tris": 20000}, "expected_size": [1, 8]},
-
-    "fence":        {"category": "environment/props", "generator": "environment.prop", "kind": "fence",        "agent": "environment_artist", "keywords": ["fence", "fences", "railing"], "budget": {"tris": 6000}, "expected_size": [2, 12], "lod_mode": "cull", "lod_cull": [0, 0.08, 0.2]},
-    "well":         {"category": "environment/props", "generator": "environment.prop", "kind": "well",         "agent": "environment_artist", "keywords": ["well"], "budget": {"tris": 8000}, "expected_size": [1.5, 5], "lod_mode": "cull", "lod_cull": [0, 0.1, 0.3]},
-    "market_stall": {"category": "environment/props", "generator": "environment.prop", "kind": "market_stall", "agent": "environment_artist", "keywords": ["stall", "market", "booth"], "budget": {"tris": 10000}, "expected_size": [2, 6], "lod_mode": "cull", "lod_cull": [0, 0.1, 0.3]},
-    "woodpile":     {"category": "environment/props", "generator": "environment.prop", "kind": "woodpile",     "agent": "environment_artist", "keywords": ["woodpile", "firewood", "logpile"], "budget": {"tris": 10000}, "expected_size": [0.8, 4], "lod_mode": "decimate"},
-    "haystack":     {"category": "environment/props", "generator": "environment.prop", "kind": "haystack",     "agent": "environment_artist", "keywords": ["haystack", "hay", "hay bale"], "budget": {"tris": 4000}, "expected_size": [1, 5], "lod_mode": "decimate"},
-    "signpost":     {"category": "environment/props", "generator": "environment.prop", "kind": "signpost",     "agent": "environment_artist", "keywords": ["signpost", "sign", "waymarker"], "budget": {"tris": 2000}, "expected_size": [1.5, 4], "lod_mode": "cull", "lod_cull": [0, 0.05, 0.15]},
-    "lamppost":     {"category": "environment/props", "generator": "environment.prop", "kind": "lamppost",     "agent": "environment_artist", "keywords": ["lamp", "lamppost", "lantern"], "budget": {"tris": 3000}, "expected_size": [2, 5], "lod_mode": "cull", "lod_cull": [0, 0.05, 0.15]},
-    "cart":         {"category": "environment/props", "generator": "environment.prop", "kind": "cart",         "agent": "environment_artist", "keywords": ["cart", "wagon", "wheelbarrow"], "budget": {"tris": 8000}, "expected_size": [1.5, 5], "lod_mode": "cull", "lod_cull": [0, 0.06, 0.2]},
-    "farm_plot":    {"category": "environment/props", "generator": "environment.prop", "kind": "farm_plot",    "agent": "environment_artist", "keywords": ["farm", "field", "crop", "crops", "garden"], "budget": {"tris": 25000}, "expected_size": [3, 14], "lod_mode": "decimate"},
-    "road":         {"category": "environment/terrain", "generator": "environment.prop", "kind": "road",       "agent": "environment_artist", "keywords": ["road", "path", "cobblestones"], "budget": {"tris": 20000}, "expected_size": [3, 10], "lod_mode": "decimate"},
-    "pond":         {"category": "environment/water",   "generator": "environment.prop", "kind": "pond",       "agent": "environment_artist", "keywords": ["pond", "lake", "pool"], "budget": {"tris": 12000}, "expected_size": [3, 16], "lod_mode": "decimate"},
-    "waterfall":    {"category": "environment/water",   "generator": "environment.prop", "kind": "waterfall",  "agent": "environment_artist", "keywords": ["waterfall", "falls", "cascade"], "budget": {"tris": 20000}, "expected_size": [4, 20], "lod_mode": "decimate"},
-    "stream":       {"category": "environment/water",   "generator": "environment.prop", "kind": "stream",     "agent": "environment_artist", "keywords": ["river", "stream", "brook", "creek"], "budget": {"tris": 20000}, "expected_size": [6, 24], "lod_mode": "decimate"},
-    "cave":         {"category": "environment/terrain", "generator": "environment.prop", "kind": "cave",       "agent": "environment_artist", "keywords": ["cave", "cavern", "grotto", "arch"], "budget": {"tris": 20000}, "expected_size": [4, 20], "lod_mode": "decimate"},
-    "terrain_patch":{"category": "environment/terrain", "generator": "environment.prop", "kind": "terrain_patch","agent": "environment_artist", "keywords": ["terrain", "hill", "hillock", "mound"], "budget": {"tris": 20000}, "expected_size": [8, 40], "lod_mode": "decimate"},
-
-    "deer":         {"category": "creatures/animals",  "generator": "creatures.creature", "kind": "deer",   "agent": "creature_designer", "keywords": ["deer", "stag", "elk"], "budget": {"tris": 12000}, "expected_size": [1.0, 3.5], "lods": [1.0]},
-    "wolf":         {"category": "creatures/animals",  "generator": "creatures.creature", "kind": "wolf",   "agent": "creature_designer", "keywords": ["wolf", "wolves", "dog", "fox"], "budget": {"tris": 12000}, "expected_size": [0.6, 2.5], "lods": [1.0]},
-    "boar":         {"category": "creatures/animals",  "generator": "creatures.creature", "kind": "boar",   "agent": "creature_designer", "keywords": ["boar", "pig", "hog"], "budget": {"tris": 12000}, "expected_size": [0.6, 2.5], "lods": [1.0]},
-    "bird":         {"category": "creatures/animals",  "generator": "creatures.creature", "kind": "bird",   "agent": "creature_designer", "keywords": ["bird", "birds", "crow", "raven", "owl"], "budget": {"tris": 6000}, "expected_size": [0.15, 2.5], "lods": [1.0]},
-    "dragon":       {"category": "creatures/dragons",  "generator": "creatures.creature", "kind": "dragon", "agent": "creature_designer", "keywords": ["dragon", "dragons", "drake"], "budget": {"tris": 30000}, "expected_size": [4, 20], "lods": [1.0]},
-    "wyvern":       {"category": "creatures/dragons",  "generator": "creatures.creature", "kind": "wyvern", "agent": "creature_designer", "keywords": ["wyvern", "wyverns"], "budget": {"tris": 25000}, "expected_size": [3, 16], "lods": [1.0]},
-    "troll":        {"category": "creatures/monsters", "generator": "creatures.creature", "kind": "troll",  "agent": "creature_designer", "keywords": ["troll", "ogre", "giant", "monster", "golem"], "budget": {"tris": 20000}, "expected_size": [2, 6], "lods": [1.0]},
-    "spider":       {"category": "creatures/monsters", "generator": "creatures.creature", "kind": "spider", "agent": "creature_designer", "keywords": ["spider", "crawler"], "budget": {"tris": 20000}, "expected_size": [0.8, 5], "lods": [1.0]},
-    "villager":     {"category": "characters",         "generator": "creatures.creature", "kind": "humanoid","agent": "character_designer", "keywords": ["villager", "person", "character", "human", "npc", "farmer"], "budget": {"tris": 15000}, "expected_size": [1.4, 2.1], "lods": [1.0]}
+    "house": {
+      "category": "architecture/houses",
+      "generator": "architecture.building",
+      "kind": "house",
+      "agent": "architectural_designer",
+      "keywords": [
+        "house",
+        "houses",
+        "home",
+        "cottage",
+        "dwelling"
+      ],
+      "budget": {
+        "tris": 25000
+      },
+      "expected_size": [
+        4,
+        20
+      ],
+      "lod_mode": "cull"
+    },
+    "cabin": {
+      "category": "architecture/houses",
+      "generator": "architecture.building",
+      "kind": "cabin",
+      "agent": "architectural_designer",
+      "keywords": [
+        "cabin",
+        "hut",
+        "lodge"
+      ],
+      "budget": {
+        "tris": 20000
+      },
+      "expected_size": [
+        3,
+        14
+      ],
+      "lod_mode": "cull"
+    },
+    "tavern": {
+      "category": "architecture/shops",
+      "generator": "architecture.building",
+      "kind": "tavern",
+      "agent": "architectural_designer",
+      "keywords": [
+        "tavern",
+        "inn",
+        "pub"
+      ],
+      "budget": {
+        "tris": 45000
+      },
+      "expected_size": [
+        8,
+        30
+      ],
+      "lod_mode": "cull"
+    },
+    "shop": {
+      "category": "architecture/shops",
+      "generator": "architecture.building",
+      "kind": "shop",
+      "agent": "architectural_designer",
+      "keywords": [
+        "shop",
+        "store",
+        "bakery",
+        "merchant"
+      ],
+      "budget": {
+        "tris": 30000
+      },
+      "expected_size": [
+        4,
+        20
+      ],
+      "lod_mode": "cull"
+    },
+    "blacksmith": {
+      "category": "architecture/shops",
+      "generator": "architecture.building",
+      "kind": "blacksmith",
+      "agent": "architectural_designer",
+      "keywords": [
+        "blacksmith",
+        "smithy",
+        "forge"
+      ],
+      "budget": {
+        "tris": 30000
+      },
+      "expected_size": [
+        4,
+        20
+      ],
+      "lod_mode": "cull"
+    },
+    "warehouse": {
+      "category": "architecture/houses",
+      "generator": "architecture.building",
+      "kind": "warehouse",
+      "agent": "architectural_designer",
+      "keywords": [
+        "warehouse",
+        "barn",
+        "storehouse",
+        "granary"
+      ],
+      "budget": {
+        "tris": 30000
+      },
+      "expected_size": [
+        8,
+        30
+      ],
+      "lod_mode": "cull"
+    },
+    "church": {
+      "category": "architecture/houses",
+      "generator": "architecture.building",
+      "kind": "church",
+      "agent": "architectural_designer",
+      "keywords": [
+        "church",
+        "chapel",
+        "temple",
+        "shrine"
+      ],
+      "budget": {
+        "tris": 40000
+      },
+      "expected_size": [
+        10,
+        40
+      ],
+      "lod_mode": "cull"
+    },
+    "tower": {
+      "category": "architecture/houses",
+      "generator": "architecture.building",
+      "kind": "tower",
+      "agent": "architectural_designer",
+      "keywords": [
+        "tower",
+        "watchtower",
+        "lighthouse"
+      ],
+      "budget": {
+        "tris": 30000
+      },
+      "expected_size": [
+        8,
+        40
+      ],
+      "lod_mode": "cull"
+    },
+    "castle": {
+      "category": "architecture/houses",
+      "generator": "architecture.building",
+      "kind": "castle",
+      "agent": "architectural_designer",
+      "keywords": [
+        "castle",
+        "fortress",
+        "keep",
+        "fort"
+      ],
+      "budget": {
+        "tris": 120000,
+        "glb_kb": 1500
+      },
+      "expected_size": [
+        18,
+        50
+      ],
+      "lod_mode": "cull"
+    },
+    "bridge": {
+      "category": "architecture/houses",
+      "generator": "architecture.building",
+      "kind": "bridge",
+      "agent": "architectural_designer",
+      "keywords": [
+        "bridge",
+        "bridges"
+      ],
+      "budget": {
+        "tris": 30000
+      },
+      "expected_size": [
+        8,
+        30
+      ],
+      "lod_mode": "cull"
+    },
+    "ruined_house": {
+      "category": "architecture/ruins",
+      "generator": "architecture.building",
+      "kind": "ruined_house",
+      "agent": "architectural_designer",
+      "keywords": [
+        "ruin",
+        "ruins",
+        "ruined",
+        "abandoned"
+      ],
+      "budget": {
+        "tris": 25000
+      },
+      "expected_size": [
+        4,
+        25
+      ],
+      "lod_mode": "cull"
+    },
+    "ruined_tower": {
+      "category": "architecture/ruins",
+      "generator": "architecture.building",
+      "kind": "ruined_tower",
+      "agent": "architectural_designer",
+      "keywords": [
+        "ruined tower",
+        "broken tower"
+      ],
+      "budget": {
+        "tris": 25000
+      },
+      "expected_size": [
+        5,
+        30
+      ],
+      "lod_mode": "cull"
+    },
+    "ruined_church": {
+      "category": "architecture/ruins",
+      "generator": "architecture.building",
+      "kind": "ruined_church",
+      "agent": "architectural_designer",
+      "keywords": [
+        "ruined church",
+        "ruined chapel",
+        "abbey ruin"
+      ],
+      "budget": {
+        "tris": 30000
+      },
+      "expected_size": [
+        8,
+        40
+      ],
+      "lod_mode": "cull"
+    },
+    "table": {
+      "category": "architecture/interiors",
+      "generator": "furniture.furniture",
+      "kind": "table",
+      "agent": "architectural_designer",
+      "keywords": [
+        "table",
+        "tables"
+      ],
+      "budget": {
+        "tris": 3000
+      },
+      "expected_size": [
+        0.6,
+        3
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.08,
+        0.2
+      ]
+    },
+    "chair": {
+      "category": "architecture/interiors",
+      "generator": "furniture.furniture",
+      "kind": "chair",
+      "agent": "architectural_designer",
+      "keywords": [
+        "chair",
+        "chairs",
+        "stool"
+      ],
+      "budget": {
+        "tris": 2500
+      },
+      "expected_size": [
+        0.4,
+        1.4
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.06,
+        0.15
+      ]
+    },
+    "bench": {
+      "category": "architecture/interiors",
+      "generator": "furniture.furniture",
+      "kind": "bench",
+      "agent": "architectural_designer",
+      "keywords": [
+        "bench",
+        "benches"
+      ],
+      "budget": {
+        "tris": 2500
+      },
+      "expected_size": [
+        0.8,
+        3
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.08,
+        0.2
+      ]
+    },
+    "bed": {
+      "category": "architecture/interiors",
+      "generator": "furniture.furniture",
+      "kind": "bed",
+      "agent": "architectural_designer",
+      "keywords": [
+        "bed",
+        "beds"
+      ],
+      "budget": {
+        "tris": 5000
+      },
+      "expected_size": [
+        1.6,
+        2.6
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.1,
+        0.25
+      ]
+    },
+    "shelf": {
+      "category": "architecture/interiors",
+      "generator": "furniture.furniture",
+      "kind": "shelf",
+      "agent": "architectural_designer",
+      "keywords": [
+        "shelf",
+        "shelves",
+        "bookcase",
+        "bookshelf"
+      ],
+      "budget": {
+        "tris": 8000
+      },
+      "expected_size": [
+        0.8,
+        2.6
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.45,
+        0.6
+      ]
+    },
+    "barrel": {
+      "category": "architecture/interiors",
+      "generator": "furniture.furniture",
+      "kind": "barrel",
+      "agent": "architectural_designer",
+      "keywords": [
+        "barrel",
+        "barrels",
+        "cask"
+      ],
+      "budget": {
+        "tris": 3000
+      },
+      "expected_size": [
+        0.5,
+        1.4
+      ],
+      "lod_mode": "decimate"
+    },
+    "crate": {
+      "category": "architecture/interiors",
+      "generator": "furniture.furniture",
+      "kind": "crate",
+      "agent": "architectural_designer",
+      "keywords": [
+        "crate",
+        "crates",
+        "box"
+      ],
+      "budget": {
+        "tris": 2000
+      },
+      "expected_size": [
+        0.4,
+        1.4
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.05,
+        0.15
+      ]
+    },
+    "chest": {
+      "category": "architecture/interiors",
+      "generator": "furniture.furniture",
+      "kind": "chest",
+      "agent": "architectural_designer",
+      "keywords": [
+        "chest",
+        "chests",
+        "trunk"
+      ],
+      "budget": {
+        "tris": 3000
+      },
+      "expected_size": [
+        0.5,
+        1.4
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.05,
+        0.15
+      ]
+    },
+    "cupboard": {
+      "category": "architecture/interiors",
+      "generator": "furniture.furniture",
+      "kind": "cupboard",
+      "agent": "architectural_designer",
+      "keywords": [
+        "cupboard",
+        "wardrobe",
+        "dresser"
+      ],
+      "budget": {
+        "tris": 3000
+      },
+      "expected_size": [
+        0.8,
+        2.4
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.06,
+        0.2
+      ]
+    },
+    "anvil": {
+      "category": "architecture/interiors",
+      "generator": "furniture.furniture",
+      "kind": "anvil",
+      "agent": "architectural_designer",
+      "keywords": [
+        "anvil"
+      ],
+      "budget": {
+        "tris": 2000
+      },
+      "expected_size": [
+        0.5,
+        1.2
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.05,
+        0.1
+      ]
+    },
+    "cauldron": {
+      "category": "architecture/interiors",
+      "generator": "furniture.furniture",
+      "kind": "cauldron",
+      "agent": "architectural_designer",
+      "keywords": [
+        "cauldron",
+        "pot"
+      ],
+      "budget": {
+        "tris": 3000
+      },
+      "expected_size": [
+        0.4,
+        1.4
+      ],
+      "lod_mode": "decimate"
+    },
+    "oak": {
+      "category": "nature/trees",
+      "generator": "nature.tree",
+      "kind": "oak",
+      "agent": "environment_artist",
+      "keywords": [
+        "oak",
+        "tree",
+        "trees",
+        "broadleaf"
+      ],
+      "budget": {
+        "tris": 22000
+      },
+      "expected_size": [
+        5,
+        22
+      ]
+    },
+    "pine": {
+      "category": "nature/trees",
+      "generator": "nature.tree",
+      "kind": "pine",
+      "agent": "environment_artist",
+      "keywords": [
+        "pine",
+        "conifer",
+        "fir",
+        "spruce"
+      ],
+      "budget": {
+        "tris": 22000
+      },
+      "expected_size": [
+        5,
+        26
+      ]
+    },
+    "birch": {
+      "category": "nature/trees",
+      "generator": "nature.tree",
+      "kind": "birch",
+      "agent": "environment_artist",
+      "keywords": [
+        "birch"
+      ],
+      "budget": {
+        "tris": 22000
+      },
+      "expected_size": [
+        5,
+        22
+      ]
+    },
+    "willow": {
+      "category": "nature/trees",
+      "generator": "nature.tree",
+      "kind": "willow",
+      "agent": "environment_artist",
+      "keywords": [
+        "willow"
+      ],
+      "budget": {
+        "tris": 26000
+      },
+      "expected_size": [
+        5,
+        20
+      ]
+    },
+    "dead_tree": {
+      "category": "nature/trees",
+      "generator": "nature.tree",
+      "kind": "dead",
+      "agent": "environment_artist",
+      "keywords": [
+        "dead tree",
+        "snag",
+        "bare tree"
+      ],
+      "budget": {
+        "tris": 15000
+      },
+      "expected_size": [
+        4,
+        18
+      ]
+    },
+    "bush": {
+      "category": "nature/trees",
+      "generator": "nature.bush",
+      "kind": "bush",
+      "agent": "environment_artist",
+      "keywords": [
+        "bush",
+        "bushes",
+        "shrub",
+        "hedge"
+      ],
+      "budget": {
+        "tris": 8000
+      },
+      "expected_size": [
+        0.6,
+        4
+      ]
+    },
+    "grass": {
+      "category": "nature/grass",
+      "generator": "nature.grass",
+      "kind": "grass",
+      "agent": "environment_artist",
+      "keywords": [
+        "grass",
+        "tuft",
+        "reeds"
+      ],
+      "budget": {
+        "tris": 3000
+      },
+      "expected_size": [
+        0.15,
+        1.6
+      ],
+      "lods": [
+        1.0
+      ],
+      "_lod_note": "single LOD: thin blades do not survive decimation; the game instances and distance-culls them"
+    },
+    "flower": {
+      "category": "nature/flowers",
+      "generator": "nature.flower",
+      "kind": "flower",
+      "agent": "environment_artist",
+      "keywords": [
+        "flower",
+        "flowers",
+        "wildflower",
+        "bloom"
+      ],
+      "budget": {
+        "tris": 4000
+      },
+      "expected_size": [
+        0.1,
+        1.2
+      ],
+      "lods": [
+        1.0
+      ],
+      "_lod_note": "single LOD: thin blades do not survive decimation; the game instances and distance-culls them"
+    },
+    "rock": {
+      "category": "nature/rocks",
+      "generator": "nature.rock",
+      "kind": "boulder",
+      "agent": "environment_artist",
+      "keywords": [
+        "rock",
+        "rocks",
+        "boulder",
+        "stone"
+      ],
+      "budget": {
+        "tris": 6000
+      },
+      "expected_size": [
+        0.3,
+        6
+      ]
+    },
+    "cliff": {
+      "category": "nature/rocks",
+      "generator": "nature.rock",
+      "kind": "cliff",
+      "agent": "environment_artist",
+      "keywords": [
+        "cliff",
+        "crag",
+        "outcrop"
+      ],
+      "budget": {
+        "tris": 14000
+      },
+      "expected_size": [
+        4,
+        20
+      ]
+    },
+    "mushroom": {
+      "category": "nature/flowers",
+      "generator": "nature.mushroom",
+      "kind": "mushroom",
+      "agent": "environment_artist",
+      "keywords": [
+        "mushroom",
+        "mushrooms",
+        "toadstool",
+        "fungi"
+      ],
+      "budget": {
+        "tris": 5000
+      },
+      "expected_size": [
+        0.08,
+        1.5
+      ]
+    },
+    "log": {
+      "category": "nature/trees",
+      "generator": "nature.log",
+      "kind": "log",
+      "agent": "environment_artist",
+      "keywords": [
+        "log",
+        "logs",
+        "fallen log",
+        "stump"
+      ],
+      "budget": {
+        "tris": 6000
+      },
+      "expected_size": [
+        0.8,
+        8
+      ]
+    },
+    "veg_cluster": {
+      "category": "nature/flowers",
+      "generator": "nature.cluster",
+      "kind": "cluster",
+      "agent": "environment_artist",
+      "keywords": [
+        "cluster",
+        "undergrowth",
+        "patch"
+      ],
+      "budget": {
+        "tris": 20000
+      },
+      "expected_size": [
+        1,
+        8
+      ]
+    },
+    "fence": {
+      "category": "environment/props",
+      "generator": "environment.prop",
+      "kind": "fence",
+      "agent": "environment_artist",
+      "keywords": [
+        "fence",
+        "fences",
+        "railing"
+      ],
+      "budget": {
+        "tris": 6000
+      },
+      "expected_size": [
+        2,
+        12
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.08,
+        0.2
+      ]
+    },
+    "well": {
+      "category": "environment/props",
+      "generator": "environment.prop",
+      "kind": "well",
+      "agent": "environment_artist",
+      "keywords": [
+        "well"
+      ],
+      "budget": {
+        "tris": 8000
+      },
+      "expected_size": [
+        1.5,
+        5
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.1,
+        0.3
+      ]
+    },
+    "market_stall": {
+      "category": "environment/props",
+      "generator": "environment.prop",
+      "kind": "market_stall",
+      "agent": "environment_artist",
+      "keywords": [
+        "stall",
+        "market",
+        "booth"
+      ],
+      "budget": {
+        "tris": 10000
+      },
+      "expected_size": [
+        2,
+        6
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.1,
+        0.3
+      ]
+    },
+    "woodpile": {
+      "category": "environment/props",
+      "generator": "environment.prop",
+      "kind": "woodpile",
+      "agent": "environment_artist",
+      "keywords": [
+        "woodpile",
+        "firewood",
+        "logpile"
+      ],
+      "budget": {
+        "tris": 10000
+      },
+      "expected_size": [
+        0.8,
+        4
+      ],
+      "lod_mode": "decimate"
+    },
+    "haystack": {
+      "category": "environment/props",
+      "generator": "environment.prop",
+      "kind": "haystack",
+      "agent": "environment_artist",
+      "keywords": [
+        "haystack",
+        "hay",
+        "hay bale"
+      ],
+      "budget": {
+        "tris": 4000
+      },
+      "expected_size": [
+        1,
+        5
+      ],
+      "lod_mode": "decimate"
+    },
+    "signpost": {
+      "category": "environment/props",
+      "generator": "environment.prop",
+      "kind": "signpost",
+      "agent": "environment_artist",
+      "keywords": [
+        "signpost",
+        "sign",
+        "waymarker"
+      ],
+      "budget": {
+        "tris": 2000
+      },
+      "expected_size": [
+        1.5,
+        4
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.05,
+        0.15
+      ]
+    },
+    "lamppost": {
+      "category": "environment/props",
+      "generator": "environment.prop",
+      "kind": "lamppost",
+      "agent": "environment_artist",
+      "keywords": [
+        "lamp",
+        "lamppost",
+        "lantern"
+      ],
+      "budget": {
+        "tris": 3000
+      },
+      "expected_size": [
+        2,
+        5
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.05,
+        0.15
+      ]
+    },
+    "cart": {
+      "category": "environment/props",
+      "generator": "environment.prop",
+      "kind": "cart",
+      "agent": "environment_artist",
+      "keywords": [
+        "cart",
+        "wagon",
+        "wheelbarrow"
+      ],
+      "budget": {
+        "tris": 8000
+      },
+      "expected_size": [
+        1.5,
+        5
+      ],
+      "lod_mode": "cull",
+      "lod_cull": [
+        0,
+        0.06,
+        0.2
+      ]
+    },
+    "farm_plot": {
+      "category": "environment/props",
+      "generator": "environment.prop",
+      "kind": "farm_plot",
+      "agent": "environment_artist",
+      "keywords": [
+        "farm",
+        "field",
+        "crop",
+        "crops",
+        "garden"
+      ],
+      "budget": {
+        "tris": 25000
+      },
+      "expected_size": [
+        3,
+        14
+      ],
+      "lod_mode": "decimate"
+    },
+    "road": {
+      "category": "environment/terrain",
+      "generator": "environment.prop",
+      "kind": "road",
+      "agent": "environment_artist",
+      "keywords": [
+        "road",
+        "path",
+        "cobblestones"
+      ],
+      "budget": {
+        "tris": 20000
+      },
+      "expected_size": [
+        3,
+        10
+      ],
+      "lod_mode": "decimate"
+    },
+    "pond": {
+      "category": "environment/water",
+      "generator": "environment.prop",
+      "kind": "pond",
+      "agent": "environment_artist",
+      "keywords": [
+        "pond",
+        "lake",
+        "pool"
+      ],
+      "budget": {
+        "tris": 12000
+      },
+      "expected_size": [
+        3,
+        16
+      ],
+      "lod_mode": "cull",
+      "qa": {
+        "allow_open": true,
+        "_note": "terrain tiles are open height-field surfaces by design (they sit in the world terrain)",
+        "skip": [
+          "texel_density_consistency"
+        ]
+      },
+      "lod_cull": [
+        0,
+        0.3,
+        0.8
+      ]
+    },
+    "waterfall": {
+      "category": "environment/water",
+      "generator": "environment.prop",
+      "kind": "waterfall",
+      "agent": "environment_artist",
+      "keywords": [
+        "waterfall",
+        "falls",
+        "cascade"
+      ],
+      "budget": {
+        "tris": 20000
+      },
+      "expected_size": [
+        4,
+        20
+      ],
+      "lod_mode": "decimate"
+    },
+    "stream": {
+      "category": "environment/water",
+      "generator": "environment.prop",
+      "kind": "stream",
+      "agent": "environment_artist",
+      "keywords": [
+        "river",
+        "stream",
+        "brook",
+        "creek"
+      ],
+      "budget": {
+        "tris": 20000
+      },
+      "expected_size": [
+        6,
+        24
+      ],
+      "lod_mode": "cull",
+      "qa": {
+        "allow_open": true,
+        "_note": "terrain tiles are open height-field surfaces by design (they sit in the world terrain)",
+        "skip": [
+          "texel_density_consistency"
+        ]
+      },
+      "lod_cull": [
+        0,
+        0.3,
+        0.8
+      ]
+    },
+    "cave": {
+      "category": "environment/terrain",
+      "generator": "environment.prop",
+      "kind": "cave",
+      "agent": "environment_artist",
+      "keywords": [
+        "cave",
+        "cavern",
+        "grotto",
+        "arch"
+      ],
+      "budget": {
+        "tris": 20000
+      },
+      "expected_size": [
+        4,
+        20
+      ],
+      "lod_mode": "decimate"
+    },
+    "terrain_patch": {
+      "category": "environment/terrain",
+      "generator": "environment.prop",
+      "kind": "terrain_patch",
+      "agent": "environment_artist",
+      "keywords": [
+        "terrain",
+        "hill",
+        "hillock",
+        "mound"
+      ],
+      "budget": {
+        "tris": 20000
+      },
+      "expected_size": [
+        8,
+        40
+      ],
+      "lod_mode": "cull",
+      "qa": {
+        "allow_open": true,
+        "_note": "terrain tiles are open height-field surfaces by design (they sit in the world terrain)",
+        "skip": [
+          "texel_density_consistency"
+        ]
+      },
+      "lod_cull": [
+        0,
+        0.3,
+        0.8
+      ]
+    },
+    "deer": {
+      "category": "creatures/animals",
+      "generator": "creatures.creature",
+      "kind": "deer",
+      "agent": "creature_designer",
+      "keywords": [
+        "deer",
+        "stag",
+        "elk"
+      ],
+      "budget": {
+        "tris": 12000
+      },
+      "expected_size": [
+        1.0,
+        3.5
+      ],
+      "lods": [
+        1.0
+      ]
+    },
+    "wolf": {
+      "category": "creatures/animals",
+      "generator": "creatures.creature",
+      "kind": "wolf",
+      "agent": "creature_designer",
+      "keywords": [
+        "wolf",
+        "wolves",
+        "dog",
+        "fox"
+      ],
+      "budget": {
+        "tris": 12000
+      },
+      "expected_size": [
+        0.6,
+        2.5
+      ],
+      "lods": [
+        1.0
+      ]
+    },
+    "boar": {
+      "category": "creatures/animals",
+      "generator": "creatures.creature",
+      "kind": "boar",
+      "agent": "creature_designer",
+      "keywords": [
+        "boar",
+        "pig",
+        "hog"
+      ],
+      "budget": {
+        "tris": 12000
+      },
+      "expected_size": [
+        0.6,
+        2.5
+      ],
+      "lods": [
+        1.0
+      ]
+    },
+    "bird": {
+      "category": "creatures/animals",
+      "generator": "creatures.creature",
+      "kind": "bird",
+      "agent": "creature_designer",
+      "keywords": [
+        "bird",
+        "birds",
+        "crow",
+        "raven",
+        "owl"
+      ],
+      "budget": {
+        "tris": 6000
+      },
+      "expected_size": [
+        0.15,
+        2.5
+      ],
+      "lods": [
+        1.0
+      ]
+    },
+    "dragon": {
+      "category": "creatures/dragons",
+      "generator": "creatures.creature",
+      "kind": "dragon",
+      "agent": "creature_designer",
+      "keywords": [
+        "dragon",
+        "dragons",
+        "drake"
+      ],
+      "budget": {
+        "tris": 30000
+      },
+      "expected_size": [
+        4,
+        20
+      ],
+      "lods": [
+        1.0
+      ]
+    },
+    "wyvern": {
+      "category": "creatures/dragons",
+      "generator": "creatures.creature",
+      "kind": "wyvern",
+      "agent": "creature_designer",
+      "keywords": [
+        "wyvern",
+        "wyverns"
+      ],
+      "budget": {
+        "tris": 25000
+      },
+      "expected_size": [
+        3,
+        16
+      ],
+      "lods": [
+        1.0
+      ]
+    },
+    "troll": {
+      "category": "creatures/monsters",
+      "generator": "creatures.creature",
+      "kind": "troll",
+      "agent": "creature_designer",
+      "keywords": [
+        "troll",
+        "ogre",
+        "giant",
+        "monster",
+        "golem"
+      ],
+      "budget": {
+        "tris": 20000
+      },
+      "expected_size": [
+        2,
+        6
+      ],
+      "lods": [
+        1.0
+      ]
+    },
+    "spider": {
+      "category": "creatures/monsters",
+      "generator": "creatures.creature",
+      "kind": "spider",
+      "agent": "creature_designer",
+      "keywords": [
+        "spider",
+        "crawler"
+      ],
+      "budget": {
+        "tris": 20000
+      },
+      "expected_size": [
+        0.8,
+        5
+      ],
+      "lods": [
+        1.0
+      ]
+    },
+    "villager": {
+      "category": "characters",
+      "generator": "creatures.creature",
+      "kind": "humanoid",
+      "agent": "character_designer",
+      "keywords": [
+        "villager",
+        "person",
+        "character",
+        "human",
+        "npc",
+        "farmer"
+      ],
+      "budget": {
+        "tris": 15000
+      },
+      "expected_size": [
+        1.4,
+        2.1
+      ],
+      "lods": [
+        1.0
+      ]
+    }
   },
   "groups": {
-    "village":   ["house", "house", "house", "cabin", "tavern", "shop", "blacksmith", "well", "market_stall", "fence", "fence", "lamppost", "signpost", "cart", "woodpile", "farm_plot"],
-    "forest":    ["oak", "oak", "pine", "pine", "birch", "willow", "dead_tree", "bush", "bush", "log", "mushroom", "rock", "rock", "flower", "grass", "veg_cluster"],
-    "furniture": ["table", "chair", "chair", "bench", "bed", "shelf", "barrel", "crate", "chest", "cupboard"],
-    "interior":  ["table", "chair", "chair", "bed", "shelf", "barrel", "crate", "chest", "cupboard"],
-    "ruins":     ["ruined_house", "ruined_tower", "ruined_church", "rock", "log", "bush"],
-    "creatures": ["deer", "wolf", "boar", "bird", "dragon", "wyvern", "troll", "spider"],
-    "water":     ["pond", "waterfall", "stream"]
+    "village": [
+      "house",
+      "house",
+      "house",
+      "cabin",
+      "tavern",
+      "shop",
+      "blacksmith",
+      "well",
+      "market_stall",
+      "fence",
+      "fence",
+      "lamppost",
+      "signpost",
+      "cart",
+      "woodpile",
+      "farm_plot"
+    ],
+    "forest": [
+      "oak",
+      "oak",
+      "pine",
+      "pine",
+      "birch",
+      "willow",
+      "dead_tree",
+      "bush",
+      "bush",
+      "log",
+      "mushroom",
+      "rock",
+      "rock",
+      "flower",
+      "grass",
+      "veg_cluster"
+    ],
+    "furniture": [
+      "table",
+      "chair",
+      "chair",
+      "bench",
+      "bed",
+      "shelf",
+      "barrel",
+      "crate",
+      "chest",
+      "cupboard"
+    ],
+    "interior": [
+      "table",
+      "chair",
+      "chair",
+      "bed",
+      "shelf",
+      "barrel",
+      "crate",
+      "chest",
+      "cupboard"
+    ],
+    "ruins": [
+      "ruined_house",
+      "ruined_tower",
+      "ruined_church",
+      "rock",
+      "log",
+      "bush"
+    ],
+    "creatures": [
+      "deer",
+      "wolf",
+      "boar",
+      "bird",
+      "dragon",
+      "wyvern",
+      "troll",
+      "spider"
+    ],
+    "water": [
+      "pond",
+      "waterfall",
+      "stream"
+    ]
   }
 }

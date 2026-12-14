@@ -114,6 +114,15 @@ Game side: `src/assets/factoryAssets.jsx` loads `public/assets/factory/manifest.
 shared library materials by name, builds `THREE.LOD`s, and exposes `useFactoryAsset(id)` and
 `<FactoryAsset id clip>`.
 
+## Starter library (2026-12-14)
+
+59 assets generated (village, forest, furniture, ruins, water, creatures). 50 approved by Claude after
+looking at the four Cycles views and the three.js render of each; published to `public/assets/factory`
+(8.4 MB, 32 materials) and re-checked there in three.js with the shipped webp materials: 0 errors.
+Not approved, waiting for a person: signpost (weak sign), one bush (sparse), waterfall (small sheet),
+and the boar, bird, wolf, wyvern, dragon and troll (prototype bodies; dragon and troll stretch at the
+shoulders when attacking). Review sheets: `python factory.py review`.
+
 ## Hardware rules
 
 - One heavy model at a time (`resources.ModelSlot`): ComfyUI is told to unload before TripoSR runs.

@@ -303,8 +303,11 @@ def gable_roof(mb, x0, x1, y0, y1, z, pitch_deg, overhang, thick, mats, ridge_ax
     def uvq(len_u, len_v):
         return [(0, 0), (len_u / tile, 0), (len_u / tile, len_v / tile), (0, len_v / tile)]
     Lx = X1 - X0
-    mb.add_face([mb.add_vert(b0), mb.add_vert(a0), mb.add_vert(a1), mb.add_vert(b1)], R, uv=uvq(Lx, slope))
-    mb.add_face([mb.add_vert(a2), mb.add_vert(b2), mb.add_vert(b1), mb.add_vert(a1)], R, uv=uvq(Lx, slope))
+    shell = mb.mark()
+    # wound counter-clockwise seen from above, so the slopes face up and out (they faced down before)
+    q = uvq(Lx, slope)
+    mb.add_face([mb.add_vert(a0), mb.add_vert(b0), mb.add_vert(b1), mb.add_vert(a1)], R, uv=[q[1], q[0], q[3], q[2]])
+    mb.add_face([mb.add_vert(b2), mb.add_vert(a2), mb.add_vert(a1), mb.add_vert(b1)], R, uv=[q[1], q[0], q[3], q[2]])
     # soffits
     mb.quad(c0, d0, d1, c1, S)
     mb.quad(d2, c2, c1, d1, S)
@@ -316,6 +319,7 @@ def gable_roof(mb, x0, x1, y0, y1, z, pitch_deg, overhang, thick, mats, ridge_ax
     mb.add_face([mb.add_vert(p) for p in (a1, c1, c2, a2)], S)
     mb.add_face([mb.add_vert(p) for p in (b1, d1, d0, b0)], S)
     mb.add_face([mb.add_vert(p) for p in (b2, d2, d1, b1)], S)
+    mb.weld_since(shell)  # slopes, soffits, fascias and verges form one closed shell
     # ridge cap
     mb.beam(V(X0 - 0.02, cy, z + rise + thick * 1.1), V(X1 + 0.02, cy, z + rise + thick * 1.1), 0.22, 0.14,
             mats["ridge"])

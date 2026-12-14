@@ -130,6 +130,14 @@ def publish(m: dict, ids=None, log=print) -> Path:
         out["materials"][name] = {"path": f"materials/{name}", "tile_size_m": meta["tile_size_m"],
                                   "alpha": meta.get("alpha", False), "licence": meta.get("licence"),
                                   "source": meta.get("source")}
+    if not ids:
+        # the game folder holds only the current version of each asset (history stays in library/approved)
+        keep = {GAME_PUBLIC / a["url"] for a in out["assets"].values()}
+        stale = [p for p in GAME_PUBLIC.rglob("*.glb") if p not in keep]
+        for p in stale:
+            p.unlink()
+        if stale:
+            log(f"removed {len(stale)} superseded GLBs from {rel(GAME_PUBLIC)}")
     (GAME_PUBLIC / "manifest.json").write_text(json.dumps(out, indent=2))
     log(f"published {len(out['assets'])} assets and {len(out['materials'])} materials to {rel(GAME_PUBLIC)}")
     return GAME_PUBLIC / "manifest.json"

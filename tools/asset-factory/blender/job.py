@@ -35,6 +35,34 @@ def reset():
     M.reset_cache()
 
 
+REGION_PREFIX = "afreg::"
+
+
+def _regions_to_groups(ob, rig):
+    """Store the generator's per-vertex weight regions as vertex groups (indices change during repair)."""
+    by_key = {}
+    for vi, allowed in rig["vert_region"].items():
+        key = "*" if allowed is None else "|".join("~" if r is None else r for r in allowed)
+        by_key.setdefault(key, []).append(int(vi))
+    for key, vs in by_key.items():
+        ob.vertex_groups.new(name=REGION_PREFIX + key).add(vs, 1.0, "REPLACE")
+    rig["vert_region"] = {}
+
+
+def _groups_to_regions(ob, rig):
+    groups = {g.index: g.name[len(REGION_PREFIX):] for g in ob.vertex_groups if g.name.startswith(REGION_PREFIX)}
+    out = {}
+    for v in ob.data.vertices:
+        best = max((g for g in v.groups if g.group in groups), key=lambda g: g.weight, default=None)
+        if best is None or best.weight < 0.25:
+            continue
+        key = groups[best.group]
+        out[v.index] = None if key == "*" else [None if r == "~" else r for r in key.split("|")]
+    for gi in sorted(groups, reverse=True):
+        ob.vertex_groups.remove(ob.vertex_groups[gi])
+    rig["vert_region"] = out
+
+
 def run_job(job: dict) -> dict:
     t0 = time.time()
     reset()
@@ -59,6 +87,8 @@ def run_job(job: dict) -> dict:
                    if M.preset_meta(lib, m["af_preset"]).get("alpha") or m["af_preset"] in ("glass", "water")}
     ob = mb.build(mats, name=job["asset_id"], uv_tile=tiles, uv_seed=job["seed"])
     collision = list(mb.collision)
+    if rig and rig.get("vert_region"):
+        _regions_to_groups(ob, rig)  # survive weld/decimate, which renumber vertices
     actions = qa.repair(ob, log, merge_dist=float(job.get("weld", 0.0)), open_ok_materials=alpha_names)
     if job.get("pivot", "bottom_centre") == "bottom_centre":
         off = qa.set_pivot_bottom_centre(ob)
@@ -93,6 +123,7 @@ def run_job(job: dict) -> dict:
     clips = []
     if rig:
         from afb import rig as R
+        _groups_to_regions(ob, rig)
         armature, clips = R.build_rig(ob, rig, log)
 
     # LOD chain
@@ -123,13 +154,15 @@ def run_job(job: dict) -> dict:
         render.setup_scene(rcfg.get("res", 384), rcfg.get("samples", 16), rcfg.get("device", "CPU"))
         render.ground_disc(radius * 3)
         vis = [ob] + ([armature] if armature else [])
+        render.cull_backfaces_like_the_game(lods)
         render.isolate(vis)
         files["views"] = render.render_views(vis, out, "view", res=rcfg.get("res", 384), samples=rcfg.get("samples", 16))
         if len(lods) > 1:
             render.isolate([lods[-1]])
             files["lod_last"] = render.render_views([lods[-1]], out, f"lod{len(lods) - 1}",
-                                                    views={"front34": render.VIEWS["front34"]},
+                                                    views={"front34": render.VIEWS["front34"]}, frame_objs=[ob],
                                                     res=rcfg.get("res", 384), samples=rcfg.get("samples", 16))["front34"]
+        render.restore_backfaces()
         render.isolate(lods + ([armature] if armature else []))
         for o in ("af_ground",):
             if o in bpy.data.objects:

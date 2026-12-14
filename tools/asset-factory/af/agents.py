@@ -157,6 +157,11 @@ def evaluate(rep: dict, recipe: dict, pack: dict, three: dict | None) -> dict:
         errs = three.get("errors") or []
         checks.append({"name": "threejs_loads", "status": "pass" if three.get("loaded") and not errs else "fail",
                        "value": three.get("loaded"), "detail": "; ".join(errs)[:300]})
+        if three.get("skin_stretch") is not None:
+            st = three["skin_stretch"]
+            checks.append({"name": "skinning_stretch", "status": "pass" if st <= 2.5 else "warn" if st <= 6 else "fail",
+                           "value": st, "limit": 2.5,
+                           "detail": "worst edge stretch over all clips vs bind pose " + str(three.get("skin_stretch_at", ""))})
         val = three.get("validator", {})
         checks.append({"name": "gltf_validator", "status": "pass" if val.get("errors", 1) == 0 else "fail",
                        "value": val.get("errors"), "detail": f"{val.get('warnings', 0)} warnings"})
@@ -189,4 +194,5 @@ FIXES = {
     "generator_error": {"reseed": True},
     "too_similar": {"reseed": True},
     "threejs_loads": {"reseed": True},
+    "skinning_stretch": {"reseed": True},
 }

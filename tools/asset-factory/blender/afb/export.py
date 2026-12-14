@@ -67,7 +67,7 @@ def make_lod(ob, ratio, name, alpha_slots=(), seed=0, mode="decimate", cull_size
             loose = [v for v in bm.verts if not v.link_faces]
             bmesh.ops.delete(bm, geom=loose, context='VERTS')
             # grow the surviving cards so the foliage keeps its coverage (standard billboard-thinning trick)
-            grow = min(1.7, keep_p ** -0.5)
+            grow = min(1.45, keep_p ** -0.5)
             seen = set()
             for f in bm.faces:
                 if f.material_index not in alpha_slots or f in seen:

@@ -36,8 +36,10 @@ const clock = new THREE.Clock()
 let current = null
 
 // bind-pose bounds: Box3.setFromObject on a SkinnedMesh before its first skeleton update gives NaN
+// For a THREE.LOD only level 0 counts (all levels are visible until the first LOD update).
 function boundsOf(obj) {
   obj.updateMatrixWorld(true)
+  if (obj.isLOD && obj.levels.length) obj = obj.levels[0].object
   const box = new THREE.Box3()
   obj.traverse((o) => {
     if (!o.isMesh || !o.visible) return
@@ -91,6 +93,56 @@ function texturesReady(obj) {
   })
 }
 
+function skinStretch(a) {
+  const meshes = []
+  a.object.traverse((o) => { if (o.isSkinnedMesh) meshes.push(o) })
+  if (!meshes.length) return 1
+  const rest = meshes.map((m) => edgeLengths(m, false))
+  let worst = 1
+  let worstAt = ''
+  for (const clip of a.clips) {
+    a.mixer.stopAllAction()
+    const act = a.mixer.clipAction(clip)
+    act.play()
+    for (const f of [0.25, 0.5, 0.75]) {
+      act.time = clip.duration * f
+      a.mixer.update(0)
+      a.object.updateMatrixWorld(true)
+      meshes.forEach((m, k) => {
+        m.skeleton.update()
+        const posed = edgeLengths(m, true)
+        const r = rest[k]
+        const sizeRef = r.median
+        for (let i = 0; i < posed.lengths.length; i++) {
+          // ratio against the larger of the rest edge and a typical edge, so tiny edges cannot dominate
+          const ratio = posed.lengths[i] / Math.max(r.lengths[i], sizeRef)
+          if (ratio > worst) { worst = ratio; worstAt = `${clip.name}@${f} edge ${i} rest ${r.lengths[i].toFixed(3)} at ${r.mid[Math.floor(i / 3)]}` }
+        }
+      })
+    }
+  }
+  a.stretchAt = worstAt
+  return +worst.toFixed(2)
+}
+
+function edgeLengths(mesh, skinned) {
+  const pos = mesh.geometry.attributes.position
+  const idx = mesh.geometry.index
+  const n = idx ? idx.count : pos.count
+  const get = (i, v) => (skinned ? mesh.getVertexPosition(i, v) : v.fromBufferAttribute(pos, i))
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3()
+  const lengths = new Float32Array(n)
+  const mid = []
+  for (let t = 0; t < n; t += 3) {
+    const i0 = idx ? idx.getX(t) : t, i1 = idx ? idx.getX(t + 1) : t + 1, i2 = idx ? idx.getX(t + 2) : t + 2
+    get(i0, a); get(i1, b); get(i2, c)
+    lengths[t] = a.distanceTo(b); lengths[t + 1] = b.distanceTo(c); lengths[t + 2] = c.distanceTo(a)
+    if (!skinned) mid.push(a.toArray().map((x) => +x.toFixed(2)).join(','))
+  }
+  const sorted = Float32Array.from(lengths).sort()
+  return { lengths, mid, median: sorted[Math.floor(sorted.length / 2)] || 1e-3 }
+}
+
 async function show(src, extras = {}) {
   if (current) { scene.remove(current.object); current = null }
   const errors = []
@@ -104,7 +156,15 @@ async function show(src, extras = {}) {
     const { size } = frame(a.object)
     const missingTex = await texturesReady(a.object)
     if (missingTex) errors.push(`${missingTex} textures failed to load`)
-    if (a.clips.length) { a.mixer.clipAction(a.clips[0]).play(); a.mixer.update(0.3) }
+    if (a.clips.length) {
+      // skinning check: play every clip and measure how far triangle edges stretch versus the bind pose.
+      // Badly weighted vertices (left behind by their limb) show up as long spikes only when animated.
+      result.skin_stretch = skinStretch(a)
+      result.skin_stretch_at = a.stretchAt
+      if (result.skin_stretch > 6) errors.push(`skinning stretches edges ${result.skin_stretch.toFixed(1)}x when animated`)
+      a.mixer.stopAllAction()
+      a.mixer.clipAction(a.clips[0]).play(); a.mixer.update(0.3)
+    }
     renderer.render(scene, camera)
     const gl = renderer.getContext()
     const err = gl.getError()

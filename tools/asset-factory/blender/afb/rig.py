@@ -19,6 +19,10 @@ def _seg_dist(p, a, b):
     return (p - (a + ab * t)).length
 
 
+import os
+FALLOFF = float(os.environ.get('AF_RIG_FALLOFF', 3))  # inverse-distance power for skin weights
+
+
 def build_rig(ob, rig: dict, log):
     """rig = {"bones": [{"name", "head", "tail", "parent", "region"}], "clips": [...], "vert_region": {vi: region}}"""
     arm_data = bpy.data.armatures.new(ob.name.replace("_lod0", "") + "_rig")
@@ -52,8 +56,8 @@ def build_rig(ob, rig: dict, log):
         cands = [b for b in bones if reg is None or b[3] is None or b[3] == reg or (isinstance(reg, (list, tuple)) and b[3] in reg)]
         if not cands:
             cands = bones
-        ds = sorted(((max(_seg_dist(v.co, h, t), 1e-4), n) for n, h, t, r in cands))[:3]
-        ws = [1 / d ** 4 for d, _ in ds]
+        ds = sorted(((max(_seg_dist(v.co, h, t), 1e-4), n) for n, h, t, r in cands))[:4]
+        ws = [1 / d ** FALLOFF for d, _ in ds]
         s = sum(ws)
         for (d, n), w in zip(ds, ws):
             if w / s > 0.02:

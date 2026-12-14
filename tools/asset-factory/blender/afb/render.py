@@ -108,11 +108,12 @@ def frame_camera(co, objs, az, el, margin=1.15):
     return centre, radius
 
 
-def render_views(objs, out_dir: Path, prefix="view", views=None, res=384, samples=16):
+def render_views(objs, out_dir: Path, prefix="view", views=None, res=384, samples=16, frame_objs=None):
+    """frame_objs: frame the camera on these instead (LOD previews use LOD0's framing so they compare 1:1)."""
     co = bpy.context.scene.camera
     files = {}
     for name, (az, el) in (views or VIEWS).items():
-        frame_camera(co, objs, az, el)
+        frame_camera(co, frame_objs or objs, az, el)
         path = out_dir / f"{prefix}_{name}.png"
         bpy.context.scene.render.filepath = str(path)
         bpy.ops.render.render(write_still=True)
@@ -125,3 +126,44 @@ def isolate(visible):
     for ob in bpy.context.scene.objects:
         hide = ob.name not in keep
         ob.hide_render = hide
+
+
+def cull_backfaces_like_the_game(objs):
+    """Cycles renders back faces; the game does not. For single-sided materials, make back faces transparent
+    in the previews so a face wound the wrong way shows up as a hole here too, instead of only in-game."""
+    done = set()
+    for ob in objs:
+        if ob.type != "MESH":
+            continue
+        for m in ob.data.materials:
+            if not m or m.name in done or not m.use_backface_culling or not m.use_nodes:
+                continue
+            done.add(m.name)
+            nt = m.node_tree
+            out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
+            if not out or not out.inputs["Surface"].links:
+                continue
+            src = out.inputs["Surface"].links[0].from_socket
+            geo = nt.nodes.new("ShaderNodeNewGeometry")
+            tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+            mix = nt.nodes.new("ShaderNodeMixShader")
+            nt.links.new(geo.outputs["Backfacing"], mix.inputs[0])
+            nt.links.new(src, mix.inputs[1])
+            nt.links.new(tr.outputs[0], mix.inputs[2])
+            nt.links.new(mix.outputs[0], out.inputs["Surface"])
+            mix.name = "af_preview_cull"
+            geo.name, tr.name = "af_preview_geo", "af_preview_tr"
+
+
+def restore_backfaces():
+    """Undo cull_backfaces_like_the_game before export, so the glTF materials stay plain Principled."""
+    for m in bpy.data.materials:
+        if not m.use_nodes or "af_preview_cull" not in m.node_tree.nodes:
+            continue
+        nt = m.node_tree
+        mix = nt.nodes["af_preview_cull"]
+        src = mix.inputs[1].links[0].from_socket
+        out = mix.outputs[0].links[0].to_socket
+        for n in ("af_preview_cull", "af_preview_geo", "af_preview_tr"):
+            nt.nodes.remove(nt.nodes[n])
+        nt.links.new(src, out)
