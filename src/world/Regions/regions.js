@@ -52,14 +52,13 @@ export const PATH_WIDTH = 1.8
 
 // Small forest streams (shallow, wadeable) and cascades where water drops.
 export const STREAMS = [
-  { id: 'woodstream', points: [[-91, -94], [-86, -80], [-81, -64], [-75, -48], [-70, -36]], width: 1.6 },
-  { id: 'lakefalls', points: [[96, -158], [94, -150], [92, -143]], width: 2 },
+  { id: 'woodstream', points: [[-89.8, -87.4], [-86, -80], [-81, -64], [-75, -48], [-70, -36]], width: 1.6 },
 ]
 export const FOREST_POND = { x: -69, z: -31, radius: 9, depth: -1.4 }
 // Raised rock shelves that create waterfalls; each has a small pool on top.
 export const CLIFFS = [
-  { id: 'starfallFalls', name: 'Starfall Falls', subtitle: 'The lake is fed by the sky', x: 97, z: -166, radius: 16, height: 15, pool: { x: 96, z: -161, radius: 4.2, level: 13.2 }, fall: { from: [95.5, -157.5], to: [93, -146] } },
-  { id: 'ruinsFalls', name: 'Whisperfall', subtitle: 'Water leaving the old stones', x: -98, z: -106, radius: 7, height: 1.5, pool: { x: -97, z: -104, radius: 4, level: 8.2 }, fall: { from: [-95, -100], to: [-90.5, -91] } },
+  { id: 'starfallFalls', name: 'Starfall Falls', subtitle: 'The lake is fed by the sky', x: 97, z: -166, radius: 16, height: 15, pool: { x: 96, z: -161, radius: 4.2, level: 13.2 }, fall: { from: [94.15, -149.3], to: [93.1, -143] } },
+  { id: 'ruinsFalls', name: 'Whisperfall', subtitle: 'Water leaving the old stones', x: -98, z: -106, radius: 7, height: 1.5, pool: { x: -97, z: -104, radius: 4, level: 8.2 }, fall: { from: [-91.65, -92.1], to: [-90, -88] } },
 ]
 
 export const HEART_TREE = { x: -44, z: 12 }

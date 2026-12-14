@@ -14,6 +14,7 @@ const nWarp = createNoise2D(seed + 3)
 const nMount = createNoise2D(seed + 4)
 
 const VILLAGE = { square: SQUARE }
+const WATER_LEVEL_C = CONFIG.world.waterLevel
 const regionById = Object.fromEntries(REGIONS.map((r) => [r.id, r]))
 
 function segDist(px, pz, ax, az, bx, bz) {
@@ -53,14 +54,8 @@ export const PATH_CURVES = PATHS.map((p) => smoothPolyline(p, 6))
 export const STREAM_CURVES = STREAMS.map((s) => ({ ...s, curve: smoothPolyline(s.points, 6) }))
 
 export function streamDistance(x, z) {
-  let best = Infinity, width = 1
-  for (const s of STREAM_CURVES) {
-    const d = distToPolyline(x, z, s.curve)
-    if (d < best) { best = d; width = s.width }
-  }
-  return { d: best + nWarp(x * 0.15, z * 0.15) * 0.4, width }
+  return streamInfo(x, z)
 }
-
 export function riverDistance(x, z) {
   const w = nWarp(x * 0.05, z * 0.05) * 2.2
   return distToPolyline(x, z, RIVER_CURVE) + w
@@ -102,7 +97,7 @@ export function edgeDistance(x, z) {
   return Math.pow(Math.pow(ax, 6) + Math.pow(az, 6), 1 / 6)
 }
 
-function baseHeight(x, z) {
+function landHeight(x, z) {
   const n = fbm(nBase, x * 0.0065, z * 0.0065, 4)
   const d = fbm(nDetail, x * 0.04, z * 0.04, 3)
   let h = 3.4 + n * 3.0 + d * 0.55
@@ -171,13 +166,58 @@ function baseHeight(x, z) {
       const pd = Math.hypot(x - c.pool.x, z - c.pool.z)
       if (pd < c.pool.radius + 2) h = lerp(h, c.pool.level - 1, smoothstep(c.pool.radius + 1.5, c.pool.radius - 1, pd))
     }
+    // a notch in the rim where the pool spills over into the fall
+    const nd = segDist(x, z, c.pool.x, c.pool.z, c.fall.from[0], c.fall.from[1])
+    if (nd < 2.4) h = Math.min(h, lerp(h, c.pool.level - 0.85, smoothstep(2.4, 0.9, nd)))
   }
 
-  // Forest streams (shallow channels) and the woodland pond.
-  const st = streamDistance(x, z)
-  if (st.d < st.width + 4) h = Math.min(h, lerp(h, -0.65 + d * 0.1, smoothstep(st.width + 3.5, st.width * 0.4, st.d)))
+  return h
+}
+
+// Streams follow the land downhill: each curve gets a bed profile sampled from
+// the land and forced to never climb, so water always runs from source to mouth.
+for (const sc of STREAM_CURVES) {
+  const prof = []
+  let prev = Infinity
+  for (const [x, z] of sc.curve) {
+    let lowest = Infinity
+    for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; lowest = Math.min(lowest, landHeight(x + Math.cos(a) * 1.5, z + Math.sin(a) * 1.5)) }
+    prev = Math.min(prev, (lowest + landHeight(x, z)) / 2 - 0.15)
+    prof.push(prev)
+  }
+  sc.surface = prof.map((v) => Math.max(v, WATER_LEVEL_C - 0.05)) // water surface height per curve point
+}
+
+// The woodland pond sits where the stream ends, at the stream's own level.
+export const FOREST_POND_LEVEL = STREAM_CURVES[0].surface[STREAM_CURVES[0].surface.length - 1]
+
+/** Nearest point on a stream: distance, stream width and the water surface height there. */
+export function streamInfo(x, z) {
+  let best = Infinity, width = 1, surface = 0
+  for (const sc of STREAM_CURVES) {
+    const c = sc.curve
+    for (let i = 0; i < c.length - 1; i++) {
+      const ax = c[i][0], az = c[i][1], bx = c[i + 1][0], bz = c[i + 1][1]
+      const dx = bx - ax, dz = bz - az
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)))
+      const ex = ax + dx * t - x, ez = az + dz * t - z
+      const d = Math.sqrt(ex * ex + ez * ez)
+      if (d < best) { best = d; width = sc.width; surface = sc.surface[i] + (sc.surface[i + 1] - sc.surface[i]) * t }
+    }
+  }
+  return { d: best + nWarp(x * 0.15, z * 0.15) * 0.4, width, surface }
+}
+
+function baseHeight(x, z) {
+  let h = landHeight(x, z)
+  // Forest streams: a shallow channel just below the local water surface.
+  const st = streamInfo(x, z)
+  if (st.d < st.width + 4) {
+    const bed = st.surface - 0.45 - smoothstep(st.width, 0, st.d) * 0.25
+    h = Math.min(h, lerp(h, bed, smoothstep(st.width + 3.5, st.width * 0.5, st.d)))
+  }
   const fp = Math.hypot(x - FOREST_POND.x, z - FOREST_POND.z)
-  if (fp < FOREST_POND.radius + 8) h = Math.min(h, lerp(h, FOREST_POND.depth, smoothstep(FOREST_POND.radius + 6, FOREST_POND.radius - 3, fp)))
+  if (fp < FOREST_POND.radius + 8) h = Math.min(h, lerp(h, FOREST_POND_LEVEL + FOREST_POND.depth, smoothstep(FOREST_POND.radius + 6, FOREST_POND.radius - 3, fp)))
   return h
 }
 
