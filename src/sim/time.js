@@ -1,10 +1,18 @@
 // Calendar and the chronicle: the world's written history.
-export const SEASON = 10
-export const YEAR = SEASON * 4
+// Seasons follow the sky: SEASON must equal SEASON_DAYS in src/systems/WeatherSystem.js
+// (the single source of truth; not imported so the simulation stays headless).
+// A year is a fixed 48 days so ageing does not speed up with short seasons.
+export const SEASON = 3
+export const YEAR = 48
 export const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter']
 export const dayOf = (hour) => Math.floor(hour / 24)
+// Days between the simulation's day 0 and the game clock's day 0 (set by live.js from the save).
+let offset = 0
+export const setDayOffset = (d) => { offset = d | 0 }
+export const seasonIndexOf = (day, off = offset) => ((Math.floor((day + off) / SEASON) % 4) + 4) % 4
 export function calendarOf(day) {
-  return { day: (day % SEASON) + 1, season: SEASONS[Math.floor(day / SEASON) % 4], seasonIndex: Math.floor(day / SEASON) % 4, year: Math.floor(day / YEAR) + 1 }
+  const si = seasonIndexOf(day)
+  return { day: (((day + offset) % SEASON) + SEASON) % SEASON + 1, season: SEASONS[si], seasonIndex: si, year: Math.floor(day / YEAR) + 1 }
 }
 export const when = (day) => { const c = calendarOf(day); return c.season + ' ' + c.day + ', year ' + c.year }
 

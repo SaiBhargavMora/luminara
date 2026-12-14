@@ -12,6 +12,7 @@ import { runtime } from '../core/runtime.js'
 import { hourOf } from '../core/gameTime.js'
 import { openDoor } from '../world/Structures/doorState.js'
 import { mulberry32 } from '../core/random.js'
+import { villagerLine } from '../sim/live.js'
 
 const byId = Object.fromEntries(BUILDINGS.map((b) => [b.id, b]))
 const WALK = 1.35, HURRY = 2.3
@@ -130,6 +131,10 @@ const now = () => runtime.elapsed
 /** Start talking to the player: stop, face them, gesture. Returns the line spoken. */
 export function talkTo(v) {
   v.talkUntil = now() + 6
+  // First what is on their mind in the living-world simulation, else the authored lines.
+  v.talks = (v.talks ?? 0) + 1
+  const lived = villagerLine(v.def.id, v.talks)
+  if (lived) return lived
   const h = hourOf(runtime.clockTime)
   const L = v.def.lines
   const rain = (runtime.weather?.rain ?? 0) > 0.35

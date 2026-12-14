@@ -28,11 +28,11 @@ export function dialogueFor(w, villagerId, salt = 0) {
   if (news) lines.push('Have you heard? ' + news.title + '.')
   const mem = p.mem.find((m) => m.i >= 3 && w.day - m.day <= 3)
   if (mem && (mem.k === 'love' || mem.k === 'family')) lines.push('Best week of my life. ' + mem.text)
-  if (lines.length && roll >= 35) return lines[roll % lines.length]
+  if (lines.length && roll >= 35) return lines[(roll + salt) % lines.length]
   // Nothing pressing: everyday talk from their wants, work, weather and people.
   const daily = everyday(w, p)
   if (!daily.length || roll < 20) return null
-  return daily[(roll >> 2) % daily.length]
+  return daily[((roll >> 2) + salt) % daily.length]
 }
 
 const WANTS = {

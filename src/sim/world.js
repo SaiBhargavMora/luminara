@@ -2,7 +2,7 @@
 // API. Pure JavaScript with no rendering, so every system can be tested in Node
 // and the world can keep running while the player is indoors or away.
 import { hash, unit, chance, pick, between, clamp, r0, r1, weighted } from './rng.js'
-import { YEAR, SEASON, dayOf, calendarOf, chronicle, when, listeners } from './time.js'
+import { YEAR, seasonIndexOf, dayOf, calendarOf, chronicle, when, listeners } from './time.js'
 import { makePerson, tie, living, ageOf, encounters, decide, dailyBody, describeIntent, first, remember, milestone } from './people.js'
 import { makeBuilding, buildingsDay } from './buildings.js'
 import { makeEconomy, economyDay, elect } from './economy.js'
@@ -101,7 +101,7 @@ function stepHour(w) {
   w.hour++
   const hour = w.hour % 24
   w.day = dayOf(w.hour)
-  w.season = Math.floor(w.day / SEASON) % 4
+  w.season = seasonIndexOf(w.day, w.dayOffset || 0)
   for (const p of living(w)) {
     p.needs.company = clamp(p.needs.company - 0.3)
     p.needs.safety = clamp(p.needs.safety + 0.4)
