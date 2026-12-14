@@ -29,6 +29,7 @@ import Pickups from '../world/Interiors/Pickups.jsx'
 import Villagers from '../npc/Villagers.jsx'
 import { updateInteraction } from '../systems/Interaction.js'
 import { interiorById } from '../world/Interiors/registry.js'
+import { tickWorld } from '../sim/live.js'
 
 // Everything that only exists outdoors. Hidden (not unmounted) while inside a
 // building, so the GPU skips the valley entirely and coming back out is instant.
@@ -44,6 +45,7 @@ function GameplaySystems() {
     const st = useWorldStore.getState()
     if (st.phase !== 'playing' || !runtime.player.ready) return
     updateInteraction(dt)
+    tickWorld(runtime.clockTime) // the living world keeps time with the sky
     if (!runtime.interior) updateDiscovery(dt, runtime.player.position)
     saveTimer.t += dt
     if (saveTimer.t > 10) { saveTimer.t = 0; saveNow() }

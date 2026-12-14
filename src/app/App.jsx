@@ -21,6 +21,8 @@ import HUD from '../ui/HUD.jsx'
 import PauseMenu from '../ui/PauseMenu.jsx'
 import Settings from '../ui/Settings.jsx'
 import About from '../ui/About.jsx'
+import Chronicle from '../ui/Chronicle.jsx'
+import { loadWorld, saveWorld, listeners as simListeners, getWorld } from '../sim/live.js'
 
 const params = new URLSearchParams(location.search)
 const debug = import.meta.env.DEV || params.has('debug')
@@ -54,6 +56,8 @@ export default function App() {
         } else st.setPhase('menu')
       })
       .catch((e) => { console.error(e); setError(e) })
+    loadWorld()
+    window.__luminaraSim = { get world() { return getWorld() } }
     if (debug) window.__luminara = { runtime, store: useWorldStore, chunkManager, celestialEvents, CONFIG, travel: Travel, interiors: INTERIORS, listInteractables, villagers, navGraph: getGraph, hourOf }
   }, [])
 
@@ -99,9 +103,12 @@ export default function App() {
 
   useEffect(() => {
     const off = celestialEvents.on('celestialEvent', (ev) => useWorldStore.getState().pushToast({ kind: 'celestial', title: ev.title, body: ev.body, duration: 7000 }))
-    const save = () => { if (useWorldStore.getState().phase === 'playing') saveNow() }
+    // Big moments in the living world surface as toasts.
+    const onEvent = (e) => { if (e.weight >= 2 && useWorldStore.getState().phase === 'playing') useWorldStore.getState().pushToast({ kind: 'chronicle', title: e.title, body: e.text.length > 110 ? e.text.slice(0, e.text.lastIndexOf(' ', 106)) + '…' : e.text, duration: 6500 }) }
+    simListeners.add(onEvent)
+    const save = () => { saveWorld(); if (useWorldStore.getState().phase === 'playing') saveNow() }
     window.addEventListener('beforeunload', save)
-    return () => { off(); window.removeEventListener('beforeunload', save) }
+    return () => { off(); simListeners.delete(onEvent); window.removeEventListener('beforeunload', save) }
   }, [])
 
   if (error) return <div className="fatal"><h1>Luminara could not open</h1><p>{String(error.message || error)}</p><p>Your browser needs WebGL 2 and WebAssembly.</p></div>
@@ -112,6 +119,7 @@ export default function App() {
       {(phase === 'loading' || !worldReady) && <LoadingScreen />}
       {worldReady && phase === 'menu' && <MainMenu onEnter={enter} onContinue={cont} />}
       {worldReady && (phase === 'playing' || phase === 'paused') && <HUD />}
+      {worldReady && phase === 'playing' && <Chronicle />}
       {phase === 'paused' && !overlay && <PauseMenu onResume={resume} onMenu={toMenu} />}
       {overlay === 'settings' && <Settings />}
       {overlay === 'about' && <About />}
