@@ -10,13 +10,16 @@ const ROOFS = ['thatch', 'slate', 'terracotta tile', 'oak shingle', 'turf', 'cop
 const FEATURES = ['window boxes', 'a round turret', 'a deep porch', 'a dovecote', 'twin chimneys', 'a herb garden', 'a carved lintel', 'a sundial', 'stained-glass lights', 'a rain barrel', 'a lantern bracket', 'a balcony over the lane', 'a weathervane shaped like a comet', 'a mossy stone wall']
 const UPGRADES = ['a second storey', 'a new slate roof', 'a glazed bay window', 'a stone extension', 'a walled garden', 'a carved oak door', 'a copper weathervane', 'an outdoor oven']
 
-// Future plots where new homes can rise. Positions sit on the village fringe;
-// layout checks happen when the renderer adopts them.
+// Plots where new homes can rise, nearest the square first. Each was checked
+// against paths, water, slopes and existing buildings (tools/plotcheck.mjs);
+// rot turns the front door toward the nearest path.
 export const PLOTS = [
-  { id: 'p1', x: -52, z: 66, name: 'Lantern Row' }, { id: 'p2', x: -50, z: 86, name: 'Lantern Row' }, { id: 'p3', x: -22, z: 112, name: 'Orchard End' },
-  { id: 'p4', x: 2, z: 92, name: 'Millrace Lane' }, { id: 'p5', x: 12, z: 80, name: 'Millrace Lane' }, { id: 'p6', x: -48, z: 26, name: 'Gate Hill' },
-  { id: 'p7', x: 22, z: 52, name: 'Bridge Street' }, { id: 'p8', x: -56, z: 118, name: 'Pond Walk' }, { id: 'p9', x: 58, z: 62, name: 'Thistledown Edge' },
-  { id: 'p10', x: -6, z: 30, name: 'Gate Hill' }, { id: 'p11', x: 24, z: 100, name: 'Orchard End' }, { id: 'p12', x: -62, z: 100, name: 'Pond Walk' },
+  { id: 'p1', x: -2, z: 34, rot: 0.28, name: 'Gate Hill' }, { id: 'p2', x: -20, z: 14, rot: -2.05, name: 'Southgate' },
+  { id: 'p3', x: -52, z: 26, rot: 2.44, name: 'Bramble Rise' }, { id: 'p4', x: -6, z: 4, rot: -2.53, name: 'Southgate' },
+  { id: 'p5', x: 26, z: 96, rot: -0.02, name: 'Orchard End' }, { id: 'p6', x: -50, z: 112, rot: 1.11, name: 'Pond Walk' },
+  { id: 'p7', x: 16, z: 116, rot: 2.9, name: 'Orchard End' }, { id: 'p8', x: 4, z: -10, rot: -2.13, name: 'Low Meadow' },
+  { id: 'p9', x: -24, z: -20, rot: 0.82, name: 'Low Meadow' }, { id: 'p10', x: 34, z: 118, rot: 3.12, name: 'Orchard End' },
+  { id: 'p11', x: -56, z: 128, rot: 0.91, name: 'Pond Walk' }, { id: 'p12', x: 10, z: -26, rot: -2.17, name: 'Low Meadow' },
 ]
 
 export function architecture(w, key, kind) {

@@ -19,6 +19,7 @@ import WaterFeatures from '../world/Water/WaterFeatures.jsx'
 import Wildlife from '../world/Wildlife/Wildlife.jsx'
 import Fauna from '../world/Wildlife/Fauna.jsx'
 import Landmarks from '../world/Structures/Landmarks.jsx'
+import SimVillage from '../world/Living/SimVillage.jsx'
 import Player from '../player/Player.jsx'
 import CameraController from '../player/CameraController.jsx'
 import MenuCamera from '../player/MenuCamera.jsx'
@@ -87,6 +88,7 @@ export default function Game({ spawn }) {
           <Outdoors>
             <WorldStreamer />
             <Landmarks />
+            <SimVillage />
           </Outdoors>
           {interior && <Interior key={interior} id={interior} />}
           {inWorld && <Pickups />}
